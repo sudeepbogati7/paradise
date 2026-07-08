@@ -2,12 +2,13 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import { getGalleryImages } from "@/lib/gallery";
-import ParallaxGallery from "./ParallaxGallery";
+import GalleryCarousel from "./GalleryCarousel";
 
-/** Moments in Paradise — parallax photo columns fed by the gallery CMS. */
+/** Moments in Paradise — a photo carousel fed by the gallery CMS. The full
+ *  masonry grid lives on the dedicated /gallery page. */
 export default async function GallerySection() {
   const images = await getGalleryImages();
-  const tiles = images.slice(0, 9).map((g) => ({ src: g.src, alt: g.alt }));
+  const tiles = images.slice(0, 12).map((g) => ({ src: g.src, alt: g.alt }));
 
   return (
     <section id="gallery" className="paper py-24 sm:py-28">
@@ -32,7 +33,7 @@ export default async function GallerySection() {
           </Reveal>
         </div>
 
-        <ParallaxGallery tiles={tiles} />
+        <GalleryCarousel tiles={tiles} />
       </div>
     </section>
   );

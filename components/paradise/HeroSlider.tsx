@@ -85,9 +85,11 @@ export default function HeroSlider() {
         </div>
       ))}
 
-      {/* Cinematic grade */}
-      <div className="absolute inset-0 bg-gradient-to-b from-dark/70 via-dark/25 to-dark/85" />
-      <div className="absolute inset-0 bg-[radial-gradient(90%_60%_at_50%_45%,transparent_40%,rgba(10,10,10,0.55)_100%)]" />
+      {/* Cinematic grade — layered for legibility over any photo */}
+      <div className="absolute inset-0 bg-dark/45" />
+      <div className="absolute inset-0 bg-gradient-to-r from-dark/85 via-dark/45 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-dark/70 via-transparent to-dark/95" />
+      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_25%_55%,transparent_35%,rgba(10,10,10,0.6)_100%)]" />
 
       {/* Copy */}
       <div className="relative mx-auto w-full max-w-[1440px] px-4 pb-10 pt-40 sm:px-6">
@@ -118,9 +120,9 @@ export default function HeroSlider() {
               data-hero-line
               className="mt-6 max-w-xl text-[0.95rem] leading-relaxed text-cream/75"
             >
-              Luxury treks, mountaineering expeditions and private journeys
-              across Nepal, Tibet &amp; Bhutan — crafted end to end, walked in
-              five-star comfort.
+              Luxury treks, cultural tours and private journeys across Nepal,
+              Tibet &amp; Bhutan — crafted end to end, walked in five-star
+              comfort.
             </p>
           </div>
         </div>

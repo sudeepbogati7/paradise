@@ -53,15 +53,6 @@ export const paradiseNav: PNavItem[] = [
     ],
   },
   {
-    label: "Mountaineering",
-    href: "/mountaineering",
-    children: [
-      { label: "7000 m Expeditions", href: "/mountaineering?band=7000m", note: "Baruntse, Himlung, Pumori…" },
-      { label: "6000 m Peaks", href: "/mountaineering?band=6000m", note: "Island, Mera, Lobuche…" },
-      { label: "Mountaineering guide", href: "/mountaineering/guide", note: "Skills, training & how it works" },
-    ],
-  },
-  {
     label: "Tours",
     href: "/tours",
     children: [
@@ -123,7 +114,7 @@ export const heroSlides: HeroSlide[] = [
   {
     src: photos.demali,
     alt: "A summit ridge above the clouds",
-    kicker: "Mountaineering, Elevated",
+    kicker: "Journeys, Elevated",
     title: ["Stand somewhere", "extraordinary."],
   },
 ];
@@ -136,8 +127,8 @@ export type SearchTab = { key: string; label: string; href: string };
 export const searchTabs: SearchTab[] = [
   { key: "luxury", label: "Luxury", href: "/treks" },
   { key: "nepal-treks", label: "Nepal Treks", href: "/treks" },
-  { key: "mountaineering", label: "Mountaineering", href: "/mountaineering" },
   { key: "tours", label: "Tours", href: "/tours" },
+  { key: "cultural", label: "Cultural", href: "/tours/cultural-tours" },
   { key: "tibet", label: "Tibet", href: "/tours/tibet-tours" },
   { key: "bhutan", label: "Bhutan", href: "/tours/bhutan-tours" },
 ];
@@ -168,7 +159,7 @@ export const aboutParadise = {
     { text: "without compromise.", accent: true },
   ],
   body: [
-    "For most of trekking history you had to choose: see the greatest mountains on earth, or be comfortable. Paradise Adventure exists to end that choice. We craft luxury treks, mountaineering expeditions and private journeys across Nepal, Tibet and Bhutan — the same legendary trails, walked with hand-selected lodges, curated dining and a team that sweats every detail so you never have to.",
+    "For most of trekking history you had to choose: see the greatest mountains on earth, or be comfortable. Paradise Adventure exists to end that choice. We craft luxury treks, cultural tours and private journeys across Nepal, Tibet and Bhutan — the same legendary trails, walked with hand-selected lodges, curated dining and a team that sweats every detail so you never have to.",
     "We are a fully licensed, Kathmandu-based company built by guides who grew up beneath these peaks. Every itinerary is designed in-house, every guide is certified and salaried fairly, and every departure is backed by rescue insurance, satellite communication and daily health checks. From your first airport pickup to your last farewell dinner, you are attended to with the care of a five-star hotel — at five thousand metres.",
     "Small groups. Private departures. Seasoned Sherpa crews. This is the Himalaya as it should be experienced — fully, safely and beautifully.",
   ],
@@ -355,7 +346,6 @@ export const footerQuickLinks = [
 
 export const footerServices = [
   { label: "Nepal Treks", href: "/treks" },
-  { label: "Mountaineering", href: "/mountaineering" },
   { label: "Cultural Tours", href: "/tours/cultural-tours" },
   { label: "Luxury Travel", href: "/tours/luxury-travel" },
   { label: "Tibet Tours", href: "/tours/tibet-tours" },
@@ -365,4 +355,4 @@ export const footerServices = [
 ];
 
 export const footerBlurb =
-  "Your trusted gateway to the Himalayas. We craft extraordinary trekking, mountaineering and travel experiences across Nepal, Tibet and Bhutan — with heart, expertise and an unshakeable commitment to your safety and satisfaction.";
+  "Your trusted gateway to the Himalayas. We craft extraordinary trekking, cultural and luxury travel experiences across Nepal, Tibet and Bhutan — with heart, expertise and an unshakeable commitment to your safety and satisfaction.";

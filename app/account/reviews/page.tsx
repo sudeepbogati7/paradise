@@ -18,7 +18,7 @@ const statusLabel: Record<string, string> = {
   HIDDEN: "Not shown",
 };
 
-const path = (kind: string, slug: string) => `/${kind === "PEAK" ? "mountaineering" : "treks"}/${slug}`;
+const path = (_kind: string, slug: string) => `/treks/${slug}`;
 
 export default async function AccountReviews() {
   const user = await requireUser("/account/reviews");
@@ -29,13 +29,12 @@ export default async function AccountReviews() {
       {/* pending review — the user's booked trips not yet reviewed */}
       <section>
         <h2 className="display text-2xl text-ink">Your trips to review</h2>
-        <p className="mt-1 text-ink-soft">Trips you&apos;ve booked with us — tell others how they went. You can review any trek or peak from its page too.</p>
+        <p className="mt-1 text-ink-soft">Trips you&apos;ve booked with us — tell others how they went. You can review any trek from its page too.</p>
 
         {pending.length === 0 ? (
           <div className="mt-5 rounded-2xl border border-dashed border-line bg-cream p-8 text-center text-ink-soft">
-            No booked trips waiting for a review. Browse{" "}
-            <Link href="/treks" className="font-semibold text-[#c5621a] hover:underline">treks</Link> or{" "}
-            <Link href="/mountaineering" className="font-semibold text-[#c5621a] hover:underline">peaks</Link> to review any trip.
+            No booked trips waiting for a review. Browse our{" "}
+            <Link href="/treks" className="font-semibold text-[#c5621a] hover:underline">treks</Link> to review any trip.
           </div>
         ) : (
           <ul className="mt-5 space-y-3">

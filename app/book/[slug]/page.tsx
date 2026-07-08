@@ -40,7 +40,7 @@ export default async function BookPage({
   await requireUser(`/book/${slug}`);
 
   const price = trip.priceUSD;
-  const detailHref = `/${trip.kind === "peak" ? "mountaineering" : "treks"}/${trip.slug}`;
+  const detailHref = `/treks/${trip.slug}`;
   const dates = departures(trip.slug);
 
   return (

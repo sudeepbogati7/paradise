@@ -75,7 +75,7 @@ export default async function AccountOverview() {
               <li key={b.id} className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-cream p-5">
                 <div>
                   <Link
-                    href={`/${b.expedition.kind === "PEAK" ? "mountaineering" : "treks"}/${b.expedition.slug}`}
+                    href={`/treks/${b.expedition.slug}`}
                     className="display text-xl text-ink hover:text-[#c5621a]"
                   >
                     {b.expedition.name}

@@ -130,7 +130,6 @@ export async function createExpedition(_state: AdminState, formData: FormData): 
 
   revalidatePath("/admin/expeditions");
   revalidatePath("/treks");
-  revalidatePath("/mountaineering");
   revalidatePath("/");
   redirect("/admin/expeditions");
 }
@@ -154,7 +153,6 @@ export async function updateExpedition(id: string, _state: AdminState, formData:
   revalidatePath("/admin/expeditions");
   revalidatePath(`/${data.kind === "PEAK" ? "mountaineering" : "treks"}/${data.slug}`);
   revalidatePath("/treks");
-  revalidatePath("/mountaineering");
   revalidatePath("/");
   redirect("/admin/expeditions");
 }
@@ -171,7 +169,6 @@ export async function deleteExpedition(id: string): Promise<void> {
   }
   revalidatePath("/admin/expeditions");
   revalidatePath("/treks");
-  revalidatePath("/mountaineering");
   revalidatePath("/");
 }
 

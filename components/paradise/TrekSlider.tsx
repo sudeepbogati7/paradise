@@ -19,8 +19,7 @@ export type SliderTrek = {
   kind?: string;
 };
 
-const trekHref = (t: SliderTrek) =>
-  t.kind === "peak" ? `/mountaineering/${t.slug}` : `/treks/${t.slug}`;
+const trekHref = (t: SliderTrek) => `/treks/${t.slug}`;
 
 /**
  * Horizontal luxury trek slider — snap-scrolling cards with a GSAP

@@ -3,8 +3,7 @@ import Image from "next/image";
 import { ArrowIcon, CalendarIcon, GaugeIcon, StarIcon } from "@/components/ui/icons";
 import type { Trek } from "@/lib/data";
 
-export const expeditionHref = (e: Trek) =>
-  `/${e.kind === "peak" ? "mountaineering" : "treks"}/${e.slug}`;
+export const expeditionHref = (e: Trek) => `/treks/${e.slug}`;
 
 /** Trek/peak card — image + all-inclusive pill, facts row, price & view link. */
 export default function ExpeditionCard({ item }: { item: Trek }) {

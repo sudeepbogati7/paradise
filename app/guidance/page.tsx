@@ -231,28 +231,28 @@ export default function GuidancePage() {
                 );
               })}
 
-              {/* guided by experts → dedicated mountaineering guide page */}
+              {/* prefer a tour? → tours collection */}
               <section className="border-t border-line py-14">
                 <Reveal variant="fade">
                   <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-line bg-ink p-8 text-cream sm:flex-row sm:items-center sm:p-10">
                     <div className="flex items-start gap-5">
                       <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white/10 text-cream">
-                        <UsersIcon className="h-5 w-5" />
+                        <CompassIcon className="h-5 w-5" />
                       </span>
                       <div>
-                        <p className="display text-2xl text-cream sm:text-3xl">Climbing, not just trekking?</p>
+                        <p className="display text-2xl text-cream sm:text-3xl">Prefer not to trek every day?</p>
                         <p className="mt-2 max-w-md text-cream/70">
-                          Skills, training, ratios and how a guided expedition
-                          actually works — it all lives on our dedicated
-                          mountaineering guide.
+                          Cultural journeys, private luxury travel, helicopter
+                          days and wildlife safaris — the same Paradise care,
+                          without the long trail.
                         </p>
                       </div>
                     </div>
                     <Link
-                      href="/mountaineering/guide"
-                      className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-coral px-8 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-coral-dark"
+                      href="/tours"
+                      className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-coral px-8 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-cream transition-colors hover:bg-coral-dark"
                     >
-                      Mountaineering guide
+                      Explore tours
                       <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </Link>
                   </div>

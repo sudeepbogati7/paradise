@@ -53,8 +53,8 @@
   --color-youtube: #ff0000;
   --color-tripadvisor: #34e0a1;
 
-  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
-  --font-body: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-body: var(--font-outfit), system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
@@ -95,8 +95,8 @@ body {
 .display {
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.04;
+  letter-spacing: -0.005em;
+  line-height: 1.06;
   text-wrap: balance;
 }
 

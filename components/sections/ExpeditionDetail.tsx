@@ -92,7 +92,7 @@ export default function ExpeditionDetail({
   const hasRealReviews = !!publishedReviews && publishedReviews.length > 0;
   const avgRating = reviewSummary && reviewSummary.count > 0 ? reviewSummary.average.toFixed(1) : "4.8";
   const reviewCount = reviewSummary && reviewSummary.count > 0 ? reviewSummary.count : 120 + ((data.slug.length * 37) % 220);
-  const backHref = isPeak ? "/#mountaineering" : "/#treks";
+  const backHref = "/treks";
   // Prefer admin-managed dates; fall back to the deterministic sample set.
   const dates = useMemo(() => {
     if (availableDates && availableDates.length) {
@@ -249,7 +249,7 @@ export default function ExpeditionDetail({
                     </button>
 
                     <a
-                      href={`/${isPeak ? "mountaineering" : "treks"}/${data.slug}/pdf`}
+                      href={`/treks/${data.slug}/pdf`}
                       className="group/btn flex w-full items-center justify-center gap-3 rounded-full border-2 border-coral bg-coral px-6 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-transparent hover:text-[#c5621a]"
                     >
                       <FileText className="h-4 w-4 transition-transform duration-300 group-hover/btn:-translate-y-0.5" /> Download PDF
@@ -669,7 +669,7 @@ export default function ExpeditionDetail({
                       <p className="mt-1 text-sm text-ink-soft">Log in to share your experience — anyone with an account can review.</p>
                     </div>
                     <Link
-                      href={`/login?callbackUrl=${encodeURIComponent(`/${isPeak ? "mountaineering" : "treks"}/${data.slug}#reviews`)}`}
+                      href={`/login?callbackUrl=${encodeURIComponent(`/treks/${data.slug}#reviews`)}`}
                       className="shrink-0 rounded-full bg-ink px-7 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-cream transition-colors hover:bg-coral hover:text-ink"
                     >
                       Log in to review
@@ -791,7 +791,7 @@ export default function ExpeditionDetail({
                 <h2 className="display text-3xl text-ink sm:text-4xl">Similar packages</h2>
               </div>
               <Link
-                href={isPeak ? "/mountaineering" : "/treks"}
+                href="/treks"
                 className="hidden shrink-0 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:text-[#c5621a] sm:inline"
               >
                 View all →

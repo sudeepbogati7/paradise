@@ -45,7 +45,7 @@ export default async function BookingsPage() {
   return (
     <div className="space-y-4">
       {bookings.map((b) => {
-        const detailHref = `/${b.expedition.kind === "PEAK" ? "mountaineering" : "treks"}/${b.expedition.slug}`;
+        const detailHref = `/treks/${b.expedition.slug}`;
         return (
           <div key={b.id} className="flex flex-col gap-4 rounded-2xl border border-line bg-cream p-4 sm:flex-row sm:p-5">
             <Link href={detailHref} className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl sm:aspect-square sm:w-32">
