@@ -1,0 +1,499 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  PARADISE ADVENTURE — design tokens (Tailwind v4 @theme)            */
+/*  Luxury Himalayan trekking: deep blacks, warm cream, signature      */
+/*  orange, ice-silver details and serif display typography.           */
+/*  Legacy role names (cream/ink/coral) are kept so every page —       */
+/*  including the dynamic app pages — remaps to the new brand cleanly. */
+/* ------------------------------------------------------------------ */
+@theme {
+  /* ---- Light palette ---- */
+  --color-cream: #f8f5f0; /* warm ivory — main light bg */
+  --color-cream-deep: #eee9e1; /* deeper ivory — secondary surface */
+  --color-white: #ffffff;
+
+  /* ---- Dark palette ---- */
+  --color-ink: #0a0a0a; /* signature black — nav, footer, dark bands */
+  --color-dark: #0a0a0a;
+  --color-dark-2: #111111;
+  --color-dark-3: #1a1a1a;
+  --color-dark-card: #1e1e1e;
+
+  /* ---- Text ---- */
+  --color-ink-soft: #43413c; /* secondary text on light */
+  --color-muted: #6b7280; /* muted text */
+  --color-line: #e5dfd5; /* borders/dividers on light */
+
+  /* ---- Brand orange (the `coral` token role) ---- */
+  --color-coral: #f07b1d;
+  --color-coral-dark: #c5621a; /* hover / CTA-dark */
+  --color-coral-bright: #ff9a45; /* brighter orange for dark backgrounds */
+  --color-orange: #f07b1d;
+  --color-orange-light: #ff9a45;
+  --color-orange-dark: #c5621a;
+
+  /* ---- Ice / silver (luxury secondary accent) ---- */
+  --color-ice: #b8c9d8;
+  --color-ice-light: #d6e4ef;
+
+  /* ---- Meaning-bearing accents ---- */
+  --color-saffron: #d4a24e; /* gold — ratings, premium badges */
+  --color-saffron-dark: #b98432;
+  --color-alpine: #176b57; /* eco/forest, difficulty */
+  --color-navy: #0a0a0a; /* alias */
+  --color-danger: #c84b3a; /* alerts, limited spots */
+
+  /* accent text that must read on light backgrounds */
+  --color-accent-ink: #c5621a;
+
+  /* ---- Social glow colors ---- */
+  --color-facebook: #1877f2;
+  --color-instagram: #e1306c;
+  --color-youtube: #ff0000;
+  --color-tripadvisor: #34e0a1;
+
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+  --orange-glow: rgba(240, 123, 29, 0.25);
+}
+
+html {
+  scroll-behavior: smooth; /* native smooth scroll for in-page anchors */
+  scroll-padding-top: 6rem; /* keep anchored sections clear of the fixed navbar */
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* keep anchored sections clear of the fixed navbar */
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Lenis smooth scrolling (html.lenis is set by the provider) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reusable editorial primitives                                      */
+/* ------------------------------------------------------------------ */
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+/* Italic serif accent inside a display heading — the luxury flourish */
+.display-accent {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-coral);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Eyebrow with flanking hairlines — "— ABOUT PARADISE —" */
+.eyebrow-lined {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.eyebrow-lined::before,
+.eyebrow-lined::after {
+  content: "";
+  height: 1px;
+  width: 2.2rem;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+/* Thin gradient hairline divider */
+.hairline {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(240, 123, 29, 0.55),
+    transparent
+  );
+}
+
+/* Orange text-highlight box */
+.mark {
+  background: var(--color-coral);
+  color: var(--color-cream);
+  padding: 0 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Inline underlined link */
+.ulink {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--color-muted);
+  transition: text-decoration-color 0.3s var(--ease-out-expo);
+}
+.ulink:hover {
+  text-decoration-color: var(--color-coral);
+}
+
+/* Reveal — initial hidden state set by JS-capable clients only. */
+[data-reveal] {
+  will-change: transform, opacity;
+}
+
+/* Grain / paper feel on large surfaces */
+.paper {
+  background-color: var(--color-cream);
+  background-image: radial-gradient(
+    transparent 0,
+    rgba(20, 20, 20, 0.015) 100%
+  );
+}
+
+/* Region marquee (track is duplicated content; -50% loops seamlessly) */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Moving light along a card border (orbiting conic-gradient segment) */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes beam-rotate {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+.beam {
+  position: relative;
+}
+.beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle, 0deg),
+    transparent 0 72%,
+    rgba(240, 123, 29, 0.9) 86%,
+    #fff 92%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: beam-rotate 6s linear infinite;
+  animation-delay: var(--beam-delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .beam::before {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Glow cards — "Why choose us" neon-edge cards on dark               */
+/*  Set `--glow` per card (any rgb triplet), e.g. --glow: 240 123 29.  */
+/* ------------------------------------------------------------------ */
+.glow-card {
+  position: relative;
+  background:
+    radial-gradient(
+      120% 90% at 50% 0%,
+      rgb(var(--glow, 240 123 29) / 0.08),
+      transparent 55%
+    ),
+    var(--color-dark-2);
+  border: 1px solid rgb(var(--glow, 240 123 29) / 0.35);
+  box-shadow:
+    0 0 0 rgb(var(--glow, 240 123 29) / 0),
+    inset 0 0 34px rgb(var(--glow, 240 123 29) / 0.05);
+  transition:
+    box-shadow 0.5s var(--ease-luxe),
+    border-color 0.5s var(--ease-luxe),
+    transform 0.5s var(--ease-luxe);
+}
+.glow-card:hover {
+  border-color: rgb(var(--glow, 240 123 29) / 0.75);
+  box-shadow:
+    0 8px 42px rgb(var(--glow, 240 123 29) / 0.18),
+    inset 0 0 34px rgb(var(--glow, 240 123 29) / 0.08);
+  transform: translateY(-4px);
+}
+.glow-num {
+  font-family: var(--font-body);
+  font-weight: 800;
+  -webkit-text-stroke: 1.5px rgb(var(--glow, 240 123 29) / 0.65);
+  color: transparent;
+  letter-spacing: 0.02em;
+}
+.glow-icon {
+  border: 1px solid rgb(var(--glow, 240 123 29) / 0.55);
+  color: rgb(var(--glow, 240 123 29));
+  box-shadow: inset 0 0 18px rgb(var(--glow, 240 123 29) / 0.12);
+}
+
+/* Drifting fog (track is duplicated; -50% loops seamlessly) */
+@keyframes fog-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.fog-track {
+  animation: fog-drift linear infinite;
+}
+.fog-rev {
+  animation-direction: reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fog-track {
+    animation: none;
+  }
+}
+
+/* Testimonial focus-in (center card replays on each advance) */
+@keyframes t-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.t-in {
+  animation: t-in 0.55s var(--ease-out-expo) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-in {
+    animation: none;
+  }
+}
+
+/* Hero slide indicator fill (duration set inline to match the slide hold) */
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Ken Burns — slow drift+zoom for the hero slider frames */
+@keyframes kenburns {
+  from {
+    transform: scale(1.08) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.16) translate3d(-1.5%, -1%, 0);
+  }
+}
+.kenburns {
+  animation: kenburns 9s var(--ease-luxe) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kenburns {
+    animation: none;
+  }
+}
+
+/* NavigationMenu (shadcn/Radix) — per-item dropdown fade + slide down. */
+@keyframes nm-drop {
+  from {
+    opacity: 0;
+    margin-top: -0.25rem;
+  }
+  to {
+    opacity: 1;
+    margin-top: 0.5rem;
+  }
+}
+@keyframes nm-lift {
+  from {
+    opacity: 1;
+    margin-top: 0.5rem;
+  }
+  to {
+    opacity: 0;
+    margin-top: -0.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="navigation-menu-content"] {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Scroll reveal (lightweight — CSS + IntersectionObserver)           */
+/* ------------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-up {
+  transform: translateY(var(--reveal-y, 44px));
+}
+.reveal-mask {
+  transform: translateY(24px) scale(0.98);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+/* If JS never runs (or reduced motion), content must still be visible. */
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Skeleton / shimmer loading placeholders                            */
+/* ------------------------------------------------------------------ */
+@keyframes hux-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-cream-deep);
+  border-radius: 0.5rem;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  animation: hux-shimmer 1.4s ease-in-out infinite;
+}
+.skeleton-dark {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.skeleton-dark::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}
+
+::selection {
+  background: var(--color-coral);
+  color: var(--color-cream);
+}
+
+/* Thin custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-coral-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
