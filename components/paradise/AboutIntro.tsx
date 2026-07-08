@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import StatCounter from "@/components/ui/StatCounter";
+import { RidgeDivider } from "@/components/paradise/illustrations";
 import { aboutParadise } from "@/lib/paradise";
 
 /**
@@ -12,6 +13,9 @@ export default function AboutIntro() {
   return (
     <section id="about" className="bg-white py-24 sm:py-32">
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <Reveal variant="fade">
+          <RidgeDivider className="mx-auto mb-10 h-12 w-full max-w-md text-ink/35" />
+        </Reveal>
         <Reveal variant="up">
           <p className="eyebrow eyebrow-lined text-coral-dark">
             {aboutParadise.eyebrow}

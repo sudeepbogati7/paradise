@@ -89,21 +89,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Lenis smooth scrolling (html.lenis is set by the provider) */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
 /* ------------------------------------------------------------------ */
 /*  Reusable editorial primitives                                      */
 /* ------------------------------------------------------------------ */

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, Check, Mail, User } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import { PrayerFlags } from "@/components/paradise/illustrations";
 import { newsletter } from "@/lib/paradise";
 
 /**
@@ -16,6 +17,7 @@ export default function NewsletterBand() {
     <section className="bg-white">
       <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
         <Reveal variant="up">
+          <PrayerFlags className="mb-4 h-12 w-44 text-ink/50" />
           <h2 className="display text-3xl text-ink sm:text-4xl">
             {newsletter.titlePlain}
             <span className="display-accent">{newsletter.titleAccent}</span>

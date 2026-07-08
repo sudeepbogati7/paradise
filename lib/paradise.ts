@@ -63,14 +63,15 @@ export const paradiseNav: PNavItem[] = [
   },
   {
     label: "Tours",
-    href: "/#contact",
+    href: "/tours",
     children: [
-      { label: "Luxury Travel", href: "/#contact", note: "Private, five-star journeys" },
-      { label: "Cultural Tours", href: "/#contact", note: "Kathmandu valley & beyond" },
-      { label: "Tibet Tours", href: "/#contact", note: "Lhasa & the high plateau" },
-      { label: "Bhutan Tours", href: "/#contact", note: "The last Himalayan kingdom" },
-      { label: "Helicopter Tours", href: "/#contact", note: "Everest by private heli" },
-      { label: "Wildlife Safari", href: "/#contact", note: "Chitwan & Bardia" },
+      { label: "Luxury Travel", href: "/tours/luxury-travel", note: "Private, five-star journeys" },
+      { label: "Cultural Tours", href: "/tours/cultural-tours", note: "Kathmandu valley & beyond" },
+      { label: "Tibet Tours", href: "/tours/tibet-tours", note: "Lhasa & the high plateau" },
+      { label: "Bhutan Tours", href: "/tours/bhutan-tours", note: "The last Himalayan kingdom" },
+      { label: "Helicopter Tours", href: "/tours/helicopter-tours", note: "Everest by private heli" },
+      { label: "Wildlife Safari", href: "/tours/wildlife-safari", note: "Chitwan & Bardia" },
+      { label: "All tours", href: "/tours", note: "The full collection" },
     ],
   },
   { label: "About", href: "/about" },
@@ -136,9 +137,9 @@ export const searchTabs: SearchTab[] = [
   { key: "luxury", label: "Luxury", href: "/treks" },
   { key: "nepal-treks", label: "Nepal Treks", href: "/treks" },
   { key: "mountaineering", label: "Mountaineering", href: "/mountaineering" },
-  { key: "tours", label: "Tours", href: "/#contact" },
-  { key: "tibet", label: "Tibet", href: "/#contact" },
-  { key: "bhutan", label: "Bhutan", href: "/#contact" },
+  { key: "tours", label: "Tours", href: "/tours" },
+  { key: "tibet", label: "Tibet", href: "/tours/tibet-tours" },
+  { key: "bhutan", label: "Bhutan", href: "/tours/bhutan-tours" },
 ];
 
 export const searchDestinations = [
@@ -355,12 +356,12 @@ export const footerQuickLinks = [
 export const footerServices = [
   { label: "Nepal Treks", href: "/treks" },
   { label: "Mountaineering", href: "/mountaineering" },
-  { label: "Cultural Tours", href: "/#contact" },
-  { label: "Luxury Travel", href: "/#contact" },
-  { label: "Tibet Tours", href: "/#contact" },
-  { label: "Bhutan Tours", href: "/#contact" },
-  { label: "Helicopter Tours", href: "/#contact" },
-  { label: "Wildlife Safari", href: "/#contact" },
+  { label: "Cultural Tours", href: "/tours/cultural-tours" },
+  { label: "Luxury Travel", href: "/tours/luxury-travel" },
+  { label: "Tibet Tours", href: "/tours/tibet-tours" },
+  { label: "Bhutan Tours", href: "/tours/bhutan-tours" },
+  { label: "Helicopter Tours", href: "/tours/helicopter-tours" },
+  { label: "Wildlife Safari", href: "/tours/wildlife-safari" },
 ];
 
 export const footerBlurb =
