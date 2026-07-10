@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Star } from "lucide-react";
 import { gsap } from "@/lib/gsap";
-import { paradiseTestimonials } from "@/lib/paradise";
+import { paradiseTestimonials, reviewPlatforms } from "@/lib/paradise";
 
 const HOLD_MS = 8000;
 
@@ -62,10 +62,29 @@ export default function Testimonials() {
 
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
         <p className="eyebrow eyebrow-lined justify-center text-coral-bright flex">
-          Words From Our Guests
+          Traveller Reviews
         </p>
 
-        <div ref={quoteRef} key={idx} className="mt-10">
+        {/* Review-platform ratings */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
+          {reviewPlatforms.map((p) => (
+            <div key={p.key} className="flex items-center gap-3">
+              <span className="text-2xl font-extrabold text-cream">{p.rating}</span>
+              <span className="text-left">
+                <span className="flex items-center gap-0.5">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-3.5 w-3.5 fill-saffron text-saffron" />
+                  ))}
+                </span>
+                <span className="mt-0.5 block text-[0.72rem] text-cream/55">
+                  {p.label} · {p.count}
+                </span>
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div ref={quoteRef} key={idx} className="mt-12">
           <div className="flex items-center justify-center gap-1.5">
             {Array.from({ length: 5 }).map((_, i) => (
               <Star key={i} className="h-4 w-4 fill-saffron text-saffron" />

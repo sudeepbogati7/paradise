@@ -1,14 +1,21 @@
+import Image from "next/image";
+
 /**
- * Paradise Adventure logo — an orange peak-and-sun roundel beside a serif
- * "Paradise" wordmark with a tracked-out ADVENTURE subline.
- * (The client's final logo file will be swapped in later; this mark matches
- * the brand reference.) `invert` switches to the dark-background variant.
- * Pass a Tailwind text-size class via `className` (e.g. `text-2xl`).
+ * Paradise Adventure logo — the brand mark (orange sun, silver peaks and a
+ * trekker) from `public/logo.png`, paired with a typeset "Paradise / ADVENTURE"
+ * wordmark so it reads on any background.
+ *
+ * The PNG is a square lockup whose own "PARADISE ADVENTURE" text is baked in
+ * near-black; on the dark navbar that text would vanish, so we crop the image
+ * to its upper graphic portion (the sun/peaks/trekker mark) and render the
+ * wordmark ourselves in the brand serif. `invert` switches the wordmark to the
+ * cream (dark-background) variant. Pass a Tailwind text-size class via
+ * `className` (e.g. `text-2xl`) — the mark scales with it.
  */
 export default function Logo({
   className = "text-2xl",
   invert = false,
-  priority: _priority = false,
+  priority = false,
 }: {
   className?: string;
   invert?: boolean;
@@ -16,28 +23,22 @@ export default function Logo({
 }) {
   return (
     <span
-      className={`inline-flex select-none items-center gap-[0.42em] whitespace-nowrap leading-none ${
+      className={`inline-flex select-none items-center gap-[0.5em] whitespace-nowrap leading-none ${
         invert ? "text-cream" : "text-ink"
       } ${className}`}
     >
-      {/* Roundel: sun + twin peaks */}
-      <svg
-        viewBox="0 0 48 48"
-        aria-hidden
-        className="h-[1.55em] w-[1.55em] shrink-0"
-      >
-        <circle cx="24" cy="24" r="22" fill="var(--color-coral)" />
-        <circle cx="31" cy="16.5" r="5" fill="var(--color-cream)" opacity="0.95" />
-        <path
-          d="M6 34 L18 17 L24.5 26 L29 20 L42 34 Z"
-          fill="var(--color-ink)"
+      {/* Brand mark — crop to the upper graphic (sun + peaks + trekker), the
+          PNG's own baked-in wordmark (bottom ~28%) is hidden by the ratio box. */}
+      <span className="relative block aspect-square h-[1.7em] w-[1.7em] shrink-0 overflow-hidden">
+        <Image
+          src="/logo.png"
+          alt="Paradise Adventure"
+          fill
+          priority={priority}
+          sizes="64px"
+          className="scale-[1.42] object-cover object-top"
         />
-        <path
-          d="M18 17 L21.5 22 L19.8 24 L16.2 21.5 Z"
-          fill="var(--color-cream)"
-          opacity="0.9"
-        />
-      </svg>
+      </span>
       <span className="flex flex-col items-start">
         <span className="display text-[1em] font-bold tracking-[0.005em]">
           Paradise

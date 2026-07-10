@@ -26,11 +26,14 @@ export default function TreksExplorer({
   treks,
   noun = "trek",
   initialBand,
+  initialQuery,
 }: {
   treks: Trek[];
   noun?: "trek" | "peak";
   /** Preselect the altitude band (from the page's ?band= query, passed server-side). */
   initialBand?: string;
+  /** Seed the search box (from the page's ?q= query — e.g. the home hero search). */
+  initialQuery?: string;
 }) {
   const nounPlural = noun === "peak" ? "peaks" : "treks";
 
@@ -70,7 +73,7 @@ export default function TreksExplorer({
   const showBands = isPeak && bands.length > 0;
 
   // filter state
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery ?? "");
   const [difficulty, setDifficulty] = useState<Difficulty>("All");
   // Preselect the band from the ?band= deep-link (passed in server-side) when valid.
   const [band, setBand] = useState<string>(initialBand && bandCounts[initialBand] ? initialBand : "All");

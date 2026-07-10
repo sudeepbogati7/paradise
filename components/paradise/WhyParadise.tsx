@@ -1,31 +1,32 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { gsap } from "@/lib/gsap";
+import { whyReasons, whyParadiseIntro, type WhyReason } from "@/lib/paradise";
 import {
-  Award,
-  Gem,
-  Map,
-  Shield,
-  Tag,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { whyParadise } from "@/lib/paradise";
+  ExpertsIllo,
+  GuaranteedIllo,
+  ResponsibleIllo,
+  SafetyIllo,
+  ServiceIllo,
+  ValueIllo,
+} from "./illustrations";
 
-const icons: Record<string, LucideIcon> = {
-  users: Users,
-  shield: Shield,
-  tag: Tag,
-  map: Map,
-  award: Award,
-  gem: Gem,
+const illos: Record<WhyReason["illo"], (p: { className?: string }) => React.ReactElement> = {
+  experts: ExpertsIllo,
+  safety: SafetyIllo,
+  value: ValueIllo,
+  service: ServiceIllo,
+  responsible: ResponsibleIllo,
+  guaranteed: GuaranteedIllo,
 };
 
 /**
- * Why choose us — a classic editorial grid on the warm cream surface.
- * Restrained: a fine top rule, an outlined serif numeral, a small icon and
- * calm typographic copy. No glow, no neon borders — just refined structure.
+ * Why Paradise — a centred, illustration-led reasons grid on the grey band
+ * (mirrors the reference's "Why Ace?" section). Hand-drawn SVGs replace the
+ * previous lucide icons; "Find out More" opens the full /why-paradise page.
  */
 export default function WhyParadise() {
   const gridRef = useRef<HTMLDivElement>(null);
@@ -53,49 +54,50 @@ export default function WhyParadise() {
   }, []);
 
   return (
-    <section id="why-us" className="bg-cream py-24 sm:py-28">
+    <section id="why-us" className="border-y border-line bg-cream-deep py-24 sm:py-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <div className="mx-auto mb-16 max-w-2xl text-center">
-          <p className="eyebrow eyebrow-lined text-coral-dark">
-            The Paradise Standard
-          </p>
+          <p className="eyebrow eyebrow-lined text-coral-dark">The Paradise Standard</p>
           <h2 className="display mt-5 text-4xl text-ink sm:text-5xl">
-            Why travellers <span className="display-accent">choose us.</span>
+            Why <span className="display-accent">Paradise?</span>
           </h2>
           <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-soft">
-            Six promises we make on every journey — and have kept on every one
-            for fifteen years.
+            {whyParadiseIntro}
           </p>
         </div>
 
         <div
           ref={gridRef}
-          className="grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {whyParadise.map((card) => {
-            const Icon = icons[card.icon] ?? Gem;
+          {whyReasons.map((r) => {
+            const Illo = illos[r.illo];
             return (
-              <article key={card.num} data-why-item className="group">
-                {/* top rule + numeral */}
-                <div className="flex items-center justify-between border-t border-ink/15 pt-6 transition-colors duration-500 group-hover:border-coral">
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-ink/[0.04] text-ink-soft transition-colors duration-500 group-hover:bg-coral/10 group-hover:text-coral-dark">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span
-                    className="text-3xl font-light text-ink/25 transition-colors duration-500 group-hover:text-coral/60"
-                    style={{ fontFamily: "var(--font-display)" }}
-                  >
-                    {card.num}
-                  </span>
-                </div>
-
-                <h3 className="display mt-6 text-2xl text-ink">{card.title}</h3>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-soft">
-                  {card.body}
+              <article
+                key={r.key}
+                data-why-item
+                className="group flex flex-col items-center text-center"
+              >
+                <span className="grid h-20 w-20 place-items-center text-ink transition-transform duration-500 group-hover:-translate-y-1">
+                  <Illo className="h-16 w-16" />
+                </span>
+                <h3 className="display mt-4 text-2xl text-ink">{r.title}</h3>
+                <p className="mt-3 max-w-xs text-[0.92rem] leading-relaxed text-ink-soft">
+                  {r.lead}
                 </p>
               </article>
             );
           })}
+        </div>
+
+        <div className="mt-16 flex justify-center">
+          <Link
+            href="/why-paradise"
+            className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-8 py-4 text-[0.72rem] font-extrabold uppercase tracking-[0.2em] text-cream transition-all duration-300 hover:bg-coral"
+          >
+            Find out More
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
     </section>

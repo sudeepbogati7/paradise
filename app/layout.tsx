@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { Lora, Inter } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/providers/AuthProvider";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 
-const cormorant = Cormorant_Garamond({
+// Classic, professional serif for headings (replaces the more decorative
+// Cormorant Garamond) — the CSS var name is kept for compatibility.
+const cormorant = Lora({
   variable: "--font-cormorant",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
 });
 
-const outfit = Outfit({
+// Neutral, professional sans for body/UI text.
+const outfit = Inter({
   variable: "--font-outfit",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],

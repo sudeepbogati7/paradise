@@ -45,7 +45,7 @@ export default function ContactSection() {
         {/* Pitch + direct lines */}
         <Reveal variant="up">
           <p className="eyebrow eyebrow-lined text-coral-bright">
-            Begin Your Journey
+            Speak to an Expert
           </p>
           <h2 className="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
             Tell us where you
@@ -95,6 +95,29 @@ export default function ContactSection() {
               </span>
             </div>
           </dl>
+
+          {/* Location map */}
+          <a
+            href={paradise.mapsUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="group mt-8 block overflow-hidden rounded-2xl border border-white/10"
+          >
+            <span className="relative block h-40 w-full">
+              <Image
+                src={photos.nepal}
+                alt="Our base in Kathmandu, Nepal"
+                fill
+                sizes="(min-width:1024px) 40vw, 100vw"
+                className="object-cover opacity-70 grayscale transition-all duration-500 group-hover:opacity-90 group-hover:grayscale-0"
+              />
+              <span className="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent" />
+              <span className="absolute bottom-3 left-4 inline-flex items-center gap-2 text-[0.72rem] font-bold text-cream">
+                <MapPin className="h-4 w-4 text-coral-bright" />
+                Kathmandu, Nepal — open the map
+              </span>
+            </span>
+          </a>
         </Reveal>
 
         {/* Enquiry form */}

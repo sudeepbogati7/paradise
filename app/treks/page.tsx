@@ -15,7 +15,12 @@ export const metadata: Metadata = {
 // build-time snapshot (e.g. an empty list captured before the DB was seeded).
 export const revalidate = 0;
 
-export default async function TreksIndexPage() {
+export default async function TreksIndexPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
+  const { q } = await searchParams;
   const treks = await getAllTreks();
   return (
     <>
@@ -36,7 +41,7 @@ export default async function TreksIndexPage() {
               </p>
             </Reveal>
 
-            <TreksExplorer treks={treks} noun="trek" />
+            <TreksExplorer treks={treks} noun="trek" initialQuery={q} />
           </div>
         </section>
       </main>
