@@ -1,35 +1,31 @@
 import Navbar from "@/components/layout/Navbar";
 import HeroSlider from "@/components/paradise/HeroSlider";
-import HeroFeatures from "@/components/paradise/HeroFeatures";
 import BestSellers from "@/components/paradise/BestSellers";
 import AboutIntro from "@/components/paradise/AboutIntro";
-import TravellerStrip from "@/components/paradise/TravellerStrip";
 import Reviews from "@/components/paradise/Reviews";
 import WhyParadise from "@/components/paradise/WhyParadise";
 import RegionCards from "@/components/paradise/RegionCards";
 import Activities from "@/components/paradise/Activities";
 import EBCOptions from "@/components/paradise/EBCOptions";
-import FeaturedTreks from "@/components/paradise/FeaturedTreks";
+import CountryShowcase from "@/components/paradise/CountryShowcase";
 import GallerySection from "@/components/paradise/GallerySection";
 import FAQSection from "@/components/paradise/FAQSection";
-import ContactSection from "@/components/paradise/ContactSection";
+import ExpertCta from "@/components/paradise/ExpertCta";
 import BlogTeaser from "@/components/paradise/BlogTeaser";
-import Partners from "@/components/paradise/Partners";
 import Footer from "@/components/layout/Footer";
+import { bhutanTrips, tibetTrips } from "@/lib/paradise";
 
 // DB-driven, admin-editable content — always read the live database, never
 // cache. Prevents any stale snapshot (e.g. an empty list from before seeding).
 export const revalidate = 0;
 
 /**
- * Paradise Adventure — luxury Himalayan trekking.
+ * Paradise Adventure — luxury Himalayan trekking home page.
  *
- * Home layout follows the reference agency structure, styled throughout in the
- * Paradise brand (serif display, warm cream, signature orange):
- *   hero + search + trust strip · best-seller tabs · about (trusted partner) ·
- *   traveller strip · reviews · why-us grid · region mosaic · activities ·
- *   Everest Base Camp options · signature trek slider · gallery · FAQ ·
- *   speak-to-an-expert + map · journal · partners · newsletter + footer.
+ * hero (video) · best-seller tabs · trusted partner · reviews · why-us cards ·
+ * region mosaic · activities carousel · Everest options · best of Bhutan ·
+ * best of Tibet · FAQ · gallery · speak-to-an-expert CTA · journal ·
+ * newsletter · partners · footer.
  */
 export default function Home() {
   return (
@@ -37,21 +33,33 @@ export default function Home() {
       <Navbar overDark />
       <main>
         <HeroSlider />
-        <HeroFeatures />
         <BestSellers />
         <AboutIntro />
-        <TravellerStrip />
         <Reviews />
         <WhyParadise />
         <RegionCards />
         <Activities />
         <EBCOptions />
-        <FeaturedTreks />
-        <GallerySection />
+        <CountryShowcase
+          id="best-of-bhutan"
+          title="Best of"
+          accent="Bhutan."
+          lead="Uncover extraordinary voyages with Bhutan's incredible adventures."
+          trips={bhutanTrips}
+          tone="cream"
+        />
+        <CountryShowcase
+          id="best-of-tibet"
+          title="Best of"
+          accent="Tibet."
+          lead="Step into a world of high-altitude wonders and sacred landscapes in Tibet."
+          trips={tibetTrips}
+          tone="white"
+        />
         <FAQSection />
-        <ContactSection />
+        <GallerySection />
+        <ExpertCta />
         <BlogTeaser />
-        <Partners />
       </main>
       <Footer showNewsletter />
     </>

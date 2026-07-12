@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ExternalLink, Star } from "lucide-react";
+import { ArrowRight, ExternalLink, Star } from "lucide-react";
 import { GoogleIcon, TripadvisorIcon } from "@/components/ui/icons";
 import Reveal from "@/components/ui/Reveal";
+import CarouselArrows from "./CarouselArrows";
 import ReviewCard from "./ReviewCard";
 import { paradise, platformReviews, reviewPlatforms } from "@/lib/paradise";
 
@@ -99,27 +100,14 @@ function PlatformBlock({ platformKey }: { platformKey: "tripadvisor" | "google" 
         ))}
       </div>
 
-      {/* Arrows */}
-      <div className="mt-5 flex items-center justify-center gap-3">
-        <button
-          type="button"
-          aria-label={`Previous ${platform.label} review`}
-          onClick={() => nudge(-1)}
-          disabled={!canPrev}
-          className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition-all hover:border-coral hover:bg-coral hover:text-white disabled:opacity-30 disabled:hover:border-line disabled:hover:bg-transparent disabled:hover:text-ink"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          aria-label={`Next ${platform.label} review`}
-          onClick={() => nudge(1)}
-          disabled={!canNext}
-          className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition-all hover:border-coral hover:bg-coral hover:text-white disabled:opacity-30 disabled:hover:border-line disabled:hover:bg-transparent disabled:hover:text-ink"
-        >
-          <ArrowRight className="h-4 w-4" />
-        </button>
-      </div>
+      <CarouselArrows
+        onPrev={() => nudge(-1)}
+        onNext={() => nudge(1)}
+        canPrev={canPrev}
+        canNext={canNext}
+        label={`${platform.label} reviews`}
+        className="mt-6 justify-center"
+      />
     </div>
   );
 }
@@ -134,9 +122,6 @@ export default function Reviews() {
     <section id="reviews" className="bg-white py-24 sm:py-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <Reveal variant="up" className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow eyebrow-lined justify-center text-coral-dark flex">
-            Traveller Reviews
-          </p>
           <h2 className="display mt-4 text-4xl text-ink sm:text-5xl">
             In our travellers&apos; <span className="display-accent">own words.</span>
           </h2>

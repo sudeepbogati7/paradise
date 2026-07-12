@@ -46,9 +46,6 @@ export default function TravellerStrip() {
     <section className="border-y border-line bg-cream-deep py-20">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <Reveal variant="up" className="mx-auto mb-11 max-w-2xl text-center">
-          <p className="eyebrow eyebrow-lined justify-center text-coral-dark flex">
-            Recently On The Trail
-          </p>
           <h2 className="display mt-4 text-3xl text-ink sm:text-4xl">
             Real guests, <span className="display-accent">real moments.</span>
           </h2>

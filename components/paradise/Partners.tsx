@@ -12,7 +12,7 @@ export default function Partners() {
     <section className="bg-white py-16">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <Reveal variant="up" className="mx-auto mb-10 max-w-xl text-center">
-          <p className="eyebrow eyebrow-lined justify-center text-coral-dark flex">
+          <p className="eyebrow flex justify-center text-coral-dark">
             We&apos;re Associated With
           </p>
           <p className="mt-4 text-[0.9rem] leading-relaxed text-ink-soft">

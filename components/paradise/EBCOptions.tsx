@@ -13,9 +13,6 @@ export default function EBCOptions() {
     <section id="ebc-options" className="bg-cream py-24 sm:py-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <Reveal variant="up" className="mx-auto mb-14 max-w-2xl text-center">
-          <p className="eyebrow eyebrow-lined justify-center text-coral-dark flex">
-            Journeys, Elevated
-          </p>
           <h2 className="display mt-4 text-4xl text-ink sm:text-5xl">
             Popular Luxury Trek{" "}
             <span className="display-accent">options.</span>
@@ -32,28 +29,22 @@ export default function EBCOptions() {
               <div
                 className={`relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white p-7 transition-all duration-400 hover:-translate-y-1.5 ${
                   o.best
-                    ? "border-coral shadow-[0_28px_60px_rgba(240,123,29,0.16)] lg:-mt-4 lg:mb-4"
+                    ? "border-coral shadow-[0_28px_60px_rgba(240,123,29,0.16)]"
                     : "border-line hover:border-coral/40 hover:shadow-[0_22px_50px_rgba(10,10,10,0.09)]"
                 }`}
               >
-                {o.best && (
-                  <span className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-coral px-3 py-1 text-[0.58rem] font-extrabold uppercase tracking-[0.14em] text-white shadow">
-                    <Star className="h-3 w-3 fill-white" /> {o.badge}
-                  </span>
-                )}
-                {!o.best && (
-                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-ink/[0.05] px-3 py-1 text-[0.58rem] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
-                    {o.badge}
-                  </span>
-                )}
-
-                <h3
-                  className={`display mt-4 text-2xl leading-snug text-ink ${
-                    o.best ? "pr-24" : ""
+                {/* Consistent badge chip in-flow for every card, so titles and
+                    rows align across the row. */}
+                <span
+                  className={`inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-[0.58rem] font-extrabold uppercase tracking-[0.14em] ${
+                    o.best ? "bg-coral text-white" : "bg-ink/[0.05] text-ink-soft"
                   }`}
                 >
-                  {o.name}
-                </h3>
+                  {o.best && <Star className="h-3 w-3 fill-white" />}
+                  {o.badge}
+                </span>
+
+                <h3 className="display mt-4 text-2xl leading-snug text-ink">{o.name}</h3>
 
                 <div className="mt-4 flex items-center gap-4 text-[0.78rem] font-bold text-ink-soft">
                   <span className="inline-flex items-center gap-1.5">

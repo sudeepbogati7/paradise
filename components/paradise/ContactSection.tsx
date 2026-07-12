@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, ChevronDown, Mail, MapPin, Phone, Send } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
@@ -24,11 +24,10 @@ const label =
 export default function ContactSection() {
   const treks = useExpeditions().filter((e) => e.kind !== "peak");
   const [state, action, pending] = useActionState<ContactState, FormData>(submitContact, undefined);
-  const [sent, setSent] = useState(false);
-
-  useEffect(() => {
-    if (state?.ok) setSent(true);
-  }, [state]);
+  // "sent" is derived from the action result; `dismissed` lets the user send
+  // another enquiry without an effect (avoids set-state-in-effect).
+  const [dismissed, setDismissed] = useState(false);
+  const sent = Boolean(state?.ok) && !dismissed;
 
   return (
     <section id="contact" className="relative overflow-hidden bg-dark py-24 text-cream sm:py-32">
@@ -44,9 +43,6 @@ export default function ContactSection() {
       <div className="relative z-10 mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         {/* Pitch + direct lines */}
         <Reveal variant="up">
-          <p className="eyebrow eyebrow-lined text-coral-bright">
-            Speak to an Expert
-          </p>
           <h2 className="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
             Tell us where you
             <br />
@@ -136,7 +132,7 @@ export default function ContactSection() {
                   within a day.
                 </p>
                 <button
-                  onClick={() => setSent(false)}
+                  onClick={() => setDismissed(true)}
                   className="mt-8 text-[0.7rem] font-extrabold uppercase tracking-[0.18em] text-coral-bright"
                 >
                   Send another enquiry

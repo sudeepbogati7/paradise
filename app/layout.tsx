@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import { Lora, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/providers/AuthProvider";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 
-// Classic, professional serif for headings (replaces the more decorative
-// Cormorant Garamond) — the CSS var name is kept for compatibility.
-const cormorant = Lora({
+// Professional, modern sans for headings (replaces the serif display face).
+// The CSS var name is kept for compatibility across the codebase.
+const cormorant = Plus_Jakarta_Sans({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  weight: ["500", "600", "700", "800"],
 });
 
 // Neutral, professional sans for body/UI text.

@@ -14,7 +14,7 @@ import {
   SafetyIllo,
   ServiceIllo,
   ValueIllo,
-} from "@/components/paradise/illustrations";
+} from "@/components/paradise/why-illustrations";
 
 export const metadata: Metadata = {
   title: "Why Paradise Adventure — Our Promise in the Himalaya",

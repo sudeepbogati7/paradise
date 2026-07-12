@@ -19,7 +19,6 @@ export default async function BlogTeaser() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <Reveal variant="up">
-            <p className="eyebrow eyebrow-lined text-coral-dark">The Journal</p>
             <h2 className="display mt-4 max-w-xl text-4xl text-ink sm:text-5xl">
               Stories from the <span className="display-accent">mountains.</span>
             </h2>

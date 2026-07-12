@@ -33,45 +33,322 @@ export const paradise = {
 
 /* ----------------------------------------------------------------- */
 /*  Navigation                                                        */
+/*                                                                     */
+/*  Top items come in three shapes:                                    */
+/*   • { href }                    — a plain link (Contact)            */
+/*   • { children }                — a simple dropdown list (Company)  */
+/*   • { mega }                    — a two-panel mega-menu: a left      */
+/*                                   category rail whose active tab     */
+/*                                   swaps the right-side link list.    */
 /* ----------------------------------------------------------------- */
 export type PNavChild = { label: string; href: string; note?: string };
-export type PNavItem = { label: string; href: string; children?: PNavChild[] };
+
+/** One category in a mega-menu: a rail label + the links it reveals. */
+export type PNavCategory = {
+  label: string;
+  /** the category's own landing page (rail item is clickable too) */
+  href: string;
+  links: PNavChild[];
+};
+
+export type PNavItem = {
+  label: string;
+  href: string;
+  children?: PNavChild[];
+  mega?: PNavCategory[];
+};
 
 export const paradiseNav: PNavItem[] = [
-  { label: "Home", href: "/" },
   {
-    label: "Nepal Treks",
-    href: "/treks",
-    children: [
-      { label: "Kanchenjunga Base Camp", href: "/treks/kanchenjunga", note: "24 days · 5,143 m" },
-      { label: "Upper Dolpo Traverse", href: "/treks/dolpo", note: "21 days · 5,360 m" },
-      { label: "Upper Mustang — Forbidden Kingdom", href: "/treks/upper-mustang", note: "16 days · 3,840 m" },
-      { label: "Manaslu & Tsum Valley", href: "/treks/manaslu-tsum", note: "18 days · 5,106 m" },
-      { label: "Nar & Phu Hidden Valleys", href: "/treks/nar-phu", note: "14 days · 5,320 m" },
-      { label: "Pikey Peak in Comfort", href: "/treks/pikey-peak", note: "7 days · 4,065 m" },
-      { label: "All Nepal treks", href: "/treks", note: "Browse the full collection" },
+    label: "Nepal",
+    href: "/journeys/nepal",
+    mega: [
+      {
+        label: "Trekking in Nepal",
+        href: "/treks",
+        links: [
+          { label: "Everest Base Camp Trek", href: "/treks?q=everest" },
+          { label: "Everest Base Camp with Helicopter Return", href: "/treks?q=everest" },
+          { label: "Annapurna Base Camp Trek", href: "/treks?q=annapurna" },
+          { label: "Annapurna Circuit Trek", href: "/treks?q=annapurna" },
+          { label: "Manaslu Circuit Trek", href: "/treks/manaslu-tsum" },
+          { label: "Manaslu & Tsum Valley Trek", href: "/treks/manaslu-tsum" },
+          { label: "Upper Mustang Trek", href: "/treks/upper-mustang" },
+          { label: "Kanchenjunga Base Camp Trek", href: "/treks/kanchenjunga" },
+          { label: "Upper Dolpo Trek", href: "/treks/dolpo" },
+          { label: "Nar & Phu Valley Trek", href: "/treks/nar-phu" },
+          { label: "All Nepal treks", href: "/treks" },
+        ],
+      },
+      {
+        label: "Luxury Treks",
+        href: "/journeys/luxury-treks",
+        links: [
+          { label: "Luxury Everest View Heli Trek", href: "/tours/luxury-travel" },
+          { label: "Annapurna in Luxury", href: "/tours/luxury-travel" },
+          { label: "VIP Everest Base Camp Trek", href: "/tours/luxury-travel" },
+          { label: "Everest Base Camp Luxury Trek", href: "/tours/luxury-travel" },
+          { label: "Luxury EBC Trek with Helicopter Return", href: "/tours/helicopter-tours" },
+          { label: "All luxury treks", href: "/journeys/luxury-treks" },
+        ],
+      },
+      {
+        label: "Cultural Tour & Sightseeing",
+        href: "/tours/cultural-tours",
+        links: [
+          { label: "Kathmandu Heritage Tour", href: "/tours/cultural-tours" },
+          { label: "Glimpse of Nepal", href: "/tours/cultural-tours" },
+          { label: "Kathmandu & Pokhara Unveiled", href: "/tours/cultural-tours" },
+          { label: "Nepal Heritage Tour", href: "/tours/cultural-tours" },
+          { label: "Upper Mustang Tiji Festival Tour", href: "/tours/cultural-tours" },
+          { label: "All cultural tours", href: "/tours/cultural-tours" },
+        ],
+      },
+      {
+        label: "Luxury Tours",
+        href: "/tours/luxury-travel",
+        links: [
+          { label: "Kathmandu Luxury Tour", href: "/tours/luxury-travel" },
+          { label: "Kathmandu & Pokhara Luxury Tour", href: "/tours/luxury-travel" },
+          { label: "Best of Nepal", href: "/tours/luxury-travel" },
+          { label: "All luxury tours", href: "/tours/luxury-travel" },
+        ],
+      },
+      {
+        label: "Day Trips",
+        href: "/journeys/day-trips",
+        links: [
+          { label: "Everest Base Camp Helicopter Tour", href: "/tours/helicopter-tours" },
+          { label: "Scenic Mountain Flight (Everest)", href: "/tours/helicopter-tours" },
+          { label: "Day Tour to UNESCO Heritage Sites", href: "/tours/cultural-tours" },
+          { label: "Kathmandu Uncovered with Nagarkot", href: "/tours/cultural-tours" },
+          { label: "All day trips", href: "/journeys/day-trips" },
+        ],
+      },
+      {
+        label: "Multi Country Tours",
+        href: "/journeys/multi-country",
+        links: [
+          { label: "Nepal & Tibet — 15 Days", href: "/journeys/multi-country" },
+          { label: "Nepal & Bhutan — 15 Days", href: "/journeys/multi-country" },
+          { label: "Nepal, Tibet & Bhutan — 20 Days", href: "/journeys/multi-country" },
+        ],
+      },
+      {
+        label: "Extend Your Trip",
+        href: "/journeys/extend-your-trip",
+        links: [
+          { label: "Chitwan Jungle Safari", href: "/tours/wildlife-safari" },
+          { label: "Bardia Jungle Safari", href: "/tours/wildlife-safari" },
+          { label: "Paragliding in Pokhara", href: "/journeys/extend-your-trip" },
+          { label: "Trishuli River Rafting", href: "/journeys/extend-your-trip" },
+        ],
+      },
     ],
   },
   {
-    label: "Tours",
-    href: "/tours",
-    children: [
-      { label: "Luxury Travel", href: "/tours/luxury-travel", note: "Private, five-star journeys" },
-      { label: "Cultural Tours", href: "/tours/cultural-tours", note: "Kathmandu valley & beyond" },
-      { label: "Tibet Tours", href: "/tours/tibet-tours", note: "Lhasa & the high plateau" },
-      { label: "Bhutan Tours", href: "/tours/bhutan-tours", note: "The last Himalayan kingdom" },
-      { label: "Helicopter Tours", href: "/tours/helicopter-tours", note: "Everest by private heli" },
-      { label: "Wildlife Safari", href: "/tours/wildlife-safari", note: "Chitwan & Bardia" },
-      { label: "All tours", href: "/tours", note: "The full collection" },
+    label: "Bhutan",
+    href: "/tours/bhutan-tours",
+    mega: [
+      {
+        label: "Cultural Tour & Sightseeing",
+        href: "/tours/bhutan-tours",
+        links: [
+          { label: "Bhutan Vistas Tour — 5 Days", href: "/tours/bhutan-tours" },
+          { label: "Bhutan Cultural Tour — 10 Days", href: "/tours/bhutan-tours" },
+          { label: "Hidden Valley — 11 Days", href: "/tours/bhutan-tours" },
+          { label: "Bhutan Multi Sports Tour — 11 Days", href: "/tours/bhutan-tours" },
+        ],
+      },
+      {
+        label: "Trekking in Bhutan",
+        href: "/tours/bhutan-tours",
+        links: [
+          { label: "Druk Path Trek — 8 Days", href: "/tours/bhutan-tours" },
+          { label: "Jumolhari Trek — 12 Days", href: "/tours/bhutan-tours" },
+          { label: "Laya Gasa Trek — 18 Days", href: "/tours/bhutan-tours" },
+        ],
+      },
+      {
+        label: "Festival Tours",
+        href: "/tours/bhutan-tours",
+        links: [
+          { label: "Paro Tshechu Festival — 8 Days", href: "/tours/bhutan-tours" },
+          { label: "Punakha Tsechu — 9 Days", href: "/tours/bhutan-tours" },
+          { label: "Bumthang Tangbi — 11 Days", href: "/tours/bhutan-tours" },
+          { label: "Bhutan Ura Yakchoe — 12 Days", href: "/tours/bhutan-tours" },
+        ],
+      },
     ],
   },
-  { label: "About", href: "/about" },
-  { label: "Journal", href: "/blog" },
-  { label: "Contact", href: "/#contact" },
+  {
+    label: "Tibet",
+    href: "/tours/tibet-tours",
+    mega: [
+      {
+        label: "Cultural Tour & Sightseeing",
+        href: "/tours/tibet-tours",
+        links: [
+          { label: "Lhasa Tour from Kathmandu — 10 Days", href: "/tours/tibet-tours" },
+          { label: "Lhasa Overland Tour from Kathmandu — 13 Days", href: "/tours/tibet-tours" },
+          { label: "Kathmandu to Lhasa Overland with EBC — 15 Days", href: "/tours/tibet-tours" },
+          { label: "Tibet Tour with Everest Base Camp via Lhasa — 15 Days", href: "/tours/tibet-tours" },
+          { label: "Kailash Mansarovar Yatra — 16 Days", href: "/tours/tibet-tours" },
+        ],
+      },
+      {
+        label: "Trekking in Tibet",
+        href: "/tours/tibet-tours",
+        links: [
+          { label: "Everest Base Camp (North) Trek", href: "/tours/tibet-tours" },
+          { label: "Kailash Kora Trek", href: "/tours/tibet-tours" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Company",
+    href: "/about",
+    children: [
+      { label: "About Us", href: "/about" },
+      { label: "Why Paradise?", href: "/why-paradise" },
+      { label: "Legal Documents", href: "/legal" },
+      { label: "Terms and Conditions", href: "/legal/terms" },
+      { label: "Request a Brochure", href: "/contact" },
+      { label: "Blog", href: "/blog" },
+      { label: "Meet our Founder", href: "/about#founder" },
+    ],
+  },
+  {
+    label: "Guidance",
+    href: "/guidance",
+    children: [
+      { label: "Gear list", href: "/guidance/gear-list" },
+      { label: "Altitude & acclimatisation", href: "/guidance/altitude-sickness" },
+      { label: "Nepal visa & arrival", href: "/guidance/nepal-visa" },
+      { label: "TIMS & trekking permits", href: "/guidance/permits" },
+      { label: "When to come & travel tips", href: "/guidance/travel-suggestions" },
+      { label: "Travel insurance", href: "/guidance/travel-insurance" },
+    ],
+  },
+  { label: "Contact", href: "/contact" },
 ];
 
 /* ----------------------------------------------------------------- */
-/*  Hero slider (5–6 photos, Ken Burns crossfade)                     */
+/*  Journey category landing pages (/journeys/[category]).            */
+/*  Data-driven so the mega-menu category links always resolve.       */
+/* ----------------------------------------------------------------- */
+export type JourneyCategory = {
+  slug: string;
+  title: string;
+  lead: string;
+  intro: string;
+  image: string;
+  /** how to populate the trip grid on the landing page */
+  source:
+    | { kind: "treks" }
+    | { kind: "tours"; slugs: string[] }
+    | { kind: "custom"; items: { name: string; meta: string; href: string; image: string; blurb: string }[] };
+};
+
+export const journeyCategories: JourneyCategory[] = [
+  {
+    slug: "nepal",
+    title: "Nepal",
+    lead: "Everest, Annapurna and the great trails.",
+    intro:
+      "Home of our finest journeys — from the classic base-camp treks to the restricted, roadless corners few operators reach. Walk it your way, in five-star comfort.",
+    image: photos.himalayas,
+    source: { kind: "treks" },
+  },
+  {
+    slug: "luxury-treks",
+    title: "Luxury Treks",
+    lead: "The great trails, walked in five-star comfort.",
+    intro:
+      "Hand-picked lodges with the finest views, curated dining at altitude, helicopter connections on demand and a dedicated team whose only job is your comfort. Same legendary trails — a completely different way to walk them.",
+    image: photos.accommodation,
+    source: {
+      kind: "tours",
+      slugs: ["luxury-travel", "helicopter-tours"],
+    },
+  },
+  {
+    slug: "day-trips",
+    title: "Day Trips",
+    lead: "The Himalaya in a single, unforgettable day.",
+    intro:
+      "Short on time? Fly to Everest for breakfast, take a scenic mountain flight, or spend a day among the UNESCO heritage sites of the Kathmandu Valley.",
+    image: photos.khumbu,
+    source: {
+      kind: "custom",
+      items: [
+        { name: "Everest Base Camp Helicopter Tour", meta: "1 Day", href: "/tours/helicopter-tours", image: photos.khumbu, blurb: "Land beneath Everest and be back for lunch." },
+        { name: "Scenic Mountain Flight (Everest)", meta: "1 Day", href: "/tours/helicopter-tours", image: photos.himalayas, blurb: "An hour eye-to-eye with the highest peaks on earth." },
+        { name: "UNESCO Heritage Day Tour", meta: "1 Day", href: "/tours/cultural-tours", image: photos.nepal, blurb: "Seven World Heritage sites with a storyteller guide." },
+        { name: "Kathmandu Uncovered with Nagarkot", meta: "1 Day", href: "/tours/cultural-tours", image: photos.nepal, blurb: "Old-city courtyards and a Himalayan sunrise." },
+      ],
+    },
+  },
+  {
+    slug: "multi-country",
+    title: "Multi-Country Tours",
+    lead: "Nepal, Tibet and Bhutan — woven into one journey.",
+    intro:
+      "Cross the great Himalaya in a single trip. Combine the trails of Nepal, the plateau of Tibet and the kingdom of Bhutan with our teams handling every border and permit.",
+    image: photos.demali,
+    source: {
+      kind: "custom",
+      items: [
+        { name: "Nepal & Tibet", meta: "15 Days", href: "/contact", image: photos.demali, blurb: "Kathmandu, Lhasa and the road to Everest's north face." },
+        { name: "Nepal & Bhutan", meta: "15 Days", href: "/contact", image: photos.nepal, blurb: "The trails of Nepal and the dzongs of the last kingdom." },
+        { name: "Nepal, Tibet & Bhutan", meta: "20 Days", href: "/contact", image: photos.himalayas, blurb: "The grand traverse of the three Himalayan lands." },
+      ],
+    },
+  },
+  {
+    slug: "extend-your-trip",
+    title: "Extend Your Trip",
+    lead: "Add a wild, warm or watery day to your journey.",
+    intro:
+      "Come off the mountain into the jungle, onto the river or over the lake. Short add-ons that round out a Himalayan trip.",
+    image: photos.nepal,
+    source: {
+      kind: "custom",
+      items: [
+        { name: "Chitwan Jungle Safari", meta: "3 Days", href: "/tours/wildlife-safari", image: photos.nepal, blurb: "One-horned rhino and tiger country in the lowland Terai." },
+        { name: "Bardia Jungle Safari", meta: "4 Days", href: "/tours/wildlife-safari", image: photos.walking, blurb: "Nepal's wildest, least-visited national park." },
+        { name: "Paragliding in Pokhara", meta: "1 Day", href: "/contact", image: photos.himalayas, blurb: "Soar over Phewa Lake beneath the Annapurnas." },
+        { name: "Trishuli River Rafting", meta: "1 Day", href: "/contact", image: photos.khumbu, blurb: "White water on the way between Kathmandu and Pokhara." },
+      ],
+    },
+  },
+];
+
+export const getJourneyCategory = (slug: string) =>
+  journeyCategories.find((c) => c.slug === slug);
+
+/* ----------------------------------------------------------------- */
+/*  Hero (video background)                                           */
+/* ----------------------------------------------------------------- */
+export const hero = {
+  video: "/mount-aspiring-720.mp4",
+  poster: "/hero-poster.jpg",
+  heading: "Redefining Himalayan Luxury",
+  /** three phrases shown beneath the heading */
+  pillars: ["Private Treks", "Elite Service", "Extraordinary Experiences"],
+};
+
+/** Hero stat row — icon paths point to /public/stats. */
+export const heroStats: { value: string; label: string; icon: string }[] = [
+  { value: "500+", label: "Treks & Tours", icon: "/stats/trek-tours.png" },
+  { value: "10,000+", label: "Happy Travelers", icon: "/stats/happy-travellers.svg" },
+  { value: "24/7", label: "Customer Support", icon: "/stats/support.svg" },
+  { value: "100%", label: "Customizable Itineraries", icon: "/stats/custom-itenaries.svg" },
+];
+
+/* ----------------------------------------------------------------- */
+/*  Hero slider (legacy — retained for any photo-slider use)          */
 /* ----------------------------------------------------------------- */
 export type HeroSlide = {
   src: string;
@@ -403,12 +680,54 @@ export type Activity = {
 };
 
 export const activities: Activity[] = [
-  { name: "Trekking in Nepal", note: "Legendary trails, luxury lodges", href: "/treks", image: photos.walking, badge: "Popular" },
-  { name: "Climbing & Expedition", note: "6,000–8,000 m peaks", href: "/treks", image: photos.demali, badge: "Epic" },
-  { name: "Cultural & Sightseeing", note: "UNESCO heritage tours", href: "/tours/cultural-tours", image: photos.nepal },
-  { name: "Mountain Biking", note: "Off-road Himalayan rides", href: "/tours", image: photos.khumbu },
-  { name: "Luxury Travel", note: "Private, five-star journeys", href: "/tours/luxury-travel", image: photos.accommodation, badge: "VIP" },
+  { name: "Trekking in Nepal", note: "36 Trips", href: "/treks", image: photos.walking, badge: "36 Trips" },
+  { name: "Climbing and Expedition in Nepal", note: "7 Trips", href: "/journeys/nepal", image: photos.demali, badge: "7 Trips" },
+  { name: "Cultural Tour & Sightseeing in Nepal", note: "21 Trips", href: "/tours/cultural-tours", image: photos.nepal, badge: "21 Trips" },
+  { name: "Mountain Biking in Nepal", note: "6 Trips", href: "/journeys/nepal", image: photos.khumbu, badge: "6 Trips" },
+  { name: "Luxury Treks in Nepal", note: "7 Trips", href: "/journeys/luxury-treks", image: photos.accommodation, badge: "7 Trips" },
+  { name: "Luxury Tours in Nepal", note: "4 Trips", href: "/tours/luxury-travel", image: photos.himalayas, badge: "4 Trips" },
 ];
+
+/* ----------------------------------------------------------------- */
+/*  Best of Bhutan / Best of Tibet — curated trip cards.              */
+/* ----------------------------------------------------------------- */
+export type CountryTrip = {
+  name: string;
+  days: string;
+  price: string;
+  image: string;
+  href: string;
+};
+
+export const bhutanTrips: CountryTrip[] = [
+  { name: "Bhutan Vistas Tour", days: "5 Days", price: "from USD 1,400", image: photos.khumbu, href: "/tours/bhutan-tours" },
+  { name: "Druk Path Trek", days: "8 Days", price: "from USD 2,760", image: photos.walking, href: "/tours/bhutan-tours" },
+  { name: "Paro Tshechu Festival", days: "8 Days", price: "from USD 2,850", image: photos.nepal, href: "/tours/bhutan-tours" },
+  { name: "Bhutan Cultural Tour", days: "10 Days", price: "from USD 3,540", image: photos.demali, href: "/tours/bhutan-tours" },
+  { name: "Bhutan Multi Sports Tour", days: "11 Days", price: "Price on request", image: photos.himalayas, href: "/tours/bhutan-tours" },
+  { name: "Hidden Valley Trek", days: "11 Days", price: "from USD 3,900", image: photos.snowedIn, href: "/tours/bhutan-tours" },
+];
+
+export const tibetTrips: CountryTrip[] = [
+  { name: "Kailash Mansarovar Yatra", days: "16 Days", price: "from USD 3,200", image: photos.demali, href: "/tours/tibet-tours" },
+  { name: "Lhasa Tour from Kathmandu", days: "10 Days", price: "from USD 1,275", image: photos.nepal, href: "/tours/tibet-tours" },
+  { name: "Kathmandu to Lhasa Overland with EBC", days: "15 Days", price: "from USD 2,180", image: photos.khumbu, href: "/tours/tibet-tours" },
+  { name: "Tibet Everest Base Camp Tour", days: "14 Days", price: "from USD 1,050", image: photos.himalayas, href: "/tours/tibet-tours" },
+  { name: "Lhasa Overland Tour from Kathmandu", days: "13 Days", price: "from USD 1,970", image: photos.walking, href: "/tours/tibet-tours" },
+];
+
+/* ----------------------------------------------------------------- */
+/*  Speak-to-an-expert CTA band                                       */
+/* ----------------------------------------------------------------- */
+export const expertCta = {
+  title: "Speak to an Expert",
+  body:
+    "Need assistance with your booking? Our experts from various countries are here to help. Feel free to reach out with any questions or concerns.",
+  actionLabel: "Schedule a Call",
+  actionHref: "/contact",
+  personName: "Sujan",
+  personCountry: "Nepal",
+};
 
 /* ----------------------------------------------------------------- */
 /*  Popular Everest Base Camp options — 3-way comparison cards.        */
@@ -817,3 +1136,64 @@ export const footerServices = [
 
 export const footerBlurb =
   "Your trusted gateway to the Himalayas. We craft extraordinary trekking, cultural and luxury travel experiences across Nepal, Tibet and Bhutan — with heart, expertise and an unshakeable commitment to your safety and satisfaction.";
+
+/* ----------------------------------------------------------------- */
+/*  Footer — link columns (Destinations · Activities · Company ·       */
+/*  Useful Links) and the worldwide representatives block.            */
+/* ----------------------------------------------------------------- */
+export const footerDestinations = [
+  { label: "Nepal", href: "/journeys/nepal" },
+  { label: "Bhutan", href: "/tours/bhutan-tours" },
+  { label: "Tibet", href: "/tours/tibet-tours" },
+  { label: "Multi Country", href: "/journeys/multi-country" },
+];
+
+export const footerActivities = [
+  { label: "Trekking in Nepal", href: "/treks" },
+  { label: "Luxury Treks", href: "/journeys/luxury-treks" },
+  { label: "Climbing and Expedition", href: "/journeys/nepal" },
+  { label: "Mountain Biking in Nepal", href: "/journeys/nepal" },
+];
+
+export const footerCompany = [
+  { label: "About Us", href: "/about" },
+  { label: "Meet Our Team", href: "/about#our-team" },
+  { label: "Why Paradise?", href: "/why-paradise" },
+  { label: "Contact Us", href: "/contact" },
+];
+
+export const footerUseful = [
+  { label: "Blog", href: "/blog" },
+  { label: "Terms and Conditions", href: "/legal/terms" },
+  { label: "Sustainability Policy", href: "/legal/cookies" },
+  { label: "Privacy Policy", href: "/legal/privacy" },
+  { label: "Site Map", href: "/legal" },
+];
+
+export type Representative = {
+  name: string;
+  country: string;
+  phone: string;
+  whatsapp: boolean;
+  photo?: string;
+};
+
+export const representatives: Representative[] = [
+  { name: "Sujan", country: "Nepal", phone: "+977 9851233710", whatsapp: true, photo: "/deepak-thapa.jpg" },
+  { name: "Prem", country: "Nepal", phone: "+977 9851102225", whatsapp: true, photo: "/Bibek-Basnet.jpg" },
+  { name: "Kathy", country: "USA", phone: "+1 8773060650", whatsapp: false },
+  { name: "Melanie", country: "Switzerland", phone: "+41 765662003", whatsapp: true },
+  { name: "Abex", country: "Indonesia", phone: "+62 81270160460", whatsapp: true },
+  { name: "Sihyoung", country: "South Korea", phone: "+82 1093401692", whatsapp: true },
+];
+
+export const headOffice = {
+  label: "Head Office",
+  address: "A-One Business Complex, Thamel, Kathmandu, Nepal",
+  phones: ["+977 14523719", "+977 14523720"],
+  hours: "10:00 AM to 6:00 PM",
+  email: "info@paradiseadventurenepal.com",
+  sosLabel: "Emergency SOS (24/7)",
+  sosWhatsapp: "+977 9851102225",
+  sosMobile: "+977 9802002225",
+};

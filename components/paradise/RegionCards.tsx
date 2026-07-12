@@ -13,7 +13,6 @@ export default function RegionCards() {
     <section id="regions" className="bg-white py-24 sm:py-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <Reveal variant="up" className="mb-12 max-w-2xl">
-          <p className="eyebrow eyebrow-lined text-coral-dark">Where We Travel</p>
           <h2 className="display mt-4 text-4xl text-ink sm:text-5xl">
             Journey to the{" "}
             <span className="display-accent">Himalayan lands.</span>

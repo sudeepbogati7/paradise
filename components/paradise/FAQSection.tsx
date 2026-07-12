@@ -18,9 +18,6 @@ export default function FAQSection() {
       <div className="mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <Reveal variant="up">
-            <p className="eyebrow eyebrow-lined text-coral-dark">
-              Good To Know
-            </p>
             <h2 className="display mt-4 text-4xl text-ink sm:text-5xl">
               Questions, <span className="display-accent">answered.</span>
             </h2>

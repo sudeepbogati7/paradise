@@ -33,9 +33,6 @@ export default async function FeaturedTreks() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <Reveal variant="up">
-            <p className="eyebrow eyebrow-lined text-coral-dark">
-              Signature Journeys
-            </p>
             <h2 className="display mt-4 max-w-2xl text-4xl text-ink sm:text-5xl">
               Treks curated for the{" "}
               <span className="display-accent">discerning few.</span>

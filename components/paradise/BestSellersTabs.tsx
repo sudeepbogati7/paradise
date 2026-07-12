@@ -4,8 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   Clock,
   Flame,
@@ -18,6 +16,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import CarouselArrows from "./CarouselArrows";
 
 export type BestSellerCard = {
   slug: string;
@@ -127,9 +126,6 @@ export default function BestSellersTabs({ buckets }: { buckets: Bucket[] }) {
     <section id="best-sellers" className="bg-cream py-20 sm:py-24">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <Reveal variant="up" className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow eyebrow-lined justify-center text-coral-dark flex">
-            Handpicked Journeys
-          </p>
           <h2 className="display mt-4 text-4xl text-ink sm:text-5xl">
             Our best-loved <span className="display-accent">adventures.</span>
           </h2>
@@ -231,26 +227,14 @@ export default function BestSellersTabs({ buckets }: { buckets: Bucket[] }) {
 
         {/* Prev / next — only shown when the row overflows its columns */}
         {overflowing && (
-          <div className="mt-8 flex items-center justify-center gap-3">
-            <button
-              type="button"
-              aria-label="Previous journeys"
-              onClick={() => nudge(-1)}
-              disabled={!canPrev}
-              className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-all hover:border-coral hover:bg-coral hover:text-white disabled:opacity-30 disabled:hover:border-line disabled:hover:bg-transparent disabled:hover:text-ink"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next journeys"
-              onClick={() => nudge(1)}
-              disabled={!canNext}
-              className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-all hover:border-coral hover:bg-coral hover:text-white disabled:opacity-30 disabled:hover:border-line disabled:hover:bg-transparent disabled:hover:text-ink"
-            >
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
+          <CarouselArrows
+            onPrev={() => nudge(-1)}
+            onNext={() => nudge(1)}
+            canPrev={canPrev}
+            canNext={canNext}
+            label="journeys"
+            className="mt-8 justify-center"
+          />
         )}
       </div>
     </section>
