@@ -1,6 +1,11 @@
 import { getAllTreks } from "@/lib/expeditions";
-import { tours } from "@/lib/tours";
-import { bestSellerTabs, type BestSellerTab } from "@/lib/paradise";
+import {
+  bestSellerTabs,
+  bhutanTrips,
+  tibetTrips,
+  type BestSellerTab,
+  type CountryTrip,
+} from "@/lib/paradise";
 import BestSellersTabs, { type BestSellerCard } from "./BestSellersTabs";
 
 /**
@@ -34,22 +39,20 @@ export default async function BestSellers() {
 
   const dayNum = (d: string) => parseInt(d, 10) || 99;
 
-  /** Map a tour (Bhutan/Tibet) into the trek-card shape. */
-  const tourCards = (slugs: string[]): BestSellerCard[] =>
-    tours
-      .filter((t) => slugs.includes(t.slug))
-      .map((t) => ({
-        slug: t.slug,
-        href: `/tours/${t.slug}`,
-        name: t.name,
-        region: t.kicker,
-        days: t.meta.duration,
-        altitude: t.meta.bestTime,
-        grade: t.meta.style,
-        price: "Enquire",
-        image: t.gallery?.[0]?.src ?? all[0].image,
-        tagline: t.lead,
-      }));
+  /** Map a country trip (Bhutan/Tibet) into the trek-card shape. */
+  const countryCards = (trips: CountryTrip[], region: string): BestSellerCard[] =>
+    trips.map((t) => ({
+      slug: t.name,
+      href: t.href,
+      name: t.name,
+      region,
+      days: t.days,
+      altitude: "Guided",
+      grade: "Cultural",
+      price: t.price,
+      image: t.image,
+      tagline: `A signature ${region} journey`,
+    }));
 
   const bucketFor = (match: BestSellerTab["match"]): BestSellerCard[] => {
     switch (match) {
@@ -63,14 +66,10 @@ export default async function BestSellers() {
         return [...all].sort((a, b) => dayNum(a.days) - dayNum(b.days)).slice(0, 8).map(toCard);
       case "cultural":
         return [...all].sort((a, b) => dayNum(b.days) - dayNum(a.days)).slice(0, 8).map(toCard);
-      case "bhutan": {
-        const t = tourCards(["bhutan-tours"]);
-        return t.length ? t : all.slice(0, 4).map(toCard);
-      }
-      case "tibet": {
-        const t = tourCards(["tibet-tours"]);
-        return t.length ? t : all.slice(0, 4).map(toCard);
-      }
+      case "bhutan":
+        return countryCards(bhutanTrips, "Bhutan");
+      case "tibet":
+        return countryCards(tibetTrips, "Tibet");
     }
   };
 

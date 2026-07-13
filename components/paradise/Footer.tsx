@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Clock, Mail, Phone } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import Reveal from "@/components/ui/Reveal";
@@ -21,7 +20,6 @@ import {
   footerUseful,
   headOffice,
   paradise,
-  representatives,
 } from "@/lib/paradise";
 
 const socialLinks = [
@@ -116,75 +114,73 @@ export default function Footer({ showNewsletter = false }: { showNewsletter?: bo
             </div>
           </div>
 
-          {/* Contact + worldwide representatives + awards */}
-          <div className="mt-10 grid gap-10 rounded-2xl border border-white/10 bg-white/[0.02] p-7 sm:p-9 lg:grid-cols-[1fr_1.3fr_0.9fr]">
+          {/* Talk to us · Head office · Award */}
+          <div className="mt-10 grid gap-8 rounded-2xl border border-white/10 bg-white/[0.02] p-7 sm:p-9 lg:grid-cols-3 lg:gap-0">
+            {/* Talk to us — one clear line of contact */}
+            <div className="lg:pr-9">
+              <h3 className="text-[0.72rem] font-extrabold uppercase tracking-[0.24em] text-cream">
+                Talk To Us
+              </h3>
+              <p className="mt-4 text-sm leading-relaxed text-cream/60">
+                Questions, custom itineraries or a booking — reach a real travel
+                designer, usually within a day.
+              </p>
+              <div className="mt-5 space-y-3">
+                <a
+                  href={`https://wa.me/${paradise.whatsapp}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2.5 text-sm font-semibold text-cream transition-colors hover:text-coral-bright"
+                >
+                  <WhatsappIcon className="h-4 w-4 shrink-0 text-tripadvisor" />
+                  {paradise.phone}
+                </a>
+                <a
+                  href={`mailto:${paradise.email}`}
+                  className="flex items-center gap-2.5 break-all text-sm text-cream/70 transition-colors hover:text-coral-bright"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-coral" />
+                  {paradise.email}
+                </a>
+              </div>
+              <Link
+                href="/contact"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-[0.68rem] font-extrabold uppercase tracking-[0.16em] text-white transition-colors hover:bg-coral-dark"
+              >
+                Plan Your Trip
+              </Link>
+            </div>
+
             {/* Head office */}
-            <div>
-              <span className="inline-block rounded-md bg-coral px-2.5 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-white">
-                {headOffice.label}
-              </span>
-              <p className="mt-4 text-sm font-bold leading-relaxed text-cream">{headOffice.address}</p>
-              <p className="mt-3 inline-flex items-center gap-2.5 text-sm text-cream/65">
+            <div className="border-white/10 lg:border-x lg:px-9">
+              <h3 className="text-[0.72rem] font-extrabold uppercase tracking-[0.24em] text-cream">
+                Head Office
+              </h3>
+              <p className="mt-4 text-sm font-semibold leading-relaxed text-cream/85">
+                {headOffice.address}
+              </p>
+              <p className="mt-3 inline-flex items-center gap-2.5 text-sm text-cream/60">
                 <Phone className="h-4 w-4 shrink-0 text-coral" />
                 {headOffice.phones.join(" · ")}
               </p>
-              <p className="mt-2 inline-flex items-center gap-2.5 text-sm text-cream/65">
+              <p className="mt-2 inline-flex items-center gap-2.5 text-sm text-cream/60">
                 <Clock className="h-4 w-4 shrink-0 text-coral" />
-                Time: {headOffice.hours}
+                {headOffice.hours}
               </p>
-              <a
-                href={`mailto:${headOffice.email}`}
-                className="mt-2 inline-flex items-center gap-2.5 break-all text-sm text-cream/65 transition-colors hover:text-coral-bright"
-              >
-                <Mail className="h-4 w-4 shrink-0 text-coral" />
-                {headOffice.email}
-              </a>
-              <div className="mt-5 border-t border-white/10 pt-4 text-sm">
-                <p className="font-bold text-coral-bright">{headOffice.sosLabel}</p>
-                <p className="mt-1 text-cream/65">WhatsApp: <span className="font-semibold text-cream">{headOffice.sosWhatsapp}</span></p>
-                <p className="text-cream/65">Mobile: <span className="font-semibold text-cream">{headOffice.sosMobile}</span></p>
+              <div className="mt-4 rounded-xl border border-coral/25 bg-coral/[0.06] px-4 py-3 text-sm">
+                <p className="text-[0.66rem] font-extrabold uppercase tracking-[0.16em] text-coral-bright">
+                  {headOffice.sosLabel}
+                </p>
+                <p className="mt-1 font-semibold text-cream">{headOffice.sosWhatsapp}</p>
               </div>
             </div>
 
-            {/* Worldwide representatives */}
-            <div className="border-white/10 lg:border-x lg:px-9">
-              <h3 className="text-sm font-bold text-cream">Speak with our worldwide representative</h3>
-              <ul className="mt-5 grid gap-x-6 gap-y-5 sm:grid-cols-2">
-                {representatives.map((r) => (
-                  <li key={r.name} className="flex items-center gap-3">
-                    <span className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-coral text-[0.7rem] font-extrabold text-white">
-                      {r.photo ? (
-                        <Image src={r.photo} alt={r.name} fill sizes="44px" className="object-cover" />
-                      ) : (
-                        r.name.slice(0, 2).toUpperCase()
-                      )}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-cream/45">
-                        {r.country}
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <span className="text-sm font-bold text-cream">{r.name}</span>
-                        {r.whatsapp && <WhatsappIcon className="h-3.5 w-3.5 text-tripadvisor" />}
-                      </span>
-                      <a
-                        href={`tel:${r.phone.replace(/\s/g, "")}`}
-                        className="block text-[0.78rem] text-cream/60 transition-colors hover:text-coral-bright"
-                      >
-                        {r.phone}
-                      </a>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Awards */}
-            <div className="flex flex-col items-center justify-center gap-3 text-center">
+            {/* Award */}
+            <div className="flex flex-col items-center justify-center gap-3 text-center lg:pl-9">
               <span className="grid h-16 w-16 place-items-center rounded-full border border-white/15 text-tripadvisor">
                 <TripadvisorIcon className="h-8 w-8" />
               </span>
-              <p className="text-[0.82rem] font-bold leading-snug text-cream">
+              <p className="text-[0.9rem] font-bold leading-snug text-cream">
                 Tripadvisor Travellers&apos; Choice
               </p>
               <p className="text-[0.7rem] uppercase tracking-[0.18em] text-cream/50">

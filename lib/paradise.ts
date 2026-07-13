@@ -655,7 +655,7 @@ export const regionCards: RegionCard[] = [
     name: "Bhutan",
     blurb: "The last Himalayan kingdom — dzongs, festivals and the Tiger's Nest.",
     href: "/tours/bhutan-tours",
-    image: photos.khumbu,
+    image: "/bhutan.jpg",
     span: "std",
   },
   {
@@ -663,7 +663,7 @@ export const regionCards: RegionCard[] = [
     name: "Tibet",
     blurb: "Lhasa, the Potala and the high plateau to Everest's north face.",
     href: "/tours/tibet-tours",
-    image: photos.demali,
+    image: "/tibet.jpg",
     span: "std",
   },
 ];
