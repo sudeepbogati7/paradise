@@ -3,21 +3,24 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check, Phone } from "lucide-react";
 import OptionWheel from "@/components/modern/OptionWheel";
-import CardGlow from "@/components/modern/CardGlow";
 
 export type WheelItem = {
   label: string;
-  note: string;
-  href: string;
+  tagline: string;
+  description: string;
+  highlights: string[];
   image: string;
+  href: string;
+  ctaLabel: string;
 };
 
 /**
  * Explore the Himalaya — an interactive OptionWheel of ways to travel on the
- * left, with the selected experience's photo, description and CTA aside on the
- * right. Spin/drag/scroll the wheel or click a label; the panel follows.
+ * left; selecting one opens its full detail on the right, laid out as clean,
+ * open content (image + copy + links) rather than a card. Spin / drag / scroll
+ * the wheel or click a label; the detail follows.
  */
 export default function ExploreWheel({ items }: { items: WheelItem[] }) {
   const [active, setActive] = useState(0);
@@ -25,68 +28,89 @@ export default function ExploreWheel({ items }: { items: WheelItem[] }) {
   const labels = items.map((i) => i.label);
 
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-      {/* The wheel */}
+    <div className="grid items-center gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+      {/* The wheel — no selection box, just the curved list */}
       <div className="relative h-[22rem] sm:h-[26rem]">
-        {/* centre selection guide */}
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2">
-          <div className="mx-auto h-14 w-full max-w-md rounded-2xl border border-coral/25 bg-coral/5" />
-        </div>
         <OptionWheel
           items={labels}
           defaultSelected={0}
           onChange={(i) => setActive(i)}
           side="left"
-          fontSize={2}
-          spacing={1.5}
+          fontSize={1.9}
+          spacing={1.55}
           tilt={7}
-          blur={1.5}
-          fade={0.3}
-          minOpacity={0.12}
+          blur={1.6}
+          fade={0.32}
+          minOpacity={0.1}
           loop
-          textColor="#8b8680"
+          textColor="#9a938a"
           activeColor="#0a0a0a"
-          inset={24}
+          inset={8}
           className="relative z-10"
         />
       </div>
 
-      {/* Description aside — image + copy + CTA, changes with the wheel */}
-      <CardGlow radius={24} sheen>
-        <Link
-          href={cur.href}
-          className="group block bg-white"
-          aria-label={`Explore ${cur.label}`}
-        >
-          <div className="relative h-64 overflow-hidden sm:h-72">
-            {items.map((it, i) => (
-              <Image
-                key={it.label}
-                src={it.image}
-                alt={it.label}
-                fill
-                sizes="(min-width:1024px) 40vw, 100vw"
-                className={`object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  i === active ? "scale-100 opacity-100" : "scale-105 opacity-0"
-                }`}
-              />
-            ))}
-            <div className="absolute inset-0 bg-gradient-to-t from-dark/70 via-dark/10 to-transparent" />
-            <span className="absolute left-5 top-5 rounded-full bg-cream/95 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-ink shadow">
-              {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
-            </span>
-          </div>
+      {/* Full detail — plain, open content (no card chrome) */}
+      <div key={active} className="t-in grid gap-8 sm:grid-cols-[1fr_1.1fr] sm:items-center">
+        {/* Image */}
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
+          {items.map((it, i) => (
+            <Image
+              key={it.label}
+              src={it.image}
+              alt={it.label}
+              fill
+              sizes="(min-width:1024px) 32vw, 100vw"
+              className={`object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                i === active ? "scale-100 opacity-100" : "scale-105 opacity-0"
+              }`}
+            />
+          ))}
+        </div>
 
-          <div key={active} className="t-in p-7 sm:p-9">
-            <h3 className="display text-2xl text-ink sm:text-3xl">{cur.label}</h3>
-            <p className="mt-3 leading-relaxed text-ink-soft">{cur.note}</p>
-            <span className="mt-6 inline-flex items-center gap-2 text-[0.72rem] font-extrabold uppercase tracking-[0.18em] text-coral-dark">
-              Explore this journey
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        {/* Copy */}
+        <div className="flex flex-col">
+          <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-coral-dark">
+            <span className="tabular-nums">
+              {String(active + 1).padStart(2, "0")}
             </span>
+            <span className="mx-2 text-ink/30">/</span>
+            {cur.tagline}
+          </p>
+          <h3 className="display mt-3 text-3xl leading-tight text-ink sm:text-4xl">
+            {cur.label}
+          </h3>
+          <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-ink-soft">
+            {cur.description}
+          </p>
+
+          <ul className="mt-6 space-y-3">
+            {cur.highlights.map((h) => (
+              <li key={h} className="flex items-start gap-3 text-[0.9rem] font-semibold text-ink">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-coral" />
+                {h}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex flex-wrap items-center gap-6">
+            <Link
+              href={cur.href}
+              className="group inline-flex items-center gap-2 text-[0.75rem] font-extrabold uppercase tracking-[0.16em] text-ink transition-colors hover:text-coral-dark"
+            >
+              {cur.ctaLabel}
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-2 text-[0.75rem] font-extrabold uppercase tracking-[0.16em] text-ink-soft transition-colors hover:text-coral-dark"
+            >
+              <Phone className="h-3.5 w-3.5" />
+              Ask an expert
+            </Link>
           </div>
-        </Link>
-      </CardGlow>
+        </div>
+      </div>
     </div>
   );
 }

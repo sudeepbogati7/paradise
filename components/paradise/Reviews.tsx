@@ -48,7 +48,14 @@ function PlatformBlock({ platformKey }: { platformKey: "tripadvisor" | "google" 
         </a>
       </Reveal>
 
-      <EdgeCarousel ariaLabel={`${platform.label} reviews`} itemClass="w-[85vw] sm:w-[23rem]" fade="white">
+      <EdgeCarousel
+        ariaLabel={`${platform.label} reviews`}
+        itemClass="w-[85vw] sm:w-[23rem]"
+        fade="white"
+        speed={32}
+        reverse={isGoogle}
+        fullWidth
+      >
         {reviews.map((r, i) => (
           <div key={`${r.author}-${i}`} className="h-full">
             <ReviewCard review={r} />

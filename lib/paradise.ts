@@ -332,8 +332,11 @@ export const getJourneyCategory = (slug: string) =>
 /*  Hero (video background)                                           */
 /* ----------------------------------------------------------------- */
 export const hero = {
-  video: "/mount-aspiring-720.mp4",
-  poster: "/hero-poster.jpg",
+  /** optimized H.264 (broad support) + WebM (smaller, modern browsers) */
+  video: "/hero-220945.mp4",
+  videoWebm: "/hero-220945.webm",
+  /** shown until the video is ready — a gallery frame that suits the hero */
+  poster: "/hero-poster-220945.jpg",
   heading: "Redefining Himalayan Luxury",
   /** three phrases shown beneath the heading */
   pillars: ["Private Treks", "Elite Service", "Extraordinary Experiences"],

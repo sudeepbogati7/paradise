@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap } from "@/lib/gsap";
 import { hero, heroStats } from "@/lib/paradise";
@@ -8,12 +8,15 @@ import ShinyText from "@/components/modern/ShinyText";
 import HeroSearch from "./HeroSearch";
 
 /**
- * Paradise hero — a clean, full-viewport video background. Heading + search sit
- * low-centre so the film stays visible; a compact stat row (brand SVG icons)
- * runs across the very bottom.
+ * Paradise hero — a clean, full-viewport video background. A high-quality
+ * gallery poster shows instantly and the optimized video (WebM first, then
+ * H.264) fades in over it once it can play. Heading + search sit low-centre so
+ * the film stays visible; a compact stat row runs across the very bottom.
  */
 export default function HeroSlider() {
   const copyRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
     const el = copyRef.current;
@@ -29,17 +32,41 @@ export default function HeroSlider() {
     };
   }, []);
 
+  // If the video is already buffered by the time we hydrate, reveal it.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (v && v.readyState >= 3) setVideoReady(true);
+  }, []);
+
   return (
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-dark text-cream">
-      {/* Background video */}
+      {/* Poster — shown instantly (high-quality gallery frame) until the video
+          is ready. Kept mounted underneath so there's never a flash. */}
+      <Image
+        src={hero.poster}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        aria-hidden
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+
+      {/* Background video — fades in over the poster once it can play. */}
       <video
+        ref={videoRef}
         autoPlay
         muted
         loop
         playsInline
+        preload="auto"
         poster={hero.poster}
-        className="absolute inset-0 h-full w-full object-cover"
+        onCanPlay={() => setVideoReady(true)}
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+          videoReady ? "opacity-100" : "opacity-0"
+        }`}
       >
+        <source src={hero.videoWebm} type="video/webm" />
         <source src={hero.video} type="video/mp4" />
       </video>
 
@@ -57,11 +84,18 @@ export default function HeroSlider() {
             <span className="text-cream">Redefining </span>
             <ShinyText
               text="Himalayan"
-              color="#ff9a45"
-              shineColor="#fff7e6"
+              color="#f07b1d"
+              shineColor="#ffd9b0"
               speed={4}
             />
-            <span className="text-cream"> Luxury</span>
+            <span className="text-cream"> </span>
+            <ShinyText
+              text="Luxury"
+              color="#f07b1d"
+              shineColor="#ffd9b0"
+              speed={4}
+              delay={0.6}
+            />
           </h1>
           <p
             data-hero-line

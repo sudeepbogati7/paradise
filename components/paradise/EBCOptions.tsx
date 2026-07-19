@@ -21,7 +21,7 @@ export default function EBCOptions() {
           </p>
         </Reveal>
 
-        <EdgeCarousel ariaLabel="luxury treks" fade="cream" loop>
+        <EdgeCarousel ariaLabel="luxury treks" fade="cream" speed={45} fullWidth>
           {luxuryTreks.map((t, i) => (
             <TrekCard key={t.slug} card={t} luxury index={i} />
           ))}

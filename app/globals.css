@@ -53,8 +53,9 @@
   --color-youtube: #ff0000;
   --color-tripadvisor: #34e0a1;
 
-  --font-display: var(--font-cormorant), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-body: var(--font-outfit), "Inter", system-ui, sans-serif;
+  /* Inter, used globally for both display/headings and body. */
+  --font-display: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
@@ -94,9 +95,9 @@ body {
 /* ------------------------------------------------------------------ */
 .display {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -106,14 +107,14 @@ body {
 .display-accent {
   font-family: var(--font-display);
   font-style: normal;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--color-coral);
   background-image: linear-gradient(
     110deg,
     var(--color-coral) 0%,
-    var(--color-coral) 40%,
-    #ffd9b0 50%,
-    var(--color-coral) 60%,
+    var(--color-coral) 42%,
+    var(--color-coral-bright) 50%,
+    var(--color-coral) 58%,
     var(--color-coral) 100%
   );
   background-size: 200% auto;
@@ -148,7 +149,7 @@ body {
     110deg,
     currentColor 0%,
     currentColor 42%,
-    #fff2df 50%,
+    var(--color-coral-bright) 50%,
     currentColor 58%,
     currentColor 100%
   );
@@ -240,14 +241,15 @@ body {
     background-position: -200% center;
   }
 }
+/* Default: WHITE text with a warm ORANGE light sweeping across it. */
 .shine {
   background-image: linear-gradient(
     110deg,
-    var(--shine-base, currentColor) 0%,
-    var(--shine-base, currentColor) 38%,
-    var(--shine-hi, #ffffff) 50%,
-    var(--shine-base, currentColor) 62%,
-    var(--shine-base, currentColor) 100%
+    var(--shine-base, #ffffff) 0%,
+    var(--shine-base, #ffffff) 38%,
+    var(--shine-hi, var(--color-coral)) 50%,
+    var(--shine-base, #ffffff) 62%,
+    var(--shine-base, #ffffff) 100%
   );
   background-size: 200% auto;
   background-clip: text;
@@ -261,14 +263,15 @@ body {
   --shine-base: var(--color-saffron);
   --shine-hi: #fff7e6;
 }
-/* Orange brand variant — for accent words inside headings. */
+/* Orange brand variant — white text, brighter orange sweep (on dark bg). */
 .shine-coral {
-  --shine-base: var(--color-coral);
-  --shine-hi: #ffe6cf;
+  --shine-base: #ffffff;
+  --shine-hi: var(--color-coral-bright);
 }
 @media (prefers-reduced-motion: reduce) {
   .shine {
     animation: none;
+    -webkit-text-fill-color: var(--shine-base, #ffffff);
   }
 }
 
@@ -303,9 +306,9 @@ body {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.02) 35%,
-    rgba(255, 245, 230, 0.55) 50%,
-    rgba(255, 255, 255, 0.02) 65%,
+    rgba(255, 200, 130, 0.03) 35%,
+    rgba(255, 175, 90, 0.5) 50%,
+    rgba(255, 200, 130, 0.03) 65%,
     transparent 100%
   );
   mix-blend-mode: soft-light;

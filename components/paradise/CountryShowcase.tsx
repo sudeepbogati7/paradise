@@ -42,6 +42,9 @@ export default function CountryShowcase({
           ariaLabel={`${title} trips`}
           itemClass="w-[80vw] sm:w-[20rem]"
           fade={tone === "white" ? "white" : "cream-deep"}
+          speed={40}
+          reverse={tone === "white"}
+          fullWidth
         >
           {trips.map((t, i) => (
             <CardGlow key={t.name} radius={16} sheenDelay={(i % 4) * 1.1}>

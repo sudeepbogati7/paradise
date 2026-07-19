@@ -1,23 +1,17 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/providers/AuthProvider";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 
-// Professional, modern sans for headings (replaces the serif display face).
-// The CSS var name is kept for compatibility across the codebase.
-const cormorant = Plus_Jakarta_Sans({
-  variable: "--font-cormorant",
+// Inter, used globally for both headings and body. The two CSS var names are
+// kept (they're referenced across the codebase) but both now map to Inter — so
+// display/headings and body share one professional typeface, headings bold.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-});
-
-// Neutral, professional sans for body/UI text.
-const outfit = Inter({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata: Metadata = {
@@ -35,7 +29,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${cormorant.variable} ${outfit.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-cream text-ink">

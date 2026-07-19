@@ -43,7 +43,7 @@ export default async function BestSellers() {
           </p>
         </Reveal>
 
-        <EdgeCarousel ariaLabel="journeys" fade="cream" loop>
+        <EdgeCarousel ariaLabel="journeys" fade="cream" speed={45} fullWidth>
           {cards.map((c, i) => (
             <TrekCard key={c.slug} card={c} index={i} />
           ))}
