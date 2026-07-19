@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { Clock, Mail, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import Reveal from "@/components/ui/Reveal";
 import {
   FacebookIcon,
-  GoogleIcon,
   InstagramIcon,
   TripadvisorIcon,
   WhatsappIcon,
@@ -44,9 +43,8 @@ const linkCls =
   "group inline-flex items-center gap-2 text-sm text-cream/60 transition-colors hover:text-coral-bright";
 
 /**
- * Paradise Adventure footer — newsletter band, four link columns, a
- * "recommended on / follow us" row, a contact + worldwide-representatives panel
- * with an awards badge, and the legal bar.
+ * Paradise Adventure footer — newsletter band, a brand column (blurb, contact,
+ * socials), four link columns, and the legal bar. Clean and compact.
  */
 export default function Footer({ showNewsletter = false }: { showNewsletter?: boolean }) {
   return (
@@ -54,15 +52,58 @@ export default function Footer({ showNewsletter = false }: { showNewsletter?: bo
       {showNewsletter && <NewsletterBand />}
       <footer id="footer" className="bg-dark text-cream/70">
         <div className="mx-auto max-w-[1440px] px-4 pb-10 pt-16 sm:px-6">
-          {/* Brand + link columns */}
-          <div className="grid gap-12 lg:grid-cols-[1.4fr_repeat(4,0.9fr)]">
+          <div className="grid gap-12 lg:grid-cols-[1.5fr_repeat(4,0.9fr)]">
+            {/* Brand + contact + socials */}
             <Reveal variant="up">
               <Link href="/" aria-label="Paradise Adventure — home">
                 <Logo className="text-2xl" invert />
               </Link>
               <p className="mt-6 max-w-sm text-sm leading-relaxed text-cream/60">{footerBlurb}</p>
+
+              <ul className="mt-6 space-y-3 text-sm">
+                <li className="flex items-start gap-2.5 text-cream/70">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-coral" />
+                  {headOffice.address}
+                </li>
+                <li>
+                  <a
+                    href={`https://wa.me/${paradise.whatsapp}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2.5 text-cream/70 transition-colors hover:text-coral-bright"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-coral" />
+                    {paradise.phone}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${paradise.email}`}
+                    className="inline-flex items-center gap-2.5 break-all text-cream/70 transition-colors hover:text-coral-bright"
+                  >
+                    <Mail className="h-4 w-4 shrink-0 text-coral" />
+                    {paradise.email}
+                  </a>
+                </li>
+              </ul>
+
+              <div className="mt-6 flex items-center gap-2.5">
+                {socialLinks.map(({ label, href, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={label}
+                    className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-cream/70 transition-all duration-300 hover:border-coral hover:bg-coral hover:text-white"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
             </Reveal>
 
+            {/* Link columns */}
             {columns.map((col, i) => (
               <Reveal key={col.title} variant="up" delay={0.06 + i * 0.05}>
                 <h3 className={columnTitle}>{col.title}</h3>
@@ -80,117 +121,8 @@ export default function Footer({ showNewsletter = false }: { showNewsletter?: bo
             ))}
           </div>
 
-          {/* Recommended on / Follow us */}
-          <div className="mt-14 flex flex-col gap-6 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.24em] text-cream/45">
-                Recommended On
-              </p>
-              <span className="inline-flex items-center gap-2 text-cream/80">
-                <TripadvisorIcon className="h-5 w-5 text-tripadvisor" />
-                <span className="text-sm font-semibold">Tripadvisor</span>
-              </span>
-              <span className="inline-flex items-center gap-2 text-cream/80">
-                <GoogleIcon className="h-5 w-5" />
-                <span className="text-sm font-semibold">Google</span>
-              </span>
-            </div>
-            <div className="flex items-center gap-3">
-              <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.24em] text-cream/45">
-                Follow Us
-              </p>
-              {socialLinks.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-cream/70 transition-all duration-300 hover:border-coral hover:text-coral-bright"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Talk to us · Head office · Award */}
-          <div className="mt-10 grid gap-8 rounded-2xl border border-white/10 bg-white/[0.02] p-7 sm:p-9 lg:grid-cols-3 lg:gap-0">
-            {/* Talk to us — one clear line of contact */}
-            <div className="lg:pr-9">
-              <h3 className="text-[0.72rem] font-extrabold uppercase tracking-[0.24em] text-cream">
-                Talk To Us
-              </h3>
-              <p className="mt-4 text-sm leading-relaxed text-cream/60">
-                Questions, custom itineraries or a booking — reach a real travel
-                designer, usually within a day.
-              </p>
-              <div className="mt-5 space-y-3">
-                <a
-                  href={`https://wa.me/${paradise.whatsapp}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2.5 text-sm font-semibold text-cream transition-colors hover:text-coral-bright"
-                >
-                  <WhatsappIcon className="h-4 w-4 shrink-0 text-tripadvisor" />
-                  {paradise.phone}
-                </a>
-                <a
-                  href={`mailto:${paradise.email}`}
-                  className="flex items-center gap-2.5 break-all text-sm text-cream/70 transition-colors hover:text-coral-bright"
-                >
-                  <Mail className="h-4 w-4 shrink-0 text-coral" />
-                  {paradise.email}
-                </a>
-              </div>
-              <Link
-                href="/contact"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 text-[0.68rem] font-extrabold uppercase tracking-[0.16em] text-white transition-colors hover:bg-coral-dark"
-              >
-                Plan Your Trip
-              </Link>
-            </div>
-
-            {/* Head office */}
-            <div className="border-white/10 lg:border-x lg:px-9">
-              <h3 className="text-[0.72rem] font-extrabold uppercase tracking-[0.24em] text-cream">
-                Head Office
-              </h3>
-              <p className="mt-4 text-sm font-semibold leading-relaxed text-cream/85">
-                {headOffice.address}
-              </p>
-              <p className="mt-3 inline-flex items-center gap-2.5 text-sm text-cream/60">
-                <Phone className="h-4 w-4 shrink-0 text-coral" />
-                {headOffice.phones.join(" · ")}
-              </p>
-              <p className="mt-2 inline-flex items-center gap-2.5 text-sm text-cream/60">
-                <Clock className="h-4 w-4 shrink-0 text-coral" />
-                {headOffice.hours}
-              </p>
-              <div className="mt-4 rounded-xl border border-coral/25 bg-coral/[0.06] px-4 py-3 text-sm">
-                <p className="text-[0.66rem] font-extrabold uppercase tracking-[0.16em] text-coral-bright">
-                  {headOffice.sosLabel}
-                </p>
-                <p className="mt-1 font-semibold text-cream">{headOffice.sosWhatsapp}</p>
-              </div>
-            </div>
-
-            {/* Award */}
-            <div className="flex flex-col items-center justify-center gap-3 text-center lg:pl-9">
-              <span className="grid h-16 w-16 place-items-center rounded-full border border-white/15 text-tripadvisor">
-                <TripadvisorIcon className="h-8 w-8" />
-              </span>
-              <p className="text-[0.9rem] font-bold leading-snug text-cream">
-                Tripadvisor Travellers&apos; Choice
-              </p>
-              <p className="text-[0.7rem] uppercase tracking-[0.18em] text-cream/50">
-                Best of the Best · 2025
-              </p>
-            </div>
-          </div>
-
           {/* Legal bar */}
-          <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-[0.78rem] text-cream/40 sm:flex-row sm:items-center">
+          <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-[0.78rem] text-cream/40 sm:flex-row sm:items-center">
             <p>
               © {new Date().getFullYear()} {paradise.legalName}. All rights reserved. · VAT/PAN:{" "}
               {paradise.vatPan}

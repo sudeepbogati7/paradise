@@ -1,10 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
+import CardGlow from "@/components/modern/CardGlow";
 import type { BlogPost } from "@/lib/data";
 
-/** Card used on the /blog listing and the "keep reading" rail. */
-export default function BlogCard({ post }: { post: BlogPost }) {
+/** Card used on the /blog listing and the "keep reading" rail.
+ *  Wrapped in a premium CardGlow shell; `index` staggers the sheen. */
+export default function BlogCard({ post, index = 0 }: { post: BlogPost; index?: number }) {
   return (
+    <CardGlow radius={16} sheenDelay={(index % 4) * 1.1}>
     <Link
       href={`/blog/${post.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-cream transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-line hover:shadow-[0_30px_60px_-30px_rgba(20,20,20,0.45)]"
@@ -34,5 +37,6 @@ export default function BlogCard({ post }: { post: BlogPost }) {
         </span>
       </div>
     </Link>
+    </CardGlow>
   );
 }

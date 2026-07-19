@@ -679,13 +679,16 @@ export type Activity = {
   badge?: string;
 };
 
+// Mirrors the Nepal nav categories — each links to a real page. No repeats,
+// and only experiences we actually run.
 export const activities: Activity[] = [
-  { name: "Trekking in Nepal", note: "36 Trips", href: "/treks", image: photos.walking, badge: "36 Trips" },
-  { name: "Climbing and Expedition in Nepal", note: "7 Trips", href: "/journeys/nepal", image: photos.demali, badge: "7 Trips" },
-  { name: "Cultural Tour & Sightseeing in Nepal", note: "21 Trips", href: "/tours/cultural-tours", image: photos.nepal, badge: "21 Trips" },
-  { name: "Mountain Biking in Nepal", note: "6 Trips", href: "/journeys/nepal", image: photos.khumbu, badge: "6 Trips" },
-  { name: "Luxury Treks in Nepal", note: "7 Trips", href: "/journeys/luxury-treks", image: photos.accommodation, badge: "7 Trips" },
-  { name: "Luxury Tours in Nepal", note: "4 Trips", href: "/tours/luxury-travel", image: photos.himalayas, badge: "4 Trips" },
+  { name: "Trekking in Nepal", note: "Legendary trails, luxury lodges", href: "/treks", image: photos.walking },
+  { name: "Luxury Treks", note: "The great trails, five-star comfort", href: "/journeys/luxury-treks", image: photos.accommodation },
+  { name: "Cultural Tour & Sightseeing", note: "UNESCO heritage journeys", href: "/tours/cultural-tours", image: photos.nepal },
+  { name: "Luxury Tours", note: "Private, tailor-made escapes", href: "/tours/luxury-travel", image: photos.himalayas },
+  { name: "Day Trips", note: "The Himalaya in a single day", href: "/journeys/day-trips", image: photos.khumbu },
+  { name: "Multi Country Tours", note: "Nepal · Tibet · Bhutan", href: "/journeys/multi-country", image: photos.demali },
+  { name: "Extend Your Trip", note: "Jungle, river & lakeside add-ons", href: "/journeys/extend-your-trip", image: photos.snowedIn },
 ];
 
 /* ----------------------------------------------------------------- */
@@ -732,6 +735,32 @@ export const expertCta = {
 /* ----------------------------------------------------------------- */
 /*  Popular Everest Base Camp options — 3-way comparison cards.        */
 /* ----------------------------------------------------------------- */
+/* ----------------------------------------------------------------- */
+/*  Popular Luxury Trek options — carousel cards (TrekCard shape).      */
+/* ----------------------------------------------------------------- */
+export type LuxuryTrek = {
+  slug: string;
+  href: string;
+  name: string;
+  region: string;
+  days: string;
+  altitude: string;
+  grade: string;
+  price: string;
+  image: string;
+  tagline: string;
+};
+
+export const luxuryTreks: LuxuryTrek[] = [
+  { slug: "ebc-luxury", href: "/tours/luxury-travel", name: "Everest Base Camp Luxury Trek", region: "Khumbu · Everest", days: "15 Days", altitude: "5,364 m", grade: "Signature", price: "from $4,200", image: photos.baseCamp, tagline: "The classic pilgrimage, walked in five-star comfort." },
+  { slug: "ebc-heli", href: "/tours/helicopter-tours", name: "EBC Trek with Helicopter Return", region: "Khumbu · Everest", days: "12 Days", altitude: "5,364 m", grade: "Comfort", price: "from $2,690", image: photos.khumbu, tagline: "Trek up, fly out — skip the long descent days." },
+  { slug: "everest-view-heli", href: "/tours/luxury-travel", name: "Luxury Everest View Heli Trek", region: "Khumbu · Everest", days: "7 Days", altitude: "3,880 m", grade: "Gentle", price: "from $3,400", image: photos.himalayas, tagline: "Everest at dawn, back to the lodge for breakfast." },
+  { slug: "annapurna-luxury", href: "/tours/luxury-travel", name: "Annapurna in Luxury", region: "Annapurna", days: "9 Days", altitude: "3,210 m", grade: "Moderate", price: "from $2,950", image: photos.walking, tagline: "Rhododendron trails and infinity-view lodges." },
+  { slug: "vip-ebc", href: "/tours/luxury-travel", name: "VIP Everest Base Camp Trek", region: "Khumbu · Everest", days: "10 Days", altitude: "5,364 m", grade: "Private", price: "from $5,600", image: photos.demali, tagline: "Fully private, heli-assisted, no compromises." },
+  { slug: "manaslu-style", href: "/treks/manaslu-tsum", name: "Manaslu in Style", region: "Manaslu", days: "14 Days", altitude: "5,106 m", grade: "Strenuous", price: "from $3,800", image: photos.snowedIn, tagline: "The wild circuit with the softest landings." },
+  { slug: "mustang-luxury", href: "/treks/upper-mustang", name: "Upper Mustang — Private", region: "Trans-Himalaya", days: "12 Days", altitude: "3,840 m", grade: "Moderate", price: "from $4,100", image: photos.nepal, tagline: "The forbidden kingdom, on your own schedule." },
+];
+
 export type EbcOption = {
   key: string;
   name: string;
@@ -1065,40 +1094,48 @@ export const paradiseTestimonials: PTestimonial[] = [
 /* ----------------------------------------------------------------- */
 /*  FAQ — luxury trekking                                             */
 /* ----------------------------------------------------------------- */
-export type PFaq = { q: string; a: string };
+export type PFaq = { q: string; a: string; img: string };
 
 export const paradiseFaqs: PFaq[] = [
   {
     q: "What makes a Paradise Adventure trek 'luxury'?",
     a: "Hand-selected lodges and teahouses with the best views and private rooms wherever they exist, curated menus, premium sleeping equipment, smaller groups, en-route surprises and a dedicated team whose only job is your comfort. Same legendary trails — a completely different way to walk them.",
+    img: photos.accommodation,
   },
   {
     q: "Do I need previous trekking experience?",
     a: "No. Many of our guests are first-time trekkers. Every journey is graded honestly and custom-paced, and our tailor-made itineraries let us match the route to your fitness — from gentle cultural walks to high passes and summits.",
+    img: "/faq/previous-trek.png",
   },
   {
     q: "Can everything be arranged privately, just for us?",
     a: "Yes — private departures are our speciality. Couples, families and small groups of friends can have any itinerary run exclusively for them, with a private guide, porter team and vehicle, on the dates that suit you.",
+    img: "/faq/group.png",
   },
   {
     q: "How do you manage safety and altitude?",
     a: "Every departure carries full rescue insurance, satellite communication and first-aid certified guides. We build generous acclimatisation into every itinerary, monitor your health daily with pulse oximetry, and maintain detailed helicopter evacuation protocols on all high routes.",
+    img: "/faq/helicopter-revive-insurance.png",
   },
   {
     q: "When is the best time to trek in Nepal?",
     a: "Spring (March–May) and autumn (September–November) offer the most reliable skies. The rain-shadow kingdoms of Mustang and Dolpo are at their finest in summer, and lower luxury lodge circuits are wonderful in winter. Tell us your dates — we will design around them.",
+    img: photos.himalayas,
   },
   {
     q: "What is included in the price?",
     a: "Everything stated, nothing hidden: accommodation, meals, permits, domestic flights, ground transport, guides and porters. Our Best Price Guarantee means the quote you receive is complete — and if you find a better price for the same quality, we match it.",
+    img: photos.walking,
   },
   {
     q: "How do payments and deposits work?",
     a: "A 20% deposit confirms your journey, with the balance due 45 days before departure. Pay securely by card or bank transfer. Full terms live in our Booking & Cancellation Policy.",
+    img: photos.nepal,
   },
   {
     q: "Is travel insurance required?",
     a: "Yes — comprehensive insurance covering trekking to your itinerary's maximum altitude and helicopter evacuation is required on every journey. We are happy to recommend specialist providers our guests trust.",
+    img: "/faq/solo-traveller.jpg",
   },
 ];
 
@@ -1151,8 +1188,8 @@ export const footerDestinations = [
 export const footerActivities = [
   { label: "Trekking in Nepal", href: "/treks" },
   { label: "Luxury Treks", href: "/journeys/luxury-treks" },
-  { label: "Climbing and Expedition", href: "/journeys/nepal" },
-  { label: "Mountain Biking in Nepal", href: "/journeys/nepal" },
+  { label: "Cultural Tours", href: "/tours/cultural-tours" },
+  { label: "Day Trips", href: "/journeys/day-trips" },
 ];
 
 export const footerCompany = [
@@ -1165,7 +1202,7 @@ export const footerCompany = [
 export const footerUseful = [
   { label: "Blog", href: "/blog" },
   { label: "Terms and Conditions", href: "/legal/terms" },
-  { label: "Sustainability Policy", href: "/legal/cookies" },
+  { label: "Refund Policy", href: "/legal/refund" },
   { label: "Privacy Policy", href: "/legal/privacy" },
   { label: "Site Map", href: "/legal" },
 ];

@@ -4,9 +4,9 @@ import BestSellers from "@/components/paradise/BestSellers";
 import AboutIntro from "@/components/paradise/AboutIntro";
 import Reviews from "@/components/paradise/Reviews";
 import WhyParadise from "@/components/paradise/WhyParadise";
-import RegionCards from "@/components/paradise/RegionCards";
 import Activities from "@/components/paradise/Activities";
 import EBCOptions from "@/components/paradise/EBCOptions";
+import ExploreSection from "@/components/paradise/ExploreSection";
 import CountryShowcase from "@/components/paradise/CountryShowcase";
 import GallerySection from "@/components/paradise/GallerySection";
 import FAQSection from "@/components/paradise/FAQSection";
@@ -37,9 +37,9 @@ export default function Home() {
         <AboutIntro />
         <Reviews />
         <WhyParadise />
-        <RegionCards />
         <Activities />
         <EBCOptions />
+        <ExploreSection />
         <CountryShowcase
           id="best-of-bhutan"
           title="Best of"

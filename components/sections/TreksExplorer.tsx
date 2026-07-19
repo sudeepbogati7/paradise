@@ -312,8 +312,8 @@ export default function TreksExplorer({
 
           {filtered.length ? (
             <div className="mt-4 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {filtered.map((t) => (
-                <ExpeditionCard key={t.slug} item={t} />
+              {filtered.map((t, i) => (
+                <ExpeditionCard key={t.slug} item={t} index={i} />
               ))}
             </div>
           ) : (

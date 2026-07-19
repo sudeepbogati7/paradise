@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { gsap } from "@/lib/gsap";
 import { hero, heroStats } from "@/lib/paradise";
+import ShinyText from "@/components/modern/ShinyText";
 import HeroSearch from "./HeroSearch";
 
 /**
@@ -54,7 +55,12 @@ export default function HeroSlider() {
             className="display text-4xl leading-[1.08] sm:text-5xl lg:text-[3.7rem]"
           >
             <span className="text-cream">Redefining </span>
-            <span className="text-coral-bright">Himalayan</span>
+            <ShinyText
+              text="Himalayan"
+              color="#ff9a45"
+              shineColor="#fff7e6"
+              speed={4}
+            />
             <span className="text-cream"> Luxury</span>
           </h1>
           <p

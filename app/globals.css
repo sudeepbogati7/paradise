@@ -100,12 +100,35 @@ body {
   text-wrap: balance;
 }
 
-/* Accent within a display heading — the brand orange for emphasis. */
+/* Accent within a display heading — the brand orange for emphasis, with a
+   slow light-sweep so every heading accent reads as gilded/premium. The base
+   colour is the brand orange; a warm highlight travels across it. */
 .display-accent {
   font-family: var(--font-display);
   font-style: normal;
   font-weight: 700;
   color: var(--color-coral);
+  background-image: linear-gradient(
+    110deg,
+    var(--color-coral) 0%,
+    var(--color-coral) 40%,
+    #ffd9b0 50%,
+    var(--color-coral) 60%,
+    var(--color-coral) 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: text-shine 5.5s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .display-accent {
+    animation: none;
+    color: var(--color-coral);
+    -webkit-text-fill-color: var(--color-coral);
+  }
 }
 
 .eyebrow {
@@ -115,6 +138,31 @@ body {
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--color-muted);
+}
+
+/* Opt-in gilded shine for a plain eyebrow label (avoid on `.eyebrow-lined`,
+   whose flanking hairlines read `currentColor`). Base colour comes from the
+   element's own text colour so it works on light and dark. */
+.eyebrow-shine {
+  background-image: linear-gradient(
+    110deg,
+    currentColor 0%,
+    currentColor 42%,
+    #fff2df 50%,
+    currentColor 58%,
+    currentColor 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: text-shine 5s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow-shine {
+    animation: none;
+    -webkit-text-fill-color: currentColor;
+  }
 }
 
 /* Eyebrow with flanking hairlines — "— ABOUT PARADISE —" */
@@ -177,6 +225,98 @@ body {
     transparent 0,
     rgba(20, 20, 20, 0.015) 100%
   );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Shine text — a light sweeps across gilded/gradient letters.        */
+/*  Wrap text in `.shine` (or `.shine-gold`) on a bg-clip gradient.    */
+/*  Zero-dependency replacement for the motion-based ShinyText.        */
+/* ------------------------------------------------------------------ */
+@keyframes text-shine {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+.shine {
+  background-image: linear-gradient(
+    110deg,
+    var(--shine-base, currentColor) 0%,
+    var(--shine-base, currentColor) 38%,
+    var(--shine-hi, #ffffff) 50%,
+    var(--shine-base, currentColor) 62%,
+    var(--shine-base, currentColor) 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: text-shine var(--shine-speed, 4.5s) linear infinite;
+}
+/* Gold luxury variant — for prices / premium accents. */
+.shine-gold {
+  --shine-base: var(--color-saffron);
+  --shine-hi: #fff7e6;
+}
+/* Orange brand variant — for accent words inside headings. */
+.shine-coral {
+  --shine-base: var(--color-coral);
+  --shine-hi: #ffe6cf;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shine {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Card shine sweep — a diagonal band of light travels top→bottom     */
+/*  across a card, giving glass/premium reflection on the whole page.  */
+/*  Add `.shine-card` to a positioned, overflow-hidden wrapper.        */
+/* ------------------------------------------------------------------ */
+@keyframes card-sheen {
+  0% {
+    transform: translateY(-120%) rotate(8deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    transform: translateY(120%) rotate(8deg);
+    opacity: 0;
+  }
+}
+.shine-card::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.02) 35%,
+    rgba(255, 245, 230, 0.55) 50%,
+    rgba(255, 255, 255, 0.02) 65%,
+    transparent 100%
+  );
+  mix-blend-mode: soft-light;
+  animation: card-sheen var(--sheen-dur, 6s) var(--ease-luxe) infinite;
+  animation-delay: var(--sheen-delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .shine-card::after {
+    animation: none;
+    opacity: 0;
+  }
 }
 
 /* Region marquee (track is duplicated content; -50% loops seamlessly) */

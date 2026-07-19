@@ -2,24 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, ChevronRight, Menu, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import Logo from "@/components/ui/Logo";
-import {
-  FacebookIcon,
-  InstagramIcon,
-  TripadvisorIcon,
-  YoutubeIcon,
-} from "@/components/ui/icons";
 import AccountMenu from "@/components/layout/AccountMenu";
 import MobileAuth from "@/components/layout/MobileAuth";
-import { paradise, paradiseNav, type PNavItem } from "@/lib/paradise";
-
-const socials = [
-  { label: "Facebook", href: paradise.social.facebook, Icon: FacebookIcon, glow: "hover:text-facebook" },
-  { label: "Instagram", href: paradise.social.instagram, Icon: InstagramIcon, glow: "hover:text-instagram" },
-  { label: "YouTube", href: paradise.social.youtube, Icon: YoutubeIcon, glow: "hover:text-youtube" },
-  { label: "Tripadvisor", href: paradise.social.tripadvisor, Icon: TripadvisorIcon, glow: "hover:text-tripadvisor" },
-];
+import { paradiseNav, type PNavItem } from "@/lib/paradise";
 
 /* ------------------------------------------------------------------ */
 /*  Desktop mega-menu (category rail on the left, link list on right)  */
@@ -202,55 +189,11 @@ export default function Navbar({}: { overDark?: boolean } = {}) {
     setOpenSub(null);
   };
 
-  // Transparent over the hero; solid cream on scroll. The top strip always
-  // keeps its own dark background.
+  // Transparent over the hero; solid cream on scroll.
   const solid = scrolled || open;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      {/* ---- Top strip (coral primary; always keeps its background) ---- */}
-      <div
-        className={`overflow-hidden bg-coral text-white transition-[max-height,opacity] duration-500 ${
-          scrolled ? "max-h-0 opacity-0" : "max-h-16 opacity-100"
-        }`}
-      >
-        <div className="mx-auto grid h-12 max-w-[1440px] grid-cols-3 items-center gap-4 px-4 text-[0.82rem] sm:px-6">
-          {/* Socials */}
-          <div className="flex items-center gap-1">
-            {socials.map(({ label, href, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={label}
-                className="grid h-9 w-9 place-items-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white"
-              >
-                <Icon className="h-[1.35rem] w-[1.35rem]" />
-              </a>
-            ))}
-          </div>
-          {/* Centered PAN */}
-          <p className="text-center font-semibold tracking-[0.18em] text-white/85">
-            <span className="hidden sm:inline">VAT/PAN: </span>
-            {paradise.vatPan}
-          </p>
-          {/* Plan Your Trip — plain text link, white underline on hover */}
-          <div className="flex justify-end">
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-1.5 text-[0.76rem] font-bold uppercase tracking-[0.16em] text-white transition-colors duration-300"
-            >
-              <span className="relative">
-                Plan Your Trip
-                <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-white transition-transform duration-300 ease-out group-hover:scale-x-100" />
-              </span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* ---- Main bar ---- */}
       <div
         className={`transition-colors duration-500 ${
@@ -259,9 +202,9 @@ export default function Navbar({}: { overDark?: boolean } = {}) {
             : "bg-transparent"
         }`}
       >
-        <div className="mx-auto flex h-[4.5rem] max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6">
+        <div className="mx-auto flex h-[5.25rem] max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6">
           <Link href="/" aria-label="Paradise Adventure — home" className="shrink-0">
-            <Logo className="text-[1.35rem]" invert={!solid} />
+            <Logo className="text-[1.7rem]" invert={!solid} />
           </Link>
 
           {/* Desktop nav */}

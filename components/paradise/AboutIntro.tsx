@@ -16,10 +16,10 @@ const PARAGRAPHS = [
 export default function AboutIntro() {
   return (
     <section id="about" className="bg-white py-24 sm:py-32">
-      <div className="mx-auto grid max-w-[1440px] items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
-        {/* Photo — clean, no overlay badge */}
-        <Reveal variant="up" className="order-2 lg:order-1">
-          <div className="relative h-[26rem] overflow-hidden rounded-3xl bg-dark-3 sm:h-[34rem]">
+      <div className="mx-auto grid max-w-[1440px] items-stretch gap-14 px-4 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+        {/* Photo — fills the column so it matches the copy height */}
+        <Reveal variant="up" className="order-2 lg:order-1 lg:h-full">
+          <div className="relative h-[26rem] overflow-hidden rounded-3xl bg-dark-3 sm:h-[34rem] lg:h-full lg:min-h-[30rem]">
             <Image
               src="/about-landing.jpeg"
               alt="A Paradise Adventure expedition in the Himalaya"
@@ -31,7 +31,7 @@ export default function AboutIntro() {
         </Reveal>
 
         {/* Copy */}
-        <div className="order-1 lg:order-2">
+        <div className="order-1 flex flex-col justify-center lg:order-2">
           <Reveal variant="up">
             <h2 className="display text-4xl text-ink sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
               The Himalaya, <span className="display-accent">uncompromised.</span>

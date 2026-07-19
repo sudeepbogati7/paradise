@@ -1,15 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowIcon, CalendarIcon, GaugeIcon, StarIcon } from "@/components/ui/icons";
+import CardGlow from "@/components/modern/CardGlow";
 import type { Trek } from "@/lib/data";
 
 export const expeditionHref = (e: Trek) => `/treks/${e.slug}`;
 
-/** Trek/peak card — image + all-inclusive pill, facts row, price & view link. */
-export default function ExpeditionCard({ item }: { item: Trek }) {
+/** Trek/peak card — image + all-inclusive pill, facts row, price & view link.
+ *  Wrapped in a premium CardGlow shell; `index` staggers the sheen sweep. */
+export default function ExpeditionCard({ item, index = 0 }: { item: Trek; index?: number }) {
   const priceUSD = parseInt(item.price.replace(/[^\d]/g, ""), 10) || 0;
 
   return (
+    <CardGlow radius={16} sheenDelay={(index % 4) * 1.1}>
     <Link
       href={expeditionHref(item)}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-cream transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(20,20,20,0.55)]"
@@ -57,5 +60,6 @@ export default function ExpeditionCard({ item }: { item: Trek }) {
         </div>
       </div>
     </Link>
+    </CardGlow>
   );
 }

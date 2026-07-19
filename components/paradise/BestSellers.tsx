@@ -1,30 +1,23 @@
+import Reveal from "@/components/ui/Reveal";
+import EdgeCarousel from "./EdgeCarousel";
+import TrekCard, { type TrekCardData } from "./TrekCard";
 import { getAllTreks } from "@/lib/expeditions";
-import {
-  bestSellerTabs,
-  bhutanTrips,
-  tibetTrips,
-  type BestSellerTab,
-  type CountryTrip,
-} from "@/lib/paradise";
-import BestSellersTabs, { type BestSellerCard } from "./BestSellersTabs";
 
 /**
- * Best Sellers — a tabbed collection row (Best Sellers · Luxury & VIP · Peak
- * Climbing · Short Treks · Bhutan · Tibet) that mirrors the reference's tabbed
- * card strip.
- *
- * Bucketing is heuristic over the live catalogue so tabs stay populated:
- *  • featured → flagship/featured treks (falls back to all)
- *  • luxury   → highest-priced journeys
- *  • short    → shortest itineraries (by leading day count)
- *  • cultural → longest / peak-climbing itineraries
- *  • bhutan/tibet → the matching tour journeys (mapped into the card shape)
+ * Best Sellers — our best-loved journeys in a simple looping card carousel
+ * (no tabs). Arrows sit at the two ends with a soft edge fade.
  */
 export default async function BestSellers() {
   const all = await getAllTreks();
   if (all.length === 0) return null;
 
-  const toCard = (t: (typeof all)[number]): BestSellerCard => ({
+  // Feature flagship/featured first, then fill with the rest.
+  const ordered = [
+    ...all.filter((t) => t.flagship || t.featured),
+    ...all.filter((t) => !(t.flagship || t.featured)),
+  ];
+
+  const cards: TrekCardData[] = ordered.map((t) => ({
     slug: t.slug,
     href: `/treks/${t.slug}`,
     name: t.name,
@@ -35,50 +28,27 @@ export default async function BestSellers() {
     price: t.price,
     image: t.image,
     tagline: t.tagline,
-  });
-
-  const dayNum = (d: string) => parseInt(d, 10) || 99;
-
-  /** Map a country trip (Bhutan/Tibet) into the trek-card shape. */
-  const countryCards = (trips: CountryTrip[], region: string): BestSellerCard[] =>
-    trips.map((t) => ({
-      slug: t.name,
-      href: t.href,
-      name: t.name,
-      region,
-      days: t.days,
-      altitude: "Guided",
-      grade: "Cultural",
-      price: t.price,
-      image: t.image,
-      tagline: `A signature ${region} journey`,
-    }));
-
-  const bucketFor = (match: BestSellerTab["match"]): BestSellerCard[] => {
-    switch (match) {
-      case "featured": {
-        const feat = all.filter((t) => t.flagship || t.featured);
-        return (feat.length ? feat : all).slice(0, 8).map(toCard);
-      }
-      case "luxury":
-        return [...all].sort((a, b) => b.priceUSD - a.priceUSD).slice(0, 8).map(toCard);
-      case "short":
-        return [...all].sort((a, b) => dayNum(a.days) - dayNum(b.days)).slice(0, 8).map(toCard);
-      case "cultural":
-        return [...all].sort((a, b) => dayNum(b.days) - dayNum(a.days)).slice(0, 8).map(toCard);
-      case "bhutan":
-        return countryCards(bhutanTrips, "Bhutan");
-      case "tibet":
-        return countryCards(tibetTrips, "Tibet");
-    }
-  };
-
-  const buckets = bestSellerTabs.map((tab) => ({
-    key: tab.key,
-    label: tab.label,
-    icon: tab.icon,
-    cards: bucketFor(tab.match),
   }));
 
-  return <BestSellersTabs buckets={buckets} />;
+  return (
+    <section id="best-sellers" className="bg-cream py-20 sm:py-24">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
+        <Reveal variant="up" className="mx-auto mb-12 max-w-2xl text-center">
+          <h2 className="display text-4xl text-ink sm:text-5xl">
+            Our best-loved <span className="display-accent">adventures.</span>
+          </h2>
+          <p className="mt-4 text-[0.95rem] leading-relaxed text-ink-soft">
+            Hand-picked journeys our travellers return for — from the classic
+            trails to the roadless, restricted corners of the Himalaya.
+          </p>
+        </Reveal>
+
+        <EdgeCarousel ariaLabel="journeys" fade="cream" loop>
+          {cards.map((c, i) => (
+            <TrekCard key={c.slug} card={c} index={i} />
+          ))}
+        </EdgeCarousel>
+      </div>
+    </section>
+  );
 }

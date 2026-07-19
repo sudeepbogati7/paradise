@@ -798,8 +798,8 @@ export default function ExpeditionDetail({
               </Link>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {similar.map((e) => (
-                <ExpeditionCard key={e.slug} item={e} />
+              {similar.map((e, i) => (
+                <ExpeditionCard key={e.slug} item={e} index={i} />
               ))}
             </div>
           </div>

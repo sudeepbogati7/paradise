@@ -40,7 +40,11 @@ export default function Logo({
         />
       </span>
       <span className="flex flex-col items-start">
-        <span className="display text-[1em] font-bold tracking-[0.005em]">
+        <span
+          className={`display text-[1em] font-bold tracking-[0.005em] ${
+            invert ? "shine [--shine-hi:#fff]" : ""
+          }`}
+        >
           Paradise
         </span>
         <span

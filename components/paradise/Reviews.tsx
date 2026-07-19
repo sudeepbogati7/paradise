@@ -1,11 +1,8 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Star } from "lucide-react";
 import { GoogleIcon, TripadvisorIcon } from "@/components/ui/icons";
 import Reveal from "@/components/ui/Reveal";
-import CarouselArrows from "./CarouselArrows";
+import EdgeCarousel from "./EdgeCarousel";
 import ReviewCard from "./ReviewCard";
 import { paradise, platformReviews, reviewPlatforms } from "@/lib/paradise";
 
@@ -15,37 +12,7 @@ function PlatformBlock({ platformKey }: { platformKey: "tripadvisor" | "google" 
   const reviews = platformReviews.filter((r) => r.source === platformKey);
   const isGoogle = platformKey === "google";
 
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
-
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    const measure = () => {
-      const max = el.scrollWidth - el.clientWidth;
-      setCanPrev(el.scrollLeft > 8);
-      setCanNext(el.scrollLeft < max - 8);
-    };
-    measure();
-    el.addEventListener("scroll", measure, { passive: true });
-    window.addEventListener("resize", measure);
-    return () => {
-      el.removeEventListener("scroll", measure);
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
-
-  const nudge = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const card = el.querySelector<HTMLElement>("[data-review-card]");
-    const step = card ? card.offsetWidth + 24 : 360;
-    el.scrollBy({ left: dir * step, behavior: "smooth" });
-  };
-
   const starCls = isGoogle ? "fill-[#0f9d58] text-[#0f9d58]" : "fill-saffron text-saffron";
-  // TripAdvisor links to the profile; Google reviews open a maps search fallback.
   const platformUrl = isGoogle
     ? "https://www.google.com/search?q=Paradise+Adventure+Nepal+reviews"
     : paradise.social.tripadvisor;
@@ -53,7 +20,7 @@ function PlatformBlock({ platformKey }: { platformKey: "tripadvisor" | "google" 
   return (
     <div>
       {/* Platform header */}
-      <Reveal variant="up" className="flex flex-col items-center text-center">
+      <Reveal variant="up" className="mb-8 flex flex-col items-center text-center">
         <span className="inline-flex items-center gap-2.5">
           {isGoogle ? (
             <GoogleIcon className="h-7 w-7" />
@@ -81,33 +48,13 @@ function PlatformBlock({ platformKey }: { platformKey: "tripadvisor" | "google" 
         </a>
       </Reveal>
 
-      {/* Review carousel */}
-      <div
-        ref={trackRef}
-        className="scrollbar-none -mx-4 mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-4 pb-2 sm:-mx-6 sm:px-6"
-      >
+      <EdgeCarousel ariaLabel={`${platform.label} reviews`} itemClass="w-[85vw] sm:w-[23rem]" fade="white">
         {reviews.map((r, i) => (
-          <Reveal
-            key={`${r.author}-${i}`}
-            variant="up"
-            delay={Math.min(i * 0.05, 0.25)}
-            className="w-[85vw] shrink-0 snap-start sm:w-[23rem]"
-          >
-            <div data-review-card className="h-full">
-              <ReviewCard review={r} />
-            </div>
-          </Reveal>
+          <div key={`${r.author}-${i}`} className="h-full">
+            <ReviewCard review={r} />
+          </div>
         ))}
-      </div>
-
-      <CarouselArrows
-        onPrev={() => nudge(-1)}
-        onNext={() => nudge(1)}
-        canPrev={canPrev}
-        canNext={canNext}
-        label={`${platform.label} reviews`}
-        className="mt-6 justify-center"
-      />
+      </EdgeCarousel>
     </div>
   );
 }
@@ -115,7 +62,7 @@ function PlatformBlock({ platformKey }: { platformKey: "tripadvisor" | "google" 
 /**
  * Traveller Reviews — full, frank reviews pulled from reputable platforms,
  * split into a TripAdvisor block and a Google block, each with its own header
- * and carousel, plus a "Read all our reviews" link to the /reviews page.
+ * and edge carousel, plus a "Read all our reviews" link to the /reviews page.
  */
 export default function Reviews() {
   return (

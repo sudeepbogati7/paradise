@@ -12,7 +12,7 @@ export default function Certificates() {
     <section id="certifications" className="border-y border-line bg-cream py-14">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <Reveal variant="up">
-          <p className="eyebrow flex justify-center text-coral-dark">
+          <p className="eyebrow eyebrow-shine flex justify-center text-coral-dark">
             Certified &amp; Trusted By
           </p>
         </Reveal>
