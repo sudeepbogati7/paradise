@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Clock, Gauge, MapPin, TrendingUp } from "lucide-react";
+import { ArrowRight, Calendar, Gauge, Star } from "lucide-react";
 import CardGlow from "@/components/modern/CardGlow";
 
 export type TrekCardData = {
@@ -16,11 +16,22 @@ export type TrekCardData = {
   tagline: string;
 };
 
-/** Shared journey card — image with duration/price chips, region, title,
- *  tagline and altitude/grade detail. Wrapped in a premium CardGlow shell
- *  (brand-orange edge glow + top→bottom sheen sweep). Pass `luxury` for the
- *  gold shining price and a brighter glow on the luxury-trek carousel.
- *  `index` staggers the sheen so a row shimmers out of phase. */
+/** Parse "from $3,450" / "AUD 22,500" → { currency, amount } for the TRIP COST
+ *  block. Defaults to USD when no currency is written in the string. */
+function parsePrice(raw: string): { currency: string; amount: string } {
+  const num = parseInt(raw.replace(/[^\d]/g, ""), 10) || 0;
+  const currency = /aud/i.test(raw) ? "AUD" : /eur|€/i.test(raw) ? "EUR" : "USD";
+  return { currency, amount: num ? num.toLocaleString("en-US") : raw };
+}
+
+/**
+ * Shared journey card — matches the hux listing card: image with the "All
+ * inclusive cost" pill, region eyebrow, bold name, a divider-separated facts
+ * row (days · type · grade · rating), and a TRIP COST / per-person price block
+ * with a full-width pill "View trip" button (interactive on hover). Wrapped in
+ * a premium CardGlow shell; `luxury` gives the gold accent, `index` staggers
+ * the sheen so a row shimmers out of phase.
+ */
 export default function TrekCard({
   card: c,
   luxury = false,
@@ -30,6 +41,9 @@ export default function TrekCard({
   luxury?: boolean;
   index?: number;
 }) {
+  const { currency, amount } = parsePrice(c.price);
+  const typeLabel = luxury ? "Luxury trek" : "Trek";
+
   return (
     <CardGlow
       radius={16}
@@ -39,55 +53,74 @@ export default function TrekCard({
     >
       <Link
         href={c.href}
-        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-400 hover:-translate-y-1.5 hover:border-coral/40 hover:shadow-[0_24px_54px_rgba(10,10,10,0.1)]"
+        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-cream transition-all duration-300 hover:-translate-y-1 hover:border-coral/40 hover:shadow-[0_30px_60px_-35px_rgba(20,20,20,0.55)]"
       >
-        <div className="relative h-56 overflow-hidden">
+        {/* image */}
+        <div className="relative aspect-[16/11] w-full overflow-hidden">
           <Image
             src={c.image}
             alt={c.name}
             fill
             sizes="(min-width:640px) 22rem, 85vw"
-            className="object-cover transition-transform duration-[1.1s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.08]"
+            className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.05]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-dark/55 via-transparent to-transparent" />
-          <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-cream/95 px-3 py-1 text-[0.62rem] font-extrabold uppercase tracking-[0.14em] text-ink shadow">
-            <Clock className="h-3 w-3 text-coral" /> {c.days}
+          <span className="absolute bottom-3 left-3 rounded-md bg-saffron px-3 py-1.5 text-[0.66rem] font-bold uppercase tracking-[0.1em] text-ink shadow">
+            All inclusive cost
           </span>
-          {luxury ? (
-            <span className="absolute right-4 top-4 rounded-full bg-ink/85 px-3.5 py-1 text-[0.7rem] font-extrabold uppercase tracking-[0.08em] shadow-lg ring-1 ring-saffron/50 backdrop-blur">
-              <span className="shine shine-gold">{c.price}</span>
-            </span>
-          ) : (
-            <span className="absolute right-4 top-4 rounded-full bg-coral px-3.5 py-1 text-[0.7rem] font-extrabold uppercase tracking-[0.08em] text-white shadow-lg">
-              {c.price}
-            </span>
-          )}
         </div>
 
-        <div className="flex flex-1 flex-col p-5">
-          <p className="inline-flex items-center gap-1.5 text-[0.62rem] font-extrabold uppercase tracking-[0.18em] text-coral-dark">
-            <MapPin className="h-3 w-3" /> {c.region}
+        {/* body */}
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
+          <p className="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-muted">
+            {c.region}
           </p>
-          <h3 className="display mt-2 text-xl leading-snug text-ink transition-colors duration-300 group-hover:text-coral-dark">
+          <h3 className="display mt-1.5 text-2xl leading-tight text-ink transition-colors duration-300 group-hover:text-coral-dark">
             {c.name}
           </h3>
-          <p className="mt-2 line-clamp-2 flex-1 text-[0.86rem] italic leading-relaxed text-ink-soft">
-            {c.tagline}
-          </p>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-[0.72rem] font-bold text-ink-soft">
+          {/* facts row — divider-separated, like hux */}
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.8rem] font-semibold text-ink-soft">
             <span className="inline-flex items-center gap-1.5">
-              <TrendingUp className="h-3.5 w-3.5 text-coral" /> {c.altitude}
+              <Calendar className="h-4 w-4 text-muted" /> {c.days}
             </span>
+            <span className="text-line">|</span>
             <span className="inline-flex items-center gap-1.5">
-              <Gauge className="h-3.5 w-3.5 text-coral" /> {c.grade}
+              <Gauge className="h-4 w-4 text-muted" /> {typeLabel} · {c.grade}
+            </span>
+            <span className="text-line">|</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Star className="h-4 w-4 fill-coral text-coral" /> 5.0
             </span>
           </div>
 
-          <span className="mt-4 inline-flex items-center gap-1.5 text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-coral-dark">
-            View trip
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </span>
+          {/* price + CTA — pinned to the bottom */}
+          <div className="mt-auto border-t border-dashed border-line pt-4 sm:pt-5">
+            <p className="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-muted">
+              Trip cost
+            </p>
+            <p className="mt-1 flex items-baseline gap-1.5">
+              {luxury ? (
+                <span className="display text-2xl">
+                  <span className="shine shine-gold">
+                    {currency} {amount}
+                  </span>
+                </span>
+              ) : (
+                <span className="display text-2xl text-ink">
+                  {currency} {amount}
+                </span>
+              )}
+              <span className="text-[0.8rem] font-medium text-muted">/ person</span>
+            </p>
+
+            {/* interactive pill button */}
+            <span className="relative mt-4 flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-coral px-5 py-3.5 text-[0.72rem] font-bold uppercase tracking-[0.14em] text-ink shadow-[0_10px_24px_-12px_rgba(240,123,29,0.9)] transition-all duration-300 group-hover:bg-coral-dark group-hover:shadow-[0_16px_30px_-12px_rgba(197,98,26,0.95)]">
+              {/* sheen that sweeps across on hover */}
+              <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
+              <span className="relative">View trip</span>
+              <ArrowRight className="relative h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
+          </div>
         </div>
       </Link>
     </CardGlow>

@@ -82,16 +82,35 @@ const ITEMS: WheelItem[] = [
 
 export default function ExploreSection() {
   return (
-    <section id="explore" className="bg-cream-deep py-24 sm:py-28">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
+    <section id="explore" className="relative overflow-hidden bg-dark py-24 text-cream sm:py-28">
+      {/* Warm glow washing in from the left, beside the wheel. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-40 top-1/2 h-[42rem] w-[42rem] -translate-y-1/2 rounded-full opacity-70 blur-[120px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(240,123,29,0.5) 0%, rgba(240,123,29,0.18) 38%, transparent 70%)",
+        }}
+      />
+      {/* faint topo-like vignette so the dark isn't flat */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-60"
+        style={{
+          background:
+            "radial-gradient(120% 80% at 15% 50%, rgba(255,154,69,0.08), transparent 55%)",
+        }}
+      />
+
+      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6">
         <Reveal variant="up" className="mx-auto mb-14 max-w-2xl text-center">
-          <p className="eyebrow eyebrow-shine flex justify-center text-coral-dark">
+          <p className="eyebrow eyebrow-shine flex justify-center text-coral-bright">
             Find your journey
           </p>
-          <h2 className="display mt-3 text-4xl text-ink sm:text-5xl">
+          <h2 className="display mt-3 text-4xl text-cream sm:text-5xl">
             Choose your <span className="display-accent">Himalaya.</span>
           </h2>
-          <p className="mt-4 text-[0.95rem] leading-relaxed text-ink-soft">
+          <p className="mt-4 text-[0.95rem] leading-relaxed text-cream/70">
             Spin the wheel through every way to travel with us — each opens in
             full beside it, with the trips, guides and links to start planning.
           </p>

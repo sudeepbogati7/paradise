@@ -706,20 +706,20 @@ export type CountryTrip = {
 };
 
 export const bhutanTrips: CountryTrip[] = [
-  { name: "Bhutan Vistas Tour", days: "5 Days", price: "from USD 1,400", image: photos.khumbu, href: "/tours/bhutan-tours" },
-  { name: "Druk Path Trek", days: "8 Days", price: "from USD 2,760", image: photos.walking, href: "/tours/bhutan-tours" },
-  { name: "Paro Tshechu Festival", days: "8 Days", price: "from USD 2,850", image: photos.nepal, href: "/tours/bhutan-tours" },
-  { name: "Bhutan Cultural Tour", days: "10 Days", price: "from USD 3,540", image: photos.demali, href: "/tours/bhutan-tours" },
-  { name: "Bhutan Multi Sports Tour", days: "11 Days", price: "Price on request", image: photos.himalayas, href: "/tours/bhutan-tours" },
-  { name: "Hidden Valley Trek", days: "11 Days", price: "from USD 3,900", image: photos.snowedIn, href: "/tours/bhutan-tours" },
+  { name: "Druk Path Trek", days: "8 Days", price: "from USD 2,760", image: "/best-of-bhutan/druk-path.jpg", href: "/journeys/trip/druk-path-trek" },
+  { name: "Paro Tshechu Festival", days: "8 Days", price: "from USD 2,850", image: "/best-of-bhutan/paro-tshechu.jpg", href: "/journeys/trip/paro-tshechu-festival" },
+  { name: "Bhutan Cultural Tour", days: "10 Days", price: "from USD 3,540", image: "/best-of-bhutan/bhutan-cultural.jpg", href: "/journeys/trip/bhutan-cultural-tour" },
+  { name: "Bhutan Multi Sports Tour", days: "11 Days", price: "Price on request", image: "/best-of-bhutan/bhutan-multi-sports.jpg", href: "/journeys/trip/bhutan-multi-sports-tour" },
+  { name: "Bhutan Vistas Tour", days: "5 Days", price: "from USD 1,400", image: "/best-of-bhutan/bhutan-cultural.jpg", href: "/journeys/trip/bhutan-vistas-tour" },
+  { name: "Hidden Valley Trek", days: "11 Days", price: "from USD 3,900", image: "/best-of-bhutan/druk-path.jpg", href: "/journeys/trip/hidden-valley-trek" },
 ];
 
 export const tibetTrips: CountryTrip[] = [
-  { name: "Kailash Mansarovar Yatra", days: "16 Days", price: "from USD 3,200", image: photos.demali, href: "/tours/tibet-tours" },
-  { name: "Lhasa Tour from Kathmandu", days: "10 Days", price: "from USD 1,275", image: photos.nepal, href: "/tours/tibet-tours" },
-  { name: "Kathmandu to Lhasa Overland with EBC", days: "15 Days", price: "from USD 2,180", image: photos.khumbu, href: "/tours/tibet-tours" },
-  { name: "Tibet Everest Base Camp Tour", days: "14 Days", price: "from USD 1,050", image: photos.himalayas, href: "/tours/tibet-tours" },
-  { name: "Lhasa Overland Tour from Kathmandu", days: "13 Days", price: "from USD 1,970", image: photos.walking, href: "/tours/tibet-tours" },
+  { name: "Kailash Mansarovar Yatra", days: "16 Days", price: "from USD 3,200", image: "/best-of-tibet/kailash-mansarovar.webp", href: "/journeys/trip/kailash-mansarovar-yatra" },
+  { name: "Lhasa Tour from Kathmandu", days: "10 Days", price: "from USD 1,275", image: "/best-of-tibet/lhasa-overland.jpg", href: "/journeys/trip/lhasa-tour" },
+  { name: "Kathmandu to Lhasa Overland with EBC", days: "15 Days", price: "from USD 2,180", image: "/best-of-tibet/lhasa-withebc.jpg", href: "/journeys/trip/kathmandu-lhasa-overland-ebc" },
+  { name: "Tibet Everest Base Camp Tour", days: "14 Days", price: "from USD 1,050", image: "/best-of-tibet/tibet-everest-base-camp.webp", href: "/journeys/trip/tibet-everest-base-camp" },
+  { name: "Lhasa Overland Tour from Kathmandu", days: "13 Days", price: "from USD 1,970", image: "/best-of-tibet/lhasa-overland.jpg", href: "/journeys/trip/lhasa-overland-tour" },
 ];
 
 /* ----------------------------------------------------------------- */

@@ -74,9 +74,10 @@ export default function HeroSlider() {
       <div className="absolute inset-0 bg-dark/45" />
       <div className="absolute inset-0 bg-gradient-to-b from-dark/40 via-dark/20 to-dark/85" />
 
-      {/* Heading + search, anchored low-centre */}
-      <div className="relative mt-auto flex flex-col items-center px-4 pb-8 text-center sm:px-6">
-        <div ref={copyRef} className="flex w-full flex-col items-center">
+      {/* Heading + search — centred horizontally, sitting ~60% down the hero
+          (not vertically centred), while the stat row stays pinned to the base. */}
+      <div className="absolute inset-x-0 top-[58%] z-10 -translate-y-1/2 px-4 text-center sm:px-6">
+        <div ref={copyRef} className="mx-auto flex w-full flex-col items-center">
           <h1
             data-hero-line
             className="display text-4xl leading-[1.08] sm:text-5xl lg:text-[3.7rem]"
@@ -114,8 +115,8 @@ export default function HeroSlider() {
         </div>
       </div>
 
-      {/* Stats row — no separate background; it reads over the shared overlay */}
-      <div className="relative">
+      {/* Stats row — pinned to the base; reads over the shared overlay */}
+      <div className="relative mt-auto">
         <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-y-6 px-4 py-6 sm:grid-cols-4 sm:px-6">
           {heroStats.map((s) => (
             <div key={s.label} className="flex items-center justify-center gap-3.5">

@@ -144,8 +144,14 @@ function NavItem({ item, solid }: { item: PNavItem; solid: boolean }) {
       <Link
         href={item.href}
         onClick={() => setOpen(false)}
-        className={`inline-flex items-center gap-1 px-3.5 py-2 text-[0.8rem] font-bold uppercase tracking-[0.13em] transition-colors ${
-          solid ? "text-ink-soft hover:text-coral-dark" : "text-cream/90 hover:text-coral-bright"
+        className={`group/nav relative inline-flex items-center gap-1 px-3.5 py-2 text-[0.8rem] font-bold uppercase tracking-[0.13em] transition-colors ${
+          solid
+            ? open
+              ? "text-coral-dark"
+              : "text-ink-soft hover:text-coral-dark"
+            : open
+              ? "text-coral-bright"
+              : "text-cream/90 hover:text-coral-bright"
         }`}
       >
         {item.label}
@@ -154,6 +160,12 @@ function NavItem({ item, solid }: { item: PNavItem; solid: boolean }) {
             className={`h-3.5 w-3.5 opacity-50 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
           />
         )}
+        {/* animated underline indicator */}
+        <span
+          className={`pointer-events-none absolute bottom-0 left-3.5 right-3.5 h-0.5 origin-center rounded-full bg-coral transition-transform duration-300 ease-out ${
+            open ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100"
+          }`}
+        />
       </Link>
       {item.mega && <MegaMenu item={item} open={open} />}
       {item.children && <Dropdown item={item} open={open} />}
@@ -166,10 +178,12 @@ function NavItem({ item, solid }: { item: PNavItem; solid: boolean }) {
  *  1. Top strip — social icons · centered PAN · Plan Your Trip
  *  2. Main bar — logo · mega-menu nav · Login (solid cream, soft shadow on scroll)
  *  3. Mobile slide-down panel
- * `overDark` is accepted for backwards compatibility with older call sites but
- * the header is now a solid light surface everywhere.
+ * `overDark` marks pages that render a dark hero directly behind the header
+ * (e.g. the home page): there the bar starts transparent and turns solid on
+ * scroll. On every other page (no dark hero) the bar is solid from the top so
+ * its dark text/logo stay legible over the light content.
  */
-export default function Navbar({}: { overDark?: boolean } = {}) {
+export default function Navbar({ overDark = false }: { overDark?: boolean } = {}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [openSub, setOpenSub] = useState<string | null>(null);
@@ -189,20 +203,25 @@ export default function Navbar({}: { overDark?: boolean } = {}) {
     setOpenSub(null);
   };
 
-  // Transparent over the hero; solid cream on scroll.
-  const solid = scrolled || open;
+  // Transparent only when sitting over a dark hero at the very top; solid cream
+  // once scrolled, when the menu is open, or on any page without a dark hero.
+  const solid = scrolled || open || !overDark;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       {/* ---- Main bar ---- */}
       <div
-        className={`transition-colors duration-500 ${
+        className={`transition-all duration-500 ${
           solid
-            ? "bg-cream/95 shadow-[0_10px_30px_-18px_rgba(10,10,10,0.35)] backdrop-blur-md"
-            : "bg-transparent"
+            ? "border-b border-line/70 bg-cream/90 shadow-[0_10px_30px_-18px_rgba(10,10,10,0.35)] backdrop-blur-xl"
+            : "border-b border-transparent bg-gradient-to-b from-dark/40 to-transparent"
         }`}
       >
-        <div className="mx-auto flex h-[5.25rem] max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6">
+        <div
+          className={`mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 transition-all duration-500 sm:px-6 ${
+            scrolled ? "h-[4.6rem]" : "h-[5.25rem]"
+          }`}
+        >
           <Link href="/" aria-label="Paradise Adventure — home" className="shrink-0">
             <Logo className="text-[1.7rem]" invert={!solid} />
           </Link>
@@ -218,6 +237,18 @@ export default function Navbar({}: { overDark?: boolean } = {}) {
             <div className="hidden md:block">
               <AccountMenu onDark={!solid} />
             </div>
+            {/* Plan-your-trip CTA (desktop) */}
+            <Link
+              href="/contact"
+              className={`group/cta hidden items-center gap-2 rounded-full px-5 py-2.5 text-[0.72rem] font-extrabold uppercase tracking-[0.14em] transition-all duration-300 lg:inline-flex ${
+                solid
+                  ? "bg-coral text-ink hover:bg-coral-dark hover:text-white"
+                  : "bg-cream/95 text-ink hover:bg-coral hover:text-white"
+              }`}
+            >
+              Plan your trip
+              <ChevronRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/cta:translate-x-0.5" />
+            </Link>
             {/* Hamburger */}
             <button
               type="button"

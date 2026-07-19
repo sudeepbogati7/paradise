@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check, Phone } from "lucide-react";
@@ -25,7 +25,9 @@ export type WheelItem = {
 export default function ExploreWheel({ items }: { items: WheelItem[] }) {
   const [active, setActive] = useState(0);
   const cur = items[active] ?? items[0];
-  const labels = items.map((i) => i.label);
+  // Stable reference so the wheel's layout effect doesn't re-run (and reset
+  // item positions) every time the selected item changes.
+  const labels = useMemo(() => items.map((i) => i.label), [items]);
 
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
@@ -41,10 +43,12 @@ export default function ExploreWheel({ items }: { items: WheelItem[] }) {
           tilt={7}
           blur={1.6}
           fade={0.32}
-          minOpacity={0.1}
+          minOpacity={0.12}
           loop
-          textColor="#9a938a"
-          activeColor="#0a0a0a"
+          showArrow
+          arrowColor="#ff9a45"
+          textColor="rgba(248,245,240,0.42)"
+          activeColor="#ffffff"
           inset={8}
           className="relative z-10"
         />
@@ -70,24 +74,24 @@ export default function ExploreWheel({ items }: { items: WheelItem[] }) {
 
         {/* Copy */}
         <div className="flex flex-col">
-          <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-coral-dark">
+          <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-coral-bright">
             <span className="tabular-nums">
               {String(active + 1).padStart(2, "0")}
             </span>
-            <span className="mx-2 text-ink/30">/</span>
+            <span className="mx-2 text-cream/30">/</span>
             {cur.tagline}
           </p>
-          <h3 className="display mt-3 text-3xl leading-tight text-ink sm:text-4xl">
+          <h3 className="display mt-3 text-3xl leading-tight text-cream sm:text-4xl">
             {cur.label}
           </h3>
-          <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-ink-soft">
+          <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-cream/70">
             {cur.description}
           </p>
 
           <ul className="mt-6 space-y-3">
             {cur.highlights.map((h) => (
-              <li key={h} className="flex items-start gap-3 text-[0.9rem] font-semibold text-ink">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-coral" />
+              <li key={h} className="flex items-start gap-3 text-[0.9rem] font-semibold text-cream/90">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-coral-bright" />
                 {h}
               </li>
             ))}
@@ -96,14 +100,14 @@ export default function ExploreWheel({ items }: { items: WheelItem[] }) {
           <div className="mt-8 flex flex-wrap items-center gap-6">
             <Link
               href={cur.href}
-              className="group inline-flex items-center gap-2 text-[0.75rem] font-extrabold uppercase tracking-[0.16em] text-ink transition-colors hover:text-coral-dark"
+              className="group inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3.5 text-[0.72rem] font-extrabold uppercase tracking-[0.16em] text-ink transition-all duration-300 hover:bg-coral-bright"
             >
               {cur.ctaLabel}
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 text-[0.75rem] font-extrabold uppercase tracking-[0.16em] text-ink-soft transition-colors hover:text-coral-dark"
+              className="group inline-flex items-center gap-2 text-[0.75rem] font-extrabold uppercase tracking-[0.16em] text-cream/70 transition-colors hover:text-coral-bright"
             >
               <Phone className="h-3.5 w-3.5" />
               Ask an expert

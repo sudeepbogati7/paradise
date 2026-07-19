@@ -25,16 +25,23 @@ export default function BookingChooser({
   trip,
   className,
   label: triggerLabel = "Book now",
+  privateOnly = false,
+  noun: nounProp,
 }: {
   trip: Trip;
   className?: string;
   label?: string;
+  /** skip the fixed-itinerary/pay path and go straight to the enquiry form
+   *  (used for bespoke tours that aren't in the fixed-price booking DB) */
+  privateOnly?: boolean;
+  /** override the noun used in copy (e.g. "journey", "tour") */
+  noun?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const [view, setView] = useState<"choose" | "private">("choose");
+  const [view, setView] = useState<"choose" | "private">(privateOnly ? "private" : "choose");
   const [mounted, setMounted] = useState(false);
   const bookHref = `/book/${trip.slug}`;
-  const noun = trip.kind === "peak" ? "peak" : "trek";
+  const noun = nounProp ?? (trip.kind === "peak" ? "peak" : "trek");
 
   const [state, action, pending] = useActionState<RequestState, FormData>(submitPrivateRequest, undefined);
 
@@ -51,7 +58,7 @@ export default function BookingChooser({
   }, [open]);
 
   const openChooser = () => {
-    setView("choose");
+    setView(privateOnly ? "private" : "choose");
     setOpen(true);
   };
   const close = () => setOpen(false);
@@ -236,10 +243,10 @@ export default function BookingChooser({
                     <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row">
                       <button
                         type="button"
-                        onClick={() => setView("choose")}
+                        onClick={() => (privateOnly ? close() : setView("choose"))}
                         className="rounded-full border border-line px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-ink-soft transition-colors hover:border-ink hover:text-ink sm:w-auto"
                       >
-                        Back
+                        {privateOnly ? "Cancel" : "Back"}
                       </button>
                       <button
                         type="submit"

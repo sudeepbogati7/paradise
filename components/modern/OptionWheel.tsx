@@ -23,6 +23,10 @@ export interface OptionWheelProps {
   soundUrl?: string;
   soundVolume?: number;
   className?: string;
+  /** show a ">" chevron on the active option (slides in when selected) */
+  showArrow?: boolean;
+  /** colour of the chevron (defaults to activeColor) */
+  arrowColor?: string;
 }
 
 interface WheelConfig {
@@ -77,7 +81,9 @@ const OptionWheel = ({
   draggable = true,
   soundUrl = '',
   soundVolume = 0.5,
-  className = ''
+  className = '',
+  showArrow = false,
+  arrowColor
 }: OptionWheelProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -332,12 +338,27 @@ const OptionWheel = ({
           }}
           role="option"
           aria-selected={selectedIndex === index}
-          className={`absolute top-1/2 cursor-pointer whitespace-nowrap leading-none will-change-[transform,opacity,filter] [font-size:var(--ow-font-size)] [color:color-mix(in_srgb,var(--ow-active-color)_calc(var(--ow-p,0)*100%),var(--ow-text-color))] ${
+          className={`absolute top-1/2 flex cursor-pointer items-center gap-3 whitespace-nowrap leading-none will-change-[transform,opacity,filter] [font-size:var(--ow-font-size)] [color:color-mix(in_srgb,var(--ow-active-color)_calc(var(--ow-p,0)*100%),var(--ow-text-color))] ${
             side === 'right' ? 'right-[var(--ow-inset)] origin-right' : 'left-[var(--ow-inset)] origin-left'
           } ${selectedIndex === index ? 'font-extrabold' : 'font-semibold'}`}
           onClick={() => handleItemClick(index)}
         >
-          {label}
+          <span>{label}</span>
+          {showArrow && (
+            <span
+              aria-hidden
+              className="shrink-0"
+              style={{
+                color: arrowColor ?? 'var(--ow-active-color)',
+                opacity: 'var(--ow-p, 0)',
+                transform: 'translateX(calc((var(--ow-p, 0) - 1) * -0.6em))',
+                fontSize: '0.7em',
+                lineHeight: 1,
+              }}
+            >
+              →
+            </span>
+          )}
         </div>
       ))}
     </div>
