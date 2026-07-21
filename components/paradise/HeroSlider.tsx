@@ -39,7 +39,7 @@ export default function HeroSlider() {
   }, []);
 
   return (
-    <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-dark text-cream">
+    <section className="relative z-20 flex min-h-[100svh] flex-col overflow-hidden bg-dark text-cream">
       {/* Poster — shown instantly (high-quality gallery frame) until the video
           is ready. Kept mounted underneath so there's never a flash. */}
       <Image
@@ -74,9 +74,9 @@ export default function HeroSlider() {
       <div className="absolute inset-0 bg-dark/45" />
       <div className="absolute inset-0 bg-gradient-to-b from-dark/40 via-dark/20 to-dark/85" />
 
-      {/* Heading + search — centred horizontally, sitting ~60% down the hero
-          (not vertically centred), while the stat row stays pinned to the base. */}
-      <div className="absolute inset-x-0 top-[58%] z-10 -translate-y-1/2 px-4 text-center sm:px-6">
+      {/* Heading + search — centred horizontally, sitting a little above the
+          middle of the hero, while the stat row stays pinned to the base. */}
+      <div className="absolute inset-x-0 top-[48%] z-10 -translate-y-1/2 px-4 text-center sm:px-6">
         <div ref={copyRef} className="mx-auto flex w-full flex-col items-center">
           <h1
             data-hero-line
@@ -98,18 +98,7 @@ export default function HeroSlider() {
               delay={0.6}
             />
           </h1>
-          <p
-            data-hero-line
-            className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.72rem] font-bold uppercase tracking-[0.2em] text-cream/85 sm:text-[0.8rem]"
-          >
-            {hero.pillars.map((p, i) => (
-              <span key={p} className="inline-flex items-center gap-3">
-                {i > 0 && <span className="h-1 w-1 rounded-full bg-coral" />}
-                {p}
-              </span>
-            ))}
-          </p>
-          <div data-hero-line className="mt-7 flex w-full justify-center">
+          <div data-hero-line className="mt-8 flex w-full justify-center">
             <HeroSearch />
           </div>
         </div>

@@ -54,19 +54,21 @@ export default function ExpeditionCard({ item, index = 0 }: { item: Trek; index?
             {item.name}
           </h3>
 
-          {/* facts row — divider-separated, like hux */}
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.8rem] font-semibold text-ink-soft">
-            <span className="inline-flex items-center gap-1.5">
-              <CalendarIcon className="h-4 w-4 text-muted" /> {item.days}
-            </span>
-            <span className="text-line">|</span>
-            <span className="inline-flex items-center gap-1.5">
-              <GaugeIcon className="h-4 w-4 text-muted" /> {typeLabel} · {item.grade}
-            </span>
-            <span className="text-line">|</span>
-            <span className="inline-flex items-center gap-1.5">
-              <StarIcon className="h-4 w-4 text-coral" /> 5.0
-            </span>
+          {/* facts — days + rating on one row, type · grade below, so a long
+              grade never pushes the rating onto its own broken line */}
+          <div className="mt-4 space-y-2 text-[0.8rem] font-semibold text-ink-soft">
+            <div className="flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-1.5">
+                <CalendarIcon className="h-4 w-4 text-muted" /> {item.days}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <StarIcon className="h-4 w-4 text-coral" /> 5.0
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <GaugeIcon className="h-4 w-4 shrink-0 text-muted" />
+              <span className="truncate">{typeLabel} · {item.grade}</span>
+            </div>
           </div>
 
           {/* price + CTA */}

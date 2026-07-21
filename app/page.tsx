@@ -6,7 +6,7 @@ import Reviews from "@/components/paradise/Reviews";
 import WhyParadise from "@/components/paradise/WhyParadise";
 import Activities from "@/components/paradise/Activities";
 import EBCOptions from "@/components/paradise/EBCOptions";
-import ExploreSection from "@/components/paradise/ExploreSection";
+import TeamSection from "@/components/paradise/TeamSection";
 import CountryShowcase from "@/components/paradise/CountryShowcase";
 import GallerySection from "@/components/paradise/GallerySection";
 import FAQSection from "@/components/paradise/FAQSection";
@@ -39,7 +39,7 @@ export default function Home() {
         <WhyParadise />
         <Activities />
         <EBCOptions />
-        <ExploreSection />
+        <TeamSection />
         <CountryShowcase
           id="best-of-bhutan"
           title="Best of"

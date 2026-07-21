@@ -214,14 +214,10 @@ export default function Navbar({ overDark = false }: { overDark?: boolean } = {}
         className={`transition-all duration-500 ${
           solid
             ? "border-b border-line/70 bg-cream/90 shadow-[0_10px_30px_-18px_rgba(10,10,10,0.35)] backdrop-blur-xl"
-            : "border-b border-transparent bg-gradient-to-b from-dark/40 to-transparent"
+            : "bg-transparent"
         }`}
       >
-        <div
-          className={`mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 transition-all duration-500 sm:px-6 ${
-            scrolled ? "h-[4.6rem]" : "h-[5.25rem]"
-          }`}
-        >
+        <div className="mx-auto flex h-[5.25rem] max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6">
           <Link href="/" aria-label="Paradise Adventure — home" className="shrink-0">
             <Logo className="text-[1.7rem]" invert={!solid} />
           </Link>

@@ -731,7 +731,7 @@ export const expertCta = {
     "Need assistance with your booking? Our experts from various countries are here to help. Feel free to reach out with any questions or concerns.",
   actionLabel: "Schedule a Call",
   actionHref: "/contact",
-  personName: "Sujan",
+  personName: "Deepak Thapa",
   personCountry: "Nepal",
 };
 
@@ -926,7 +926,7 @@ export const whyParadise: WhyCard[] = [
 /* ----------------------------------------------------------------- */
 export type WhyReason = {
   key: string;
-  illo: "experts" | "safety" | "value" | "service" | "responsible" | "guaranteed";
+  illo: "experts" | "safety" | "value" | "map" | "ribbon" | "diamond";
   title: string;
   /** short line for the home grid */
   lead: string;
@@ -942,16 +942,16 @@ export const whyReasons: WhyReason[] = [
   {
     key: "experts",
     illo: "experts",
-    title: "Local Himalayan Experts",
-    lead: "Dedicated local professionals who work exclusively for Paradise Adventure.",
+    title: "Expert Local Guides",
+    lead: "Born and raised in the Himalayas with 15+ years of experience.",
     detail: [
-      "Our guides are not hired for a single season — they are salaried, full-time professionals born and raised in the very mountains they guide through. Every trail, every village and every hidden viewpoint is personal to them.",
-      "With 15+ years of guiding experience and certifications from Nepal's top mountaineering institutes, they are storytellers, mountain experts and trusted companions. Booking with us means an authentic Himalayan experience led by the people who call it home.",
+      "Our guides are not just professionals — they are storytellers, mountain experts and trusted companions. Born and raised in the very mountains they guide through, every trail, every village and every hidden viewpoint is personal to them.",
+      "With 15+ years of guiding experience and certifications from Nepal's top mountaineering institutes, your safety and experience are in the finest hands.",
     ],
     points: [
       "Born-and-raised local guides & Sherpa crews",
+      "15+ years of guiding experience",
       "Certified by Nepal's leading mountaineering institutes",
-      "Fairly salaried, full-time — not seasonal hires",
       "Deep local knowledge of trails, weather and culture",
     ],
     image: photos.walking,
@@ -959,85 +959,85 @@ export const whyReasons: WhyReason[] = [
   {
     key: "safety",
     illo: "safety",
-    title: "High Standard of Safety",
-    lead: "Your safe and secure trip is our top priority, on every route.",
+    title: "Safety First",
+    lead: "Full rescue insurance, satellite communication and emergency protocols.",
     detail: [
-      "Every trek with Paradise Adventure is backed by a comprehensive safety framework: full rescue insurance, satellite phones on all high-altitude routes, first-aid certified guides on every trip and detailed emergency evacuation protocols.",
-      "We conduct daily health monitoring and acclimatisation checks with pulse oximetry, and build generous acclimatisation into every itinerary — so you can push boundaries knowing you are always protected.",
+      "Every trek with Paradise Adventure is backed by a comprehensive safety framework. This includes full rescue insurance, satellite phones on all high-altitude routes, first aid certified guides on every trip and detailed emergency evacuation protocols.",
+      "We conduct daily health monitoring and acclimatization checks so you can push boundaries knowing you are always protected.",
     ],
     points: [
       "Full rescue insurance on every departure",
       "Satellite communication on high routes",
-      "First-aid certified guides & daily O₂ checks",
-      "Helicopter evacuation protocols in place",
+      "First-aid certified guides on every trip",
+      "Daily health & acclimatization checks",
     ],
     image: photos.prepping,
   },
   {
     key: "value",
     illo: "value",
-    title: "Unbeatable Value",
-    lead: "Carefully curated itineraries with the best possible services for the price.",
+    title: "Best Price Guarantee",
+    lead: "Complete transparency — no hidden costs, no surprise fees, ever.",
     detail: [
-      "We believe in radical transparency. Every quote you receive is complete — accommodation, meals, permits, transport and guide fees are all included. No surprise charges at the end, no hidden fees buried in fine print.",
-      "We carefully curate each itinerary with the best possible services to guarantee value for money. If you find a better price for the same quality experience anywhere else, we will match it without question.",
+      "We believe in radical transparency. Every quote you receive from Paradise Adventure is complete — accommodation, meals, permits, transport and guide fees are all included. No surprise charges at the end, no hidden fees buried in fine print.",
+      "If you find a better price for the same quality experience anywhere else, we will match it without question.",
     ],
     points: [
       "All-inclusive, fully transparent pricing",
       "No hidden costs or surprise fees, ever",
       "Best-price guarantee on comparable trips",
-      "Hand-picked lodges and services throughout",
+      "Everything included: permits, meals & transport",
     ],
     image: photos.accommodation,
   },
   {
-    key: "service",
-    illo: "service",
-    title: "Top-Notch Service",
-    lead: "Well-experienced professional guides and staff at your service throughout.",
+    key: "tailor-made",
+    illo: "map",
+    title: "Tailor-Made Itineraries",
+    lead: "Every journey custom built around you — your pace, your passion.",
     detail: [
-      "From your first airport pickup to your last farewell dinner, you are attended to with the care of a five-star hotel — at five thousand metres. Well-experienced professional guides and staff are at your service to provide the best quality trip experience.",
-      "Small groups, private departures and seasoned crews mean the attention never wavers. Every detail is anticipated so you can simply be present in the mountains.",
+      "We do not believe in one-size-fits-all adventures. Whether you have 7 days or 30, whether you seek a gentle cultural walk or a summit attempt, our team designs your itinerary from scratch around your exact requirements.",
+      "Your fitness level, dietary needs, accommodation preferences and personal interests are all woven into a journey that is uniquely and completely yours.",
     ],
     points: [
-      "Attentive, five-star hospitality at altitude",
-      "Small groups & private departures",
-      "Experienced, dedicated support crews",
-      "Every logistic handled end to end",
+      "Itineraries built from scratch around you",
+      "Any length — from 7 days to 30",
+      "Fitness, dietary & accommodation preferences",
+      "Private departures on your dates",
     ],
     image: photos.baseCamp,
   },
   {
-    key: "responsible",
-    illo: "responsible",
-    title: "Socially Responsible",
-    lead: "Giving back to society through charity work and local participation.",
+    key: "licensed",
+    illo: "ribbon",
+    title: "Government Licensed",
+    lead: "Officially certified by the Nepal Tourism Board — your assurance of trust.",
     detail: [
-      "Paradise Adventure believes in giving back to the communities that make our journeys possible. We support various charity works and actively encourage local participation in social causes across the regions we travel.",
-      "From fair porter wages and load limits to community and school support in the villages along our trails, responsible travel is built into how we operate — not an afterthought.",
+      "Paradise Adventure is fully registered and officially certified by the Nepal Tourism Board and the Trekking Agencies Association of Nepal (TAAN). Our company meets all regulatory standards set by the Government of Nepal.",
+      "When you book with us, you are booking with a legitimate, accountable and fully insured agency that stands behind every promise it makes.",
     ],
     points: [
-      "Fair porter wages and enforced load limits",
-      "Community & school support along our trails",
-      "Charity partnerships in the regions we travel",
-      "Leave-no-trace, eco-friendly practices",
+      "Certified by the Nepal Tourism Board",
+      "Member of TAAN",
+      "Meets all Government of Nepal standards",
+      "Legitimate, accountable & fully insured",
     ],
     image: photos.nepal,
   },
   {
-    key: "guaranteed",
-    illo: "guaranteed",
-    title: "Guaranteed Departures",
-    lead: "Once your booking is confirmed, your trip is guaranteed to run.",
+    key: "luxury",
+    illo: "diamond",
+    title: "Luxury At Every Step",
+    lead: "Hand-selected lodges, fine dining and premium comfort throughout.",
     detail: [
-      "Our trips have guaranteed departure dates. Once your booking is confirmed, your trip is guaranteed to run irrespective of the number of participants — so you can book flights and time off with total confidence.",
-      "No last-minute cancellations for low numbers, no scrambling to rebook. When we confirm a date, we honour it.",
+      "The mountains do not have to mean roughing it. Paradise Adventure redefines what luxury means in the Himalayas — hand-selected teahouses and lodges with the finest views, curated menus featuring local and international cuisine, premium sleeping equipment and exclusive experiences that most trekkers never access.",
+      "From your first night to your last, every moment is attended to with the care of a five-star hotel.",
     ],
     points: [
-      "Confirmed dates run regardless of group size",
-      "Book flights & leave with confidence",
-      "No cancellations for low numbers",
-      "Flexible private departures on request",
+      "Hand-selected lodges with the finest views",
+      "Curated local & international dining",
+      "Premium sleeping equipment",
+      "Exclusive, access-all experiences",
     ],
     image: photos.himalayas,
   },
@@ -1219,8 +1219,8 @@ export type Representative = {
 };
 
 export const representatives: Representative[] = [
-  { name: "Sujan", country: "Nepal", phone: "+977 9851233710", whatsapp: true, photo: "/deepak-thapa.jpg" },
-  { name: "Prem", country: "Nepal", phone: "+977 9851102225", whatsapp: true, photo: "/Bibek-Basnet.jpg" },
+  { name: "Deepak Thapa", country: "Nepal", phone: "+977 9851233710", whatsapp: true, photo: "/deepak-thapa.jpg" },
+  { name: "Bibek Basnet", country: "Nepal", phone: "+977 9851102225", whatsapp: true, photo: "/Bibek-Basnet.jpg" },
   { name: "Kathy", country: "USA", phone: "+1 8773060650", whatsapp: false },
   { name: "Melanie", country: "Switzerland", phone: "+41 765662003", whatsapp: true },
   { name: "Abex", country: "Indonesia", phone: "+62 81270160460", whatsapp: true },

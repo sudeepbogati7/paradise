@@ -135,7 +135,7 @@ export default function AboutPage() {
                 <span className="display-accent">effortless.</span>
               </h2>
             </Reveal>
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-12 grid max-w-4xl gap-8 sm:grid-cols-2">
               {team.map((m, i) => (
                 <Reveal key={m.name} variant="up" delay={(i % 4) * 0.08}>
                   <div className="group">
@@ -144,7 +144,7 @@ export default function AboutPage() {
                         src={m.img}
                         alt={m.name}
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        sizes="(max-width: 640px) 100vw, 45vw"
                         className="object-cover grayscale transition-all duration-700 group-hover:scale-[1.04] group-hover:grayscale-0"
                       />
                       <span className="absolute left-4 top-4 rounded-full bg-dark/70 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-cream backdrop-blur">

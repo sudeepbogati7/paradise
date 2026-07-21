@@ -8,27 +8,27 @@ import Reveal from "@/components/ui/Reveal";
 import { photos } from "@/lib/data";
 import { whyReasons, whyParadiseIntro, type WhyReason } from "@/lib/paradise";
 import {
+  DiamondIllo,
   ExpertsIllo,
-  GuaranteedIllo,
-  ResponsibleIllo,
+  MapIllo,
+  RibbonIllo,
   SafetyIllo,
-  ServiceIllo,
   ValueIllo,
 } from "@/components/paradise/why-illustrations";
 
 export const metadata: Metadata = {
   title: "Why Paradise Adventure — Our Promise in the Himalaya",
   description:
-    "Local Himalayan experts, an uncompromising safety standard, unbeatable value, top-notch service, socially responsible travel and guaranteed departures — the six promises behind every Paradise Adventure journey.",
+    "Expert local guides, safety first, a best-price guarantee, tailor-made itineraries, government-licensed assurance and luxury at every step — the six promises behind every Paradise Adventure journey.",
 };
 
 const illos: Record<WhyReason["illo"], (p: { className?: string }) => React.ReactElement> = {
   experts: ExpertsIllo,
   safety: SafetyIllo,
   value: ValueIllo,
-  service: ServiceIllo,
-  responsible: ResponsibleIllo,
-  guaranteed: GuaranteedIllo,
+  map: MapIllo,
+  ribbon: RibbonIllo,
+  diamond: DiamondIllo,
 };
 
 export default function WhyParadisePage() {

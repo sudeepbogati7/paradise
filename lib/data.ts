@@ -974,13 +974,50 @@ export const bankDetails = {
 /* ----------------------------------------------------------------- */
 /*  Our team + accreditation (About page)                            */
 /* ----------------------------------------------------------------- */
-export type TeamMember = { name: string; role: string; tag: string; meta: string; note: string; img: string };
+export type TeamMember = {
+  name: string;
+  role: string;
+  tag: string;
+  meta: string;
+  note: string;
+  img: string;
+  /** optional richer detail used by the home Team showcase */
+  since?: string;
+  specialties?: string[];
+  stats?: { value: string; label: string }[];
+};
 
 export const team: TeamMember[] = [
-  { name: "Deepak Thapa", role: "Founder & senior guide", tag: "Founder", meta: "500+ journeys led", note: "Born beneath these peaks; built Paradise Adventure to share them properly.", img: "/deepak-thapa.jpg" },
-  { name: "Pemba Sherpa", role: "Head of expeditions", tag: "Mountain lead", meta: "High-altitude mountain guide", note: "Leads from the front on the high peaks — calm, certified and endlessly patient.", img: photos.aspiring3 },
-  { name: "Bibek Basnet", role: "Guest experience & operations", tag: "The engine", meta: "Keeps it all running", note: "Makes every lodge, flight, permit and airport pickup line up flawlessly.", img: "/Bibek-Basnet.jpg" },
-  { name: "Dr. Sylvia Rai", role: "Expedition doctor", tag: "Medical", meta: "MB ChB, MS, BMedSci (Hons)", note: "Watches over every guest's health from Kathmandu to the highest camp.", img: "/shall/photograher.jpeg" },
+  {
+    name: "Deepak Thapa",
+    role: "Founder & Senior Guide",
+    tag: "Founder",
+    meta: "3× Everest summits · 200+ expeditions",
+    note: "Deepak founded the company after two decades guiding on the highest peaks in Nepal. Born in a village along the Annapurna trail, he's summited Everest three times and led over 200 expeditions across the Himalayas.",
+    img: "/deepak-thapa.jpg",
+    since: "Guiding since 2004",
+    specialties: ["High-altitude expeditions", "Everest & 8000ers", "Route planning"],
+    stats: [
+      { value: "3×", label: "Everest summits" },
+      { value: "200+", label: "Expeditions led" },
+      { value: "20yr", label: "In the mountains" },
+    ],
+  },
+  {
+    name: "Bibek Basnet",
+    role: "IT & Operations, Customer Support",
+    tag: "The engine",
+    meta: "Keeps it all running",
+    note: "Bibek keeps everything running behind the scenes — from booking systems to on-trail logistics and answering every question you have before, during, and after your trip. He's the reason your itinerary is sorted before you land.",
+    img: "/Bibek-Basnet.jpg",
+    since: "On the team since 2018",
+    specialties: ["Bookings & logistics", "Customer support", "Trip coordination"],
+    stats: [
+      { value: "24/7", label: "Support" },
+      { value: "<1d", label: "Reply time" },
+      { value: "100%", label: "Sorted before you land" },
+    ],
+  },
 ];
 
 /** Only certifications with a logo present in /public/certs are shown. */

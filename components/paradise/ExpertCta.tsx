@@ -33,7 +33,7 @@ export default function ExpertCta() {
                 </p>
                 <Link
                   href={expertCta.actionHref}
-                  className="group mt-7 inline-flex items-center gap-2.5 rounded-full bg-saffron px-7 py-3.5 text-[0.74rem] font-extrabold uppercase tracking-[0.16em] text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-saffron-dark hover:text-white"
+                  className="group mt-7 inline-flex items-center gap-2.5 rounded-full bg-coral px-7 py-3.5 text-[0.74rem] font-extrabold uppercase tracking-[0.16em] text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-coral-dark hover:text-white"
                 >
                   <Phone className="h-4 w-4" />
                   {expertCta.actionLabel}
@@ -45,18 +45,16 @@ export default function ExpertCta() {
                 <span className="relative grid h-24 w-24 place-items-center overflow-hidden rounded-full bg-coral ring-4 ring-white shadow-lg">
                   <Image src="/deepak-thapa.jpg" alt={expertCta.personName} fill sizes="96px" className="object-cover" />
                 </span>
-                <div>
-                  <p className="text-base font-bold text-ink">
-                    {expertCta.personName} · {expertCta.personCountry} 🇳🇵
-                  </p>
+                <div className="flex flex-col items-center lg:items-end">
+                  <p className="text-base font-bold text-ink">{expertCta.personName}</p>
                   <a
                     href={`https://wa.me/${paradise.whatsapp}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-1.5 inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-coral-dark"
+                    className="mt-1.5 inline-flex items-center gap-2 text-sm font-bold text-ink transition-colors hover:text-coral-dark"
                   >
-                    <WhatsappIcon className="h-4 w-4 text-tripadvisor" />
-                    WhatsApp <span className="font-bold text-ink">{paradise.phone}</span>
+                    <WhatsappIcon className="h-5 w-5 text-tripadvisor" />
+                    {paradise.phone}
                   </a>
                 </div>
               </div>

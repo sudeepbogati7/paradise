@@ -147,7 +147,7 @@ export default function HeroSearch() {
 
       {/* Live results */}
       {open && results.length > 0 && (
-        <div className="absolute left-0 right-0 top-[calc(100%+0.6rem)] z-30 overflow-hidden rounded-2xl border border-line bg-cream text-left shadow-[0_40px_80px_-30px_rgba(20,20,20,0.55)]">
+        <div className="absolute left-0 right-0 top-[calc(100%+0.6rem)] z-50 overflow-hidden rounded-2xl border border-line bg-cream text-left shadow-[0_40px_80px_-30px_rgba(20,20,20,0.55)]">
           <ul className="max-h-80 overflow-y-auto py-1.5">
             {results.map((r, i) => (
               <li key={r.href}>

@@ -3,11 +3,11 @@ import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import { whyReasons, whyParadiseIntro, type WhyReason } from "@/lib/paradise";
 import {
+  DiamondIllo,
   ExpertsIllo,
-  GuaranteedIllo,
-  ResponsibleIllo,
+  MapIllo,
+  RibbonIllo,
   SafetyIllo,
-  ServiceIllo,
   ValueIllo,
 } from "./why-illustrations";
 
@@ -15,9 +15,9 @@ const illos: Record<WhyReason["illo"], (p: { className?: string }) => React.Reac
   experts: ExpertsIllo,
   safety: SafetyIllo,
   value: ValueIllo,
-  service: ServiceIllo,
-  responsible: ResponsibleIllo,
-  guaranteed: GuaranteedIllo,
+  map: MapIllo,
+  ribbon: RibbonIllo,
+  diamond: DiamondIllo,
 };
 
 /** A single reason — icon, title and a short blurb, always visible. No card. */

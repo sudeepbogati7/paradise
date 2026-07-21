@@ -89,3 +89,38 @@ export function GuaranteedIllo({ className = "" }: P) {
     </svg>
   );
 }
+
+/** Tailor-made itineraries — a folded map with a route + pin. */
+export function MapIllo({ className = "" }: P) {
+  return (
+    <svg viewBox="0 0 96 96" aria-hidden className={className}>
+      <path {...stroke} d="M18 28 l20 -8 20 8 20 -8 v48 l-20 8 -20 -8 -20 8 Z" />
+      <path {...stroke} strokeWidth={1.5} opacity="0.6" d="M38 20 v48 M58 28 v48" />
+      <path {...stroke} strokeWidth={2} d="M28 62 q6 -14 18 -12 t14 -14" strokeDasharray="1 6" />
+      <path d="M60 20 q8 0 8 8 q0 6 -8 14 q-8 -8 -8 -14 q0 -8 8 -8 Z" fill={orange} opacity="0.95" />
+      <circle cx="60" cy="28" r="3" fill="var(--color-cream)" />
+    </svg>
+  );
+}
+
+/** Government licensed — an award ribbon / seal. */
+export function RibbonIllo({ className = "" }: P) {
+  return (
+    <svg viewBox="0 0 96 96" aria-hidden className={className}>
+      <circle cx="48" cy="36" r="20" {...stroke} />
+      <path d="M40 34 l6 6 12 -12" {...stroke} strokeWidth={2.4} stroke={orange} />
+      <path {...stroke} d="M38 52 l-8 26 12 -6 6 10 6 -10 12 6 -8 -26" />
+    </svg>
+  );
+}
+
+/** Luxury at every step — a faceted diamond. */
+export function DiamondIllo({ className = "" }: P) {
+  return (
+    <svg viewBox="0 0 96 96" aria-hidden className={className}>
+      <path {...stroke} d="M30 26 h36 l14 18 -32 34 -32 -34 Z" />
+      <path {...stroke} strokeWidth={1.5} opacity="0.7" d="M16 44 h64 M30 26 l18 18 18 -18 M48 44 l0 34" />
+      <path d="M40 34 h16 l6 8 -14 14 -14 -14 Z" fill={orange} opacity="0.85" />
+    </svg>
+  );
+}
