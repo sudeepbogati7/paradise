@@ -15,7 +15,6 @@ import {
   GaugeIcon,
   MountainIcon,
   MapPinIcon,
-  CompassIcon,
   HeartIcon,
   ShieldIcon,
   RouteIcon,
@@ -23,6 +22,7 @@ import {
   FlagIcon,
 } from "@/components/ui/icons";
 import ExpeditionCard from "@/components/ui/ExpeditionCard";
+import TripOverview, { type OverviewItem } from "@/components/paradise/TripOverview";
 import ReviewForm from "@/components/reviews/ReviewForm";
 import BookingChooser from "@/components/booking/BookingChooser";
 import { huxDifference, notIncluded, gearList, reviews as sampleReviews, departures, type Trek } from "@/lib/data";
@@ -141,13 +141,16 @@ export default function ExpeditionDetail({
   const packedCount = checked.size;
   const packedPct = Math.round((packedCount / totalItems) * 100);
 
-  const glance: { icon: (p: { className?: string }) => React.ReactElement; value: string; label: string }[] = [
-    { icon: ClockIcon, value: data.days, label: "Duration" },
-    { icon: MountainIcon, value: data.altitude, label: "Max altitude" },
-    { icon: GaugeIcon, value: data.grade, label: "Difficulty" },
-    { icon: UsersIcon, value: isPeak ? "2–8" : "2–14", label: "Group size" },
-    { icon: MapPinIcon, value: data.region, label: "Region" },
-    { icon: CompassIcon, value: data.season, label: "Best season" },
+  const overview: OverviewItem[] = [
+    { icon: "country", label: "Country", value: "Nepal" },
+    { icon: "duration", label: "Duration", value: data.days },
+    { icon: "difficulty", label: "Difficulty", value: data.grade },
+    { icon: "activity", label: "Activity", value: isPeak ? "Mountaineering" : "Trekking" },
+    { icon: "altitude", label: "Max. altitude", value: data.altitude },
+    { icon: "season", label: "Best season", value: data.season },
+    { icon: "lodging", label: "Accommodation", value: isPeak ? "Tented camp & lodges" : "Tea house & hotel" },
+    { icon: "meals", label: "Meals", value: "Included" },
+    { icon: "startEnd", label: "Start / End point", value: "Kathmandu" },
   ];
 
   return (
@@ -230,14 +233,8 @@ export default function ExpeditionDetail({
                 <div>
                   <h2 className="display text-3xl text-ink sm:text-4xl">{isPeak ? "Climb" : "Trek"} at a glance</h2>
                   <span className="mt-3 block h-0.5 w-16 bg-coral" />
-                  <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
-                    {glance.map((g) => (
-                      <div key={g.label} className="rounded-2xl border border-line bg-cream-deep p-5 text-center">
-                        <g.icon className="mx-auto h-6 w-6 text-[#c5621a]" />
-                        <div className="display mt-3 text-xl text-ink">{g.value}</div>
-                        <div className="mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-muted">{g.label}</div>
-                      </div>
-                    ))}
+                  <div className="mt-6">
+                    <TripOverview items={overview} />
                   </div>
                   <div className="mt-8 grid gap-3 sm:grid-cols-2">
                     <button

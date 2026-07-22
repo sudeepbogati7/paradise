@@ -23,25 +23,31 @@ export default function TeamSection() {
           </p>
         </Reveal>
 
-        <div className="mx-auto grid max-w-3xl gap-x-12 gap-y-14 sm:grid-cols-2">
+        <div className="mx-auto grid max-w-4xl gap-8 sm:grid-cols-2">
           {team.map((m, i) => (
-            <Reveal key={m.name} variant="up" delay={i * 0.08} className="text-center">
-              <div className="relative mx-auto aspect-square w-40 overflow-hidden rounded-full sm:w-48">
-                <Image
-                  src={m.img}
-                  alt={m.name}
-                  fill
-                  sizes="12rem"
-                  className="object-cover"
-                />
+            <Reveal key={m.name} variant="up" delay={i * 0.08}>
+              <div className="group h-full overflow-hidden rounded-3xl border border-line bg-white shadow-[0_24px_60px_-45px_rgba(20,20,20,0.5)] transition-all duration-300 hover:-translate-y-1 hover:border-coral/40 hover:shadow-[0_30px_60px_-40px_rgba(20,20,20,0.5)]">
+                <div className="relative aspect-[5/4] w-full overflow-hidden">
+                  <Image
+                    src={m.img}
+                    alt={m.name}
+                    fill
+                    sizes="(min-width:640px) 22rem, 100vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent" />
+                  <span className="absolute left-4 top-4 rounded-full bg-coral px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-white shadow">
+                    {m.tag}
+                  </span>
+                </div>
+                <div className="p-6 sm:p-7">
+                  <h3 className="display text-2xl text-ink">{m.name}</h3>
+                  <p className="mt-1 text-[0.72rem] font-extrabold uppercase tracking-[0.16em] text-coral-dark">
+                    {m.role}
+                  </p>
+                  <p className="mt-4 text-[0.92rem] leading-relaxed text-ink-soft">{m.note}</p>
+                </div>
               </div>
-              <h3 className="display mt-6 text-2xl text-ink">{m.name}</h3>
-              <p className="mt-1 text-[0.72rem] font-extrabold uppercase tracking-[0.16em] text-coral-dark">
-                {m.role}
-              </p>
-              <p className="mx-auto mt-4 max-w-sm text-[0.92rem] leading-relaxed text-ink-soft">
-                {m.note}
-              </p>
             </Reveal>
           ))}
         </div>

@@ -61,7 +61,7 @@ export type PNavItem = {
 export const paradiseNav: PNavItem[] = [
   {
     label: "Nepal",
-    href: "/journeys/nepal",
+    href: "/nepal",
     mega: [
       {
         label: "Trekking in Nepal",
@@ -148,60 +148,57 @@ export const paradiseNav: PNavItem[] = [
   },
   {
     label: "Bhutan",
-    href: "/tours/bhutan-tours",
+    href: "/bhutan",
     mega: [
       {
         label: "Cultural Tour & Sightseeing",
-        href: "/tours/bhutan-tours",
+        href: "/bhutan",
         links: [
-          { label: "Bhutan Vistas Tour — 5 Days", href: "/tours/bhutan-tours" },
-          { label: "Bhutan Cultural Tour — 10 Days", href: "/tours/bhutan-tours" },
-          { label: "Hidden Valley — 11 Days", href: "/tours/bhutan-tours" },
-          { label: "Bhutan Multi Sports Tour — 11 Days", href: "/tours/bhutan-tours" },
+          { label: "Bhutan Vistas Tour — 5 Days", href: "/journeys/trip/bhutan-vistas-tour" },
+          { label: "Bhutan Cultural Tour — 10 Days", href: "/journeys/trip/bhutan-cultural-tour" },
+          { label: "Hidden Valley — 11 Days", href: "/journeys/trip/hidden-valley-trek" },
+          { label: "Bhutan Multi Sports Tour — 11 Days", href: "/journeys/trip/bhutan-multi-sports-tour" },
         ],
       },
       {
         label: "Trekking in Bhutan",
-        href: "/tours/bhutan-tours",
+        href: "/bhutan",
         links: [
-          { label: "Druk Path Trek — 8 Days", href: "/tours/bhutan-tours" },
-          { label: "Jumolhari Trek — 12 Days", href: "/tours/bhutan-tours" },
-          { label: "Laya Gasa Trek — 18 Days", href: "/tours/bhutan-tours" },
+          { label: "Druk Path Trek — 8 Days", href: "/journeys/trip/druk-path-trek" },
+          { label: "Hidden Valley Trek — 11 Days", href: "/journeys/trip/hidden-valley-trek" },
+          { label: "Bhutan Multi Sports Tour — 11 Days", href: "/journeys/trip/bhutan-multi-sports-tour" },
         ],
       },
       {
         label: "Festival Tours",
-        href: "/tours/bhutan-tours",
+        href: "/bhutan",
         links: [
-          { label: "Paro Tshechu Festival — 8 Days", href: "/tours/bhutan-tours" },
-          { label: "Punakha Tsechu — 9 Days", href: "/tours/bhutan-tours" },
-          { label: "Bumthang Tangbi — 11 Days", href: "/tours/bhutan-tours" },
-          { label: "Bhutan Ura Yakchoe — 12 Days", href: "/tours/bhutan-tours" },
+          { label: "Paro Tshechu Festival — 8 Days", href: "/journeys/trip/paro-tshechu-festival" },
+          { label: "All Bhutan journeys", href: "/bhutan" },
         ],
       },
     ],
   },
   {
     label: "Tibet",
-    href: "/tours/tibet-tours",
+    href: "/tibet",
     mega: [
       {
         label: "Cultural Tour & Sightseeing",
-        href: "/tours/tibet-tours",
+        href: "/tibet",
         links: [
-          { label: "Lhasa Tour from Kathmandu — 10 Days", href: "/tours/tibet-tours" },
-          { label: "Lhasa Overland Tour from Kathmandu — 13 Days", href: "/tours/tibet-tours" },
-          { label: "Kathmandu to Lhasa Overland with EBC — 15 Days", href: "/tours/tibet-tours" },
-          { label: "Tibet Tour with Everest Base Camp via Lhasa — 15 Days", href: "/tours/tibet-tours" },
-          { label: "Kailash Mansarovar Yatra — 16 Days", href: "/tours/tibet-tours" },
+          { label: "Lhasa Tour from Kathmandu — 10 Days", href: "/journeys/trip/lhasa-tour" },
+          { label: "Lhasa Overland Tour — 13 Days", href: "/journeys/trip/lhasa-overland-tour" },
+          { label: "Kathmandu to Lhasa Overland with EBC — 15 Days", href: "/journeys/trip/kathmandu-lhasa-overland-ebc" },
+          { label: "Kailash Mansarovar Yatra — 16 Days", href: "/journeys/trip/kailash-mansarovar-yatra" },
         ],
       },
       {
-        label: "Trekking in Tibet",
-        href: "/tours/tibet-tours",
+        label: "Everest & Trekking",
+        href: "/tibet",
         links: [
-          { label: "Everest Base Camp (North) Trek", href: "/tours/tibet-tours" },
-          { label: "Kailash Kora Trek", href: "/tours/tibet-tours" },
+          { label: "Tibet Everest Base Camp Tour — 14 Days", href: "/journeys/trip/tibet-everest-base-camp" },
+          { label: "All Tibet journeys", href: "/tibet" },
         ],
       },
     ],

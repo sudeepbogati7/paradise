@@ -4,6 +4,7 @@ import BestSellers from "@/components/paradise/BestSellers";
 import AboutIntro from "@/components/paradise/AboutIntro";
 import Reviews from "@/components/paradise/Reviews";
 import WhyParadise from "@/components/paradise/WhyParadise";
+import CertificatesMarquee from "@/components/paradise/CertificatesMarquee";
 import Activities from "@/components/paradise/Activities";
 import EBCOptions from "@/components/paradise/EBCOptions";
 import TeamSection from "@/components/paradise/TeamSection";
@@ -37,6 +38,7 @@ export default function Home() {
         <AboutIntro />
         <Reviews />
         <WhyParadise />
+        <CertificatesMarquee />
         <Activities />
         <EBCOptions />
         <TeamSection />
