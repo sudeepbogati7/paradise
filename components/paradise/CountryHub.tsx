@@ -46,57 +46,80 @@ function countryCardToCompareItem(
  * facts, "what you can do" highlight tiles, then a section per category with a
  * short overview, preview cards and a link to the dedicated page.
  */
-export default function CountryHub({ country: c }: { country: Country }) {
+export type DynamicCard = {
+  id: string;
+  name: string;
+  meta: string;
+  href: string;
+  image: string;
+  price: string;
+  days: string;
+  lead: string;
+};
+
+export default function CountryHub({ country: c, dynamicCards }: { country: Country; dynamicCards?: DynamicCard[] }) {
+  const countryHref = `/${c.slug}`;
+
   return (
     <CompareProvider label={`${c.name} journeys`}>
     <main className="bg-cream">
-      {/* ---- Hero ---- */}
-      <section className="relative isolate flex min-h-[70vh] items-end overflow-hidden bg-dark text-cream">
+      {/* HERO */}
+      <section className="relative isolate flex min-h-screen flex-col justify-end overflow-hidden bg-ink pb-14 pt-28 text-cream">
         <Image
           src={c.hero}
           alt={c.name}
           fill
-          loading="eager"
+          priority
           sizes="100vw"
-          className="object-cover"
+          className="object-cover opacity-60"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/45 to-dark/30" />
-        <div className="relative mx-auto w-full max-w-[1440px] px-4 pb-16 pt-32 sm:px-6 sm:pb-20">
-          <Reveal variant="up">
-            <p className="text-[0.72rem] font-extrabold uppercase tracking-[0.2em] text-coral-bright">
-              {c.kicker}
-            </p>
-            <h1 className="display mt-3 text-5xl leading-[1.04] text-cream sm:text-7xl">
-              {c.name}
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-cream/85">{c.lead}</p>
-          </Reveal>
+        <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/60 to-ink/25" />
+        <div className="relative mx-auto w-full max-w-[1440px] px-4 sm:px-6">
+          <div className="flex items-center justify-between">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-cream/70 transition-colors hover:text-[#c5621a]"
+            >
+              <ArrowRight className="h-4 w-4 rotate-180" /> Destinations
+            </Link>
+          </div>
+          <p className="eyebrow mt-8 text-cream/60">{c.kicker}</p>
+          <h1 className="display mt-2 text-5xl leading-none text-white sm:text-7xl lg:text-8xl">
+            {c.name}
+          </h1>
+          <p className="mt-8 max-w-2xl text-[0.95rem] leading-relaxed text-cream/85">
+            {c.lead}
+          </p>
         </div>
       </section>
 
-      {/* ---- Intro + facts ---- */}
-      <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-24">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
-          <Reveal variant="up">
-            <p className="eyebrow eyebrow-shine text-coral-dark">Why {c.name}</p>
-            <div className="mt-5 space-y-5">
-              {c.intro.map((p, i) => (
-                <p key={i} className="text-[0.98rem] leading-[1.85] text-ink-soft">{p}</p>
-              ))}
-            </div>
-          </Reveal>
-          <Reveal variant="up" delay={0.1}>
-            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line">
+      {/* QUICK FACTS & HIGHLIGHTS */}
+      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-20">
+        <div className="grid gap-12 lg:grid-cols-[1fr_300px]">
+          <div className="space-y-6">
+            {c.intro.map((p, i) => (
+              <Reveal key={i} variant="up" delay={i * 0.1}>
+                <p className="max-w-3xl text-[1.05rem] leading-relaxed text-ink-soft">
+                  {p}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+          <div className="flex flex-col justify-between rounded-2xl bg-cream-deep p-8">
+            <h3 className="text-[0.62rem] font-extrabold uppercase tracking-[0.18em] text-coral-dark">
+              At a glance
+            </h3>
+            <dl className="mt-6 space-y-4">
               {c.facts.map((f) => (
-                <div key={f.label} className="bg-white p-6">
-                  <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-muted">
+                <div key={f.label} className="border-t border-line pt-3">
+                  <dt className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-muted">
                     {f.label}
-                  </p>
-                  <p className="display mt-1 text-xl text-ink">{f.value}</p>
+                  </dt>
+                  <dd className="mt-0.5 font-semibold text-ink">{f.value}</dd>
                 </div>
               ))}
-            </div>
-          </Reveal>
+            </dl>
+          </div>
         </div>
 
         {/* highlight tiles */}
@@ -117,6 +140,76 @@ export default function CountryHub({ country: c }: { country: Country }) {
           })}
         </div>
       </section>
+
+      {/* DYNAMIC FEATURED JOURNEYS */}
+      {dynamicCards && dynamicCards.length > 0 && (
+        <section className="bg-ink py-16 sm:py-24 text-cream">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
+            <Reveal variant="up" className="max-w-2xl">
+              <p className="eyebrow mb-2 text-coral-bright">Live Availability</p>
+              <h2 className="display text-3xl text-white sm:text-4xl">Featured Journeys</h2>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-cream/70">
+                Our hand-picked selection of {c.name}'s finest routes, pulling live availability and pricing directly from our booking system.
+              </p>
+            </Reveal>
+
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-12">
+              {dynamicCards.map((card, i) => {
+                const isLarge = i % 4 === 0 || i % 4 === 3;
+                const spanClass = isLarge ? "lg:col-span-8" : "lg:col-span-4";
+                
+                return (
+                  <Reveal key={card.id} variant="up" delay={Math.min(i * 0.05, 0.2)} className={`relative h-[420px] sm:h-[480px] lg:h-[560px] ${spanClass}`}>
+                    <Link
+                      href={card.href}
+                      className="group relative flex h-full w-full flex-col overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:ring-1 hover:ring-coral/50"
+                    >
+                      <div className="absolute inset-0 z-0 bg-ink">
+                        <Image
+                          src={card.image}
+                          alt={card.name}
+                          fill
+                          sizes={isLarge ? "(min-width:1024px) 66vw, 100vw" : "(min-width:1024px) 33vw, 50vw"}
+                          className="object-cover transition-transform duration-1000 ease-out-expo group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/60 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100" />
+                      </div>
+                      
+                      <div className="relative z-10 flex flex-1 flex-col p-6 sm:p-8">
+                        <div className="flex items-start justify-between">
+                           <span className="rounded-full bg-cream/10 backdrop-blur-md border border-white/20 px-3 py-1.5 text-[0.62rem] font-extrabold uppercase tracking-[0.16em] text-cream">
+                             {card.meta}
+                           </span>
+                           {card.price && (
+                             <span className="rounded-full bg-coral/90 backdrop-blur-md px-3 py-1.5 text-[0.62rem] font-extrabold uppercase tracking-[0.16em] text-ink">
+                               {card.price}
+                             </span>
+                           )}
+                        </div>
+                        
+                        <div className="mt-auto">
+                          <h3 className="display text-2xl leading-tight text-white sm:text-3xl lg:text-4xl">
+                            {card.name}
+                          </h3>
+                          <p className="mt-3 max-w-lg text-[0.85rem] leading-relaxed text-cream/75 line-clamp-2">
+                            {card.lead}
+                          </p>
+                          <div className="mt-6 inline-flex items-center gap-2 overflow-hidden">
+                            <span className="text-[0.66rem] font-extrabold uppercase tracking-[0.18em] text-coral-bright transition-colors group-hover:text-coral">
+                              Explore Journey
+                            </span>
+                            <ArrowRight className="h-4 w-4 text-coral-bright transition-all duration-500 ease-out-expo group-hover:translate-x-2 group-hover:text-coral" />
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ---- Category sections ---- */}
       {c.categories.map((cat, ci) => (
