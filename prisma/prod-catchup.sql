@@ -39,6 +39,7 @@ ALTER TABLE "Expedition" ADD COLUMN IF NOT EXISTS "featured" BOOLEAN NOT NULL DE
 -- ---- ItineraryDay: new columns --------------------------------------------
 ALTER TABLE "ItineraryDay" ADD COLUMN IF NOT EXISTS "dayImage" TEXT;
 ALTER TABLE "ItineraryDay" ADD COLUMN IF NOT EXISTS "points" TEXT[] DEFAULT ARRAY[]::TEXT[];
+ALTER TABLE "ItineraryDay" ADD COLUMN IF NOT EXISTS "note" TEXT;
 
 -- ---- Review table ----------------------------------------------------------
 CREATE TABLE IF NOT EXISTS "Review" (
@@ -413,5 +414,4 @@ INSERT INTO "ItineraryDay" (id, "expeditionId", "order", day, title, detail, poi
 INSERT INTO "ItineraryDay" (id, "expeditionId", "order", day, title, detail, points, "dayImage") SELECT gen_random_uuid()::text, id, 2, '07–10', 'Acclimatisation rotations', 'Carry loads and sleep high to prepare for the summit.', ARRAY[]::text[], NULL FROM "Expedition" WHERE slug='tilicho-peak';
 INSERT INTO "ItineraryDay" (id, "expeditionId", "order", day, title, detail, points, "dayImage") SELECT gen_random_uuid()::text, id, 3, '11–13', 'Summit push', 'Move to high camp and climb Tilicho Peak on the first clear window.', ARRAY[]::text[], NULL FROM "Expedition" WHERE slug='tilicho-peak';
 INSERT INTO "ItineraryDay" (id, "expeditionId", "order", day, title, detail, points, "dayImage") SELECT gen_random_uuid()::text, id, 4, '14–16', 'Descend & return', 'Strike base camp, trek out and fly back.', ARRAY[]::text[], NULL FROM "Expedition" WHERE slug='tilicho-peak';
-
 

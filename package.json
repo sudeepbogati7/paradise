@@ -6,6 +6,7 @@
     "dev": "next dev",
     "dev:clean": "node scripts/dev-clean.mjs",
     "build": "next build",
+    "test": "tsx --test tests/*.test.ts",
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",

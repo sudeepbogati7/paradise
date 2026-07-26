@@ -6,11 +6,21 @@ import { ArrowUpRight, Clock } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Reveal from "@/components/ui/Reveal";
+import CompareProvider from "@/components/compare/CompareProvider";
+import CompareButton from "@/components/compare/CompareButton";
 import { getAllTreks } from "@/lib/expeditions";
 import { tours } from "@/lib/tours";
 import { journeyCategories, getJourneyCategory } from "@/lib/paradise";
+import { trekToCompareItem, type CompareItem } from "@/lib/compare";
 
-type Card = { name: string; meta: string; href: string; image: string; blurb: string };
+type Card = {
+  name: string;
+  meta: string;
+  href: string;
+  image: string;
+  blurb: string;
+  compare: CompareItem;
+};
 
 export function generateStaticParams() {
   return journeyCategories.map((c) => ({ slug: c.slug }));
@@ -46,6 +56,7 @@ export default async function JourneyCategoryPage({
       href: `/treks/${t.slug}`,
       image: t.image,
       blurb: t.tagline,
+      compare: trekToCompareItem(t),
     }));
   } else if (cat.source.kind === "tours") {
     const slugs = cat.source.slugs;
@@ -57,9 +68,37 @@ export default async function JourneyCategoryPage({
         href: `/tours/${t.slug}`,
         image: t.gallery?.[0]?.src ?? cat.image,
         blurb: t.lead,
+        compare: {
+          id: `tour:${t.slug}`,
+          name: t.name,
+          href: `/tours/${t.slug}`,
+          image: t.gallery?.[0]?.src ?? cat.image,
+          category: cat.title,
+          duration: t.meta.duration,
+          difficulty: t.meta.style,
+          bestSeason: t.meta.bestTime,
+          summary: t.lead,
+          features: t.highlights.map((highlight) => highlight.text).slice(0, 8),
+        },
       }));
   } else {
-    cards = cat.source.items;
+    cards = cat.source.items.map((item) => ({
+      ...item,
+      compare: {
+        id: `${cat.slug}:${item.name}`,
+        name: item.name,
+        href: item.href,
+        image: item.image,
+        category: cat.title,
+        duration: item.meta,
+        summary: item.blurb,
+        features: [
+          "Private guide and flexible daily pacing",
+          "All local logistics arranged",
+          "Tailor-made extensions available",
+        ],
+      },
+    }));
   }
 
   return (
@@ -85,6 +124,7 @@ export default async function JourneyCategoryPage({
         </section>
 
         {/* Trip grid */}
+        <CompareProvider label="journeys">
         <section className="bg-cream py-16 sm:py-24">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
             <Reveal variant="up">
@@ -98,6 +138,7 @@ export default async function JourneyCategoryPage({
               <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {cards.map((c, i) => (
                   <Reveal key={`${c.name}-${i}`} variant="up" delay={Math.min(i * 0.05, 0.3)}>
+                    <div className="relative h-full">
                     <Link
                       href={c.href}
                       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-400 hover:-translate-y-1.5 hover:border-coral/40 hover:shadow-[0_24px_54px_rgba(10,10,10,0.1)]"
@@ -128,6 +169,8 @@ export default async function JourneyCategoryPage({
                         </span>
                       </div>
                     </Link>
+                    <CompareButton item={c.compare} className="absolute right-3 top-3 z-10" />
+                    </div>
                   </Reveal>
                 ))}
               </div>
@@ -142,6 +185,7 @@ export default async function JourneyCategoryPage({
             )}
           </div>
         </section>
+        </CompareProvider>
       </main>
       <Footer />
     </>

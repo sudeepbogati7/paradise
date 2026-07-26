@@ -44,7 +44,7 @@ export default function CertificatesMarquee() {
                 width={140}
                 height={64}
                 sizes="140px"
-                className="max-h-14 w-auto object-contain opacity-70 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
+                className="h-auto max-h-14 w-auto object-contain opacity-70 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
               />
             </div>
           ))}

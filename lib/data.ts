@@ -146,6 +146,8 @@ export type ItineraryDay = {
   detail: string;
   /** expandable bullet points shown when the day is opened */
   points?: string[];
+  /** optional advisory or practical note for this day */
+  note?: string;
   /** optional image shown when the day is expanded */
   dayImage?: string;
 };

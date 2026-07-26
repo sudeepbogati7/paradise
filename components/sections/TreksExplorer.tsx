@@ -4,7 +4,10 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import ExpeditionCard, { expeditionHref } from "@/components/ui/ExpeditionCard";
+import CompareProvider from "@/components/compare/CompareProvider";
+import CompareButton from "@/components/compare/CompareButton";
 import { SearchIcon, ChevronDown, CalendarIcon, GaugeIcon, MountainIcon, MapPinIcon, StarIcon, ArrowIcon } from "@/components/ui/icons";
+import { trekToCompareItem } from "@/lib/compare";
 import type { Trek } from "@/lib/data";
 
 /** Pull the first integer out of a string like "5,143 m" / "$3,450" / "24 days". */
@@ -118,6 +121,7 @@ export default function TreksExplorer({
   const sliderCls = "h-1.5 w-full cursor-pointer appearance-none rounded-full bg-line accent-coral";
 
   return (
+    <CompareProvider label={nounPlural}>
     <div>
       {/* stats strip */}
       <div className="mt-8 grid grid-cols-2 gap-3 rounded-2xl border border-line bg-cream p-2 sm:grid-cols-4 sm:p-3">
@@ -159,6 +163,10 @@ export default function TreksExplorer({
                   View {noun}
                   <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
+                <CompareButton
+                  item={trekToCompareItem(spotlight)}
+                  className="border-ink/15 bg-white text-ink hover:bg-cream-deep"
+                />
               </div>
             </div>
           </div>
@@ -313,7 +321,12 @@ export default function TreksExplorer({
           {filtered.length ? (
             <div className="mt-4 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {filtered.map((t, i) => (
-                <ExpeditionCard key={t.slug} item={t} index={i} />
+                <ExpeditionCard
+                  key={t.slug}
+                  item={t}
+                  index={i}
+                  compareItem={trekToCompareItem(t)}
+                />
               ))}
             </div>
           ) : (
@@ -328,5 +341,6 @@ export default function TreksExplorer({
         </div>
       </div>
     </div>
+    </CompareProvider>
   );
 }

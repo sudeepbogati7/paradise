@@ -38,7 +38,7 @@ export default function Certificates() {
                 alt={c.name}
                 width={96}
                 height={44}
-                className="max-h-11 w-auto object-contain"
+                className="h-auto max-h-11 w-auto object-contain"
               />
               <span className="text-[0.58rem] font-extrabold uppercase tracking-[0.18em] text-muted">
                 {c.short}

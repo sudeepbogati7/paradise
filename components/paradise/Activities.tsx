@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import CardGlow from "@/components/modern/CardGlow";
-import EdgeCarousel from "./EdgeCarousel";
+import ManualCarousel from "./ManualCarousel";
 import { activities } from "@/lib/paradise";
 
 /**
@@ -24,7 +24,12 @@ export default function Activities() {
           </p>
         </Reveal>
 
-        <EdgeCarousel ariaLabel="activities" itemClass="w-[78vw] sm:w-[20rem]" fade="white" speed={42} fullWidth>
+        <ManualCarousel
+          ariaLabel="activities"
+          itemClass="w-[78vw] sm:w-[20rem]"
+          fade="white"
+          fullWidth
+        >
           {activities.map((a, i) => (
             <CardGlow key={a.name} radius={16} glow="255 154 69" sheenDelay={(i % 4) * 1.1}>
               <Link
@@ -50,7 +55,7 @@ export default function Activities() {
               </Link>
             </CardGlow>
           ))}
-        </EdgeCarousel>
+        </ManualCarousel>
       </div>
     </section>
   );

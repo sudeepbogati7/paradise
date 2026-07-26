@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowIcon, CalendarIcon, GaugeIcon, StarIcon } from "@/components/ui/icons";
 import CardGlow from "@/components/modern/CardGlow";
+import CompareButton from "@/components/compare/CompareButton";
+import type { CompareItem } from "@/lib/compare";
 import type { Trek } from "@/lib/data";
 
 export const expeditionHref = (e: Trek) => `/treks/${e.slug}`;
@@ -21,16 +23,25 @@ function parsePrice(raw: string): { currency: string; amount: string } {
  * pill "View trip" button. Paradise orange accent. Wrapped in a premium
  * CardGlow shell; `index` staggers the sheen sweep.
  */
-export default function ExpeditionCard({ item, index = 0 }: { item: Trek; index?: number }) {
+export default function ExpeditionCard({
+  item,
+  index = 0,
+  compareItem,
+}: {
+  item: Trek;
+  index?: number;
+  compareItem?: CompareItem;
+}) {
   const { currency, amount } = parsePrice(item.price);
   const typeLabel = item.kind === "peak" ? "Trekking peak" : "Trek";
 
   return (
     <CardGlow radius={16} sheenDelay={(index % 4) * 1.1}>
-      <Link
-        href={expeditionHref(item)}
-        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-cream transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(20,20,20,0.55)]"
-      >
+      <div className="relative h-full">
+        <Link
+          href={expeditionHref(item)}
+          className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-cream transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(20,20,20,0.55)]"
+        >
         {/* image */}
         <div className="relative aspect-[16/11] w-full overflow-hidden">
           <Image
@@ -88,7 +99,11 @@ export default function ExpeditionCard({ item, index = 0 }: { item: Trek; index?
             </span>
           </div>
         </div>
-      </Link>
+        </Link>
+        {compareItem && (
+          <CompareButton item={compareItem} className="absolute right-3 top-3 z-10" />
+        )}
+      </div>
     </CardGlow>
   );
 }

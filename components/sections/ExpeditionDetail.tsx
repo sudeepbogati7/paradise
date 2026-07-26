@@ -157,7 +157,7 @@ export default function ExpeditionDetail({
     <main>
       {/* HERO — full screen height; the transparent navbar overlays it */}
       <section className="relative isolate flex min-h-screen flex-col justify-end overflow-hidden bg-ink pb-14 pt-28 text-cream">
-        <Image src={data.hero || data.image} alt={data.name} fill priority sizes="100vw" className="object-cover opacity-60" />
+        <Image src={data.hero || data.image} alt={data.name} fill loading="eager" sizes="100vw" className="object-cover opacity-60" />
         <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/60 to-ink/25" />
         <div className="relative mx-auto w-full max-w-[1400px] px-5 sm:px-8">
           <div className="flex items-center justify-between">
@@ -207,6 +207,30 @@ export default function ExpeditionDetail({
             {tab === "Overview" && (
               <div className="space-y-14">
                 <div>
+                  <h2 className="display text-3xl text-ink sm:text-4xl">{isPeak ? "Climb" : "Trek"} at a glance</h2>
+                  <span className="mt-3 block h-0.5 w-16 bg-coral" />
+                  <div className="mt-6">
+                    <TripOverview items={overview} />
+                  </div>
+                  <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                    <button
+                      onClick={() => setTab("Itinerary")}
+                      className="group/btn flex w-full items-center justify-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-cream transition-colors hover:bg-coral hover:text-ink"
+                    >
+                      View full itinerary
+                      <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                    </button>
+
+                    <a
+                      href={`/treks/${data.slug}/pdf`}
+                      className="group/btn flex w-full items-center justify-center gap-3 rounded-full border-2 border-coral bg-coral px-6 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-transparent hover:text-[#c5621a]"
+                    >
+                      <FileText className="h-4 w-4 transition-transform duration-300 group-hover/btn:-translate-y-0.5" /> Download PDF
+                    </a>
+                  </div>
+                </div>
+
+                <div>
                   <h2 className="display text-3xl text-ink sm:text-4xl">About this {isPeak ? "climb" : "trek"}</h2>
                   <span className="mt-3 block h-0.5 w-16 bg-coral" />
                   <p className="mt-6 max-w-2xl text-lg font-bold leading-relaxed text-ink">{data.blurb}</p>
@@ -230,29 +254,6 @@ export default function ExpeditionDetail({
                   </div>
                 </div>
 
-                <div>
-                  <h2 className="display text-3xl text-ink sm:text-4xl">{isPeak ? "Climb" : "Trek"} at a glance</h2>
-                  <span className="mt-3 block h-0.5 w-16 bg-coral" />
-                  <div className="mt-6">
-                    <TripOverview items={overview} />
-                  </div>
-                  <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                    <button
-                      onClick={() => setTab("Itinerary")}
-                      className="group/btn flex w-full items-center justify-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-cream transition-colors hover:bg-coral hover:text-ink"
-                    >
-                      View full itinerary
-                      <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-                    </button>
-
-                    <a
-                      href={`/treks/${data.slug}/pdf`}
-                      className="group/btn flex w-full items-center justify-center gap-3 rounded-full border-2 border-coral bg-coral px-6 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-transparent hover:text-[#c5621a]"
-                    >
-                      <FileText className="h-4 w-4 transition-transform duration-300 group-hover/btn:-translate-y-0.5" /> Download PDF
-                    </a>
-                  </div>
-                </div>
               </div>
             )}
 
@@ -267,7 +268,7 @@ export default function ExpeditionDetail({
                 <div className="mt-8 space-y-3">
                   {data.itinerary.map((d, i) => {
                     const on = openDay === i;
-                    const hasMore = (d.points && d.points.length > 0) || !!d.dayImage;
+                    const hasMore = (d.points && d.points.length > 0) || !!d.note || !!d.dayImage;
                     return (
                       <div key={`${d.day}-${i}`} className={`overflow-hidden rounded-2xl border transition-colors ${on ? "border-coral/50 bg-cream" : "border-line bg-cream"}`}>
                         <button
@@ -291,6 +292,20 @@ export default function ExpeditionDetail({
                           <div className="overflow-hidden">
                             <div className="border-t border-line px-5 py-5">
                               <p className="leading-relaxed text-ink-soft">{d.detail}</p>
+
+                              {d.note && (
+                                <aside className="mt-4 flex gap-3 rounded-xl border border-coral/25 bg-coral/10 p-4">
+                                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-coral text-xs font-extrabold text-ink">
+                                    i
+                                  </span>
+                                  <div>
+                                    <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.15em] text-coral-dark">
+                                      Note
+                                    </p>
+                                    <p className="mt-1 text-sm leading-relaxed text-ink">{d.note}</p>
+                                  </div>
+                                </aside>
+                              )}
 
                               {d.points && d.points.length > 0 && (
                                 <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
