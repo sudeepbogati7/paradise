@@ -21,6 +21,7 @@ ALTER TABLE "Expedition" ADD COLUMN IF NOT EXISTS "featured" BOOLEAN NOT NULL DE
 -- ---- ItineraryDay: new columns --------------------------------------------
 ALTER TABLE "ItineraryDay" ADD COLUMN IF NOT EXISTS "dayImage" TEXT;
 ALTER TABLE "ItineraryDay" ADD COLUMN IF NOT EXISTS "points" TEXT[] DEFAULT ARRAY[]::TEXT[];
+ALTER TABLE "ItineraryDay" ADD COLUMN IF NOT EXISTS "note" TEXT;
 
 -- ---- Review table ----------------------------------------------------------
 CREATE TABLE IF NOT EXISTS "Review" (

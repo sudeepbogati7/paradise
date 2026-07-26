@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { Prisma } from "@prisma/client";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { parseItineraryForm } from "@/lib/itinerary";
 
 export type AdminState = { ok?: boolean; error?: string } | undefined;
 
@@ -89,32 +90,6 @@ function parseSafety(v: FormDataEntryValue | null) {
   return rows.length ? rows : Prisma.JsonNull;
 }
 
-/** Itinerary rows arrive as parallel arrays day[], title[], detail[], points[], dayImage[]. */
-function parseItinerary(formData: FormData) {
-  const days = formData.getAll("itin_day").map(String);
-  const titles = formData.getAll("itin_title").map(String);
-  const details = formData.getAll("itin_detail").map(String);
-  const points = formData.getAll("itin_points").map(String);
-  const images = formData.getAll("itin_dayImage").map(String);
-  const rows: { order: number; day: string; title: string; detail: string; points: string[]; dayImage: string | null }[] = [];
-  for (let i = 0; i < days.length; i++) {
-    const day = days[i]?.trim();
-    const title = titles[i]?.trim();
-    if (!day && !title) continue;
-    const dayPoints = String(points[i] ?? "").split("\n").map((s) => s.trim()).filter(Boolean);
-    const img = String(images[i] ?? "").trim();
-    rows.push({
-      order: rows.length,
-      day: day ?? "",
-      title: title ?? "",
-      detail: details[i]?.trim() ?? "",
-      points: dayPoints,
-      dayImage: img || null,
-    });
-  }
-  return rows;
-}
-
 export async function createExpedition(_state: AdminState, formData: FormData): Promise<AdminState> {
   await assertAdmin();
   const data = parseExpeditionForm(formData);
@@ -123,7 +98,7 @@ export async function createExpedition(_state: AdminState, formData: FormData): 
   const exists = await prisma.expedition.findUnique({ where: { slug: data.slug } });
   if (exists) return { error: "An expedition with that slug already exists." };
 
-  const itinerary = parseItinerary(formData);
+  const itinerary = parseItineraryForm(formData);
   await prisma.expedition.create({
     data: { ...data, itinerary: { create: itinerary } },
   });
@@ -143,7 +118,7 @@ export async function updateExpedition(id: string, _state: AdminState, formData:
   const clash = await prisma.expedition.findFirst({ where: { slug: data.slug, NOT: { id } } });
   if (clash) return { error: "Another expedition already uses that slug." };
 
-  const itinerary = parseItinerary(formData);
+  const itinerary = parseItineraryForm(formData);
   await prisma.$transaction([
     prisma.expedition.update({ where: { id }, data }),
     prisma.itineraryDay.deleteMany({ where: { expeditionId: id } }),
@@ -200,4 +175,111 @@ export async function setUserRole(id: string, role: "USER" | "ADMIN"): Promise<{
   await prisma.user.update({ where: { id }, data: { role } });
   revalidatePath("/admin/users");
   return { ok: true };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Journey Package (Tibet & Bhutan) admin actions
+// ─────────────────────────────────────────────────────────────────────────────
+
+function parseJourneyForm(formData: FormData) {
+  const countryRaw = String(formData.get("country") ?? "Bhutan");
+  const country = countryRaw === "Tibet" ? "Tibet" : "Bhutan";
+
+  // facts: "Label | Value" per line
+  const factsText = lines(formData.get("facts"));
+  const facts = factsText.map((l) => {
+    const idx = l.indexOf("|");
+    const label = (idx === -1 ? l : l.slice(0, idx)).trim();
+    const value = (idx === -1 ? "" : l.slice(idx + 1)).trim();
+    return { label, value };
+  });
+
+  return {
+    slug: String(formData.get("slug") ?? "").trim(),
+    name: String(formData.get("name") ?? "").trim(),
+    country: country as "Bhutan" | "Tibet",
+    kicker: String(formData.get("kicker") ?? "").trim(),
+    region: String(formData.get("region") ?? "").trim(),
+    days: String(formData.get("days") ?? "").trim(),
+    price: String(formData.get("price") ?? "").trim(),
+    hero: String(formData.get("hero") ?? "").trim(),
+    gallery: formData.getAll("gallery").map((v) => String(v).trim()).filter(Boolean),
+    lead: String(formData.get("lead") ?? "").trim(),
+    overview: lines(formData.get("overview")),
+    facts,
+    highlights: lines(formData.get("highlights")),
+    included: lines(formData.get("included")),
+    bestTime: String(formData.get("bestTime") ?? "").trim(),
+    mapImage: String(formData.get("mapImage") ?? "").trim() || null,
+    mapNote: String(formData.get("mapNote") ?? "").trim() || null,
+    approach: lines(formData.get("approach")),
+    permits: parsePermits(formData.get("permits")),
+    safety: parseSafety(formData.get("safety")),
+    featured: formData.get("featured") === "on",
+    published: formData.get("published") === "on",
+  };
+}
+
+function parseJourneyItinerary(formData: FormData) {
+  const days = formData.getAll("jday").map(String);
+  const titles = formData.getAll("jtitle").map(String);
+  const texts = formData.getAll("jtext").map(String);
+  const notes = formData.getAll("jnote").map(String);
+  const rows: { order: number; day: string; title: string; text: string; note: string | null }[] = [];
+  for (let i = 0; i < days.length; i++) {
+    const day = days[i]?.trim() ?? "";
+    const title = titles[i]?.trim() ?? "";
+    if (!day && !title) continue;
+    rows.push({ order: rows.length, day, title, text: texts[i]?.trim() ?? "", note: notes[i]?.trim() || null });
+  }
+  return rows;
+}
+
+export async function createJourneyPackage(_state: AdminState, formData: FormData): Promise<AdminState> {
+  await assertAdmin();
+  const data = parseJourneyForm(formData);
+  if (!data.slug || !data.name) return { error: "Slug and name are required." };
+
+  const exists = await prisma.journeyPackage.findUnique({ where: { slug: data.slug } });
+  if (exists) return { error: "A package with that slug already exists." };
+
+  const itinerary = parseJourneyItinerary(formData);
+  await prisma.journeyPackage.create({
+    data: { ...data, itinerary: { create: itinerary } },
+  });
+
+  revalidatePath("/admin/journeys");
+  revalidatePath("/journeys");
+  revalidatePath("/bhutan");
+  revalidatePath("/tibet");
+  redirect("/admin/journeys");
+}
+
+export async function updateJourneyPackage(id: string, _state: AdminState, formData: FormData): Promise<AdminState> {
+  await assertAdmin();
+  const data = parseJourneyForm(formData);
+  if (!data.slug || !data.name) return { error: "Slug and name are required." };
+
+  const clash = await prisma.journeyPackage.findFirst({ where: { slug: data.slug, NOT: { id } } });
+  if (clash) return { error: "Another package already uses that slug." };
+
+  const itinerary = parseJourneyItinerary(formData);
+  await prisma.$transaction([
+    prisma.journeyPackage.update({ where: { id }, data }),
+    prisma.journeyDay.deleteMany({ where: { packageId: id } }),
+    prisma.journeyDay.createMany({ data: itinerary.map((r) => ({ ...r, packageId: id })) }),
+  ]);
+
+  revalidatePath("/admin/journeys");
+  revalidatePath(`/journeys/trip/${data.slug}`);
+  revalidatePath(`/${data.country.toLowerCase()}`);
+  redirect("/admin/journeys");
+}
+
+export async function deleteJourneyPackage(id: string): Promise<void> {
+  await assertAdmin();
+  await prisma.journeyPackage.delete({ where: { id } });
+  revalidatePath("/admin/journeys");
+  revalidatePath("/bhutan");
+  revalidatePath("/tibet");
 }

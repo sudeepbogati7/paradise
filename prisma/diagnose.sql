@@ -13,11 +13,11 @@ WHERE table_name = 'Expedition'
   AND column_name IN ('mapImage','mapNote','approach','permits','safety','seasons','featured')
 ORDER BY column_name;
 
--- 2) Do the ItineraryDay columns exist? Expect: dayImage, points.
+-- 2) Do the ItineraryDay columns exist? Expect: dayImage, points, note.
 SELECT column_name
 FROM information_schema.columns
 WHERE table_name = 'ItineraryDay'
-  AND column_name IN ('dayImage','points')
+  AND column_name IN ('dayImage','points','note')
 ORDER BY column_name;
 
 -- 3) How many expeditions are actually in the DB, by kind + published?

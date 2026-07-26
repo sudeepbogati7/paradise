@@ -1,10 +1,8 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import Image from "next/image";
 import { ArrowRight, ChevronDown, Mail, MapPin, Phone, Send } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
-import { photos } from "@/lib/data";
 import { paradise } from "@/lib/paradise";
 import { useExpeditions } from "@/lib/useExpeditions";
 import { submitContact, type ContactState } from "@/app/actions/contact";
@@ -12,10 +10,10 @@ import { submitContact, type ContactState } from "@/app/actions/contact";
 const MONTHS = ["Flexible", "March", "April", "May", "September", "October", "November"];
 
 const field =
-  "w-full rounded-xl border border-white/12 bg-white/[0.05] px-4 py-3 text-sm text-cream outline-none transition-colors placeholder:text-cream/35 focus:border-coral";
+  "w-full rounded-xl border border-line bg-cream-deep px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-ink";
 
 const label =
-  "mb-1.5 block text-[0.66rem] font-extrabold uppercase tracking-[0.18em] text-cream/50";
+  "mb-1.5 block text-[0.66rem] font-extrabold uppercase tracking-[0.18em] text-ink-soft";
 
 /**
  * Contact — the concierge band: pitch + direct lines on the left,
@@ -30,61 +28,55 @@ export default function ContactSection() {
   const sent = Boolean(state?.ok) && !dismissed;
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-dark py-24 text-cream sm:py-32">
-      <Image
-        src={photos.demali}
-        alt=""
-        fill
-        sizes="100vw"
-        className="object-cover opacity-[0.12] grayscale"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-dark via-dark/85 to-dark" />
-
-      <div className="relative z-10 mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+    <section id="contact" className="bg-cream py-20 sm:py-28">
+      <div className="mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-24">
         {/* Pitch + direct lines */}
         <Reveal variant="up">
-          <h2 className="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
+          <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-coral-dark">
+            Start a conversation
+          </p>
+          <h2 className="mt-4 text-4xl font-extrabold leading-tight text-ink sm:text-5xl lg:text-6xl">
             Tell us where you
             <br />
-            <span className="display-accent">dream of standing.</span>
+            <span className="text-coral-dark">dream of standing.</span>
           </h2>
-          <p className="mt-7 max-w-md text-[0.98rem] leading-relaxed text-cream/70">
+          <p className="mt-7 max-w-md text-[0.98rem] leading-relaxed text-ink-soft">
             Every Paradise journey begins with a conversation. Share your dates,
             your pace and your wildest idea — our travel designers reply
             personally within a day.
           </p>
 
-          <dl className="mt-10 space-y-5 border-t border-white/10 pt-8 text-sm">
+          <dl className="mt-10 space-y-5 border-t border-line pt-8 text-sm">
             <div className="flex items-center gap-4">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-coral/40 text-coral-bright">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-coral/35 bg-coral/10 text-coral-dark">
                 <MapPin className="h-4.5 w-4.5" />
               </span>
               <span>
-                <dt className="text-[0.64rem] font-extrabold uppercase tracking-[0.18em] text-cream/40">Visit us</dt>
-                <dd className="mt-0.5 text-cream/85">{paradise.address}</dd>
+                <dt className="text-[0.64rem] font-extrabold uppercase tracking-[0.18em] text-muted">Visit us</dt>
+                <dd className="mt-0.5 font-semibold text-ink">{paradise.address}</dd>
               </span>
             </div>
             <div className="flex items-center gap-4">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-coral/40 text-coral-bright">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-coral/35 bg-coral/10 text-coral-dark">
                 <Phone className="h-4.5 w-4.5" />
               </span>
               <span>
-                <dt className="text-[0.64rem] font-extrabold uppercase tracking-[0.18em] text-cream/40">Call or WhatsApp</dt>
+                <dt className="text-[0.64rem] font-extrabold uppercase tracking-[0.18em] text-muted">Call or WhatsApp</dt>
                 <dd className="mt-0.5">
-                  <a href={paradise.phoneHref} className="text-cream/85 transition-colors hover:text-coral-bright">
+                  <a href={paradise.phoneHref} className="font-semibold text-ink transition-colors hover:text-coral-dark">
                     {paradise.phone}
                   </a>
                 </dd>
               </span>
             </div>
             <div className="flex items-center gap-4">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-coral/40 text-coral-bright">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-coral/35 bg-coral/10 text-coral-dark">
                 <Mail className="h-4.5 w-4.5" />
               </span>
               <span>
-                <dt className="text-[0.64rem] font-extrabold uppercase tracking-[0.18em] text-cream/40">Write to us</dt>
+                <dt className="text-[0.64rem] font-extrabold uppercase tracking-[0.18em] text-muted">Write to us</dt>
                 <dd className="mt-0.5">
-                  <a href={`mailto:${paradise.email}`} className="text-cream/85 transition-colors hover:text-coral-bright">
+                  <a href={`mailto:${paradise.email}`} className="font-semibold text-ink transition-colors hover:text-coral-dark">
                     {paradise.email}
                   </a>
                 </dd>
@@ -92,42 +84,24 @@ export default function ContactSection() {
             </div>
           </dl>
 
-          {/* Location map */}
-          <a
-            href={paradise.mapsUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="group mt-8 block overflow-hidden rounded-2xl border border-white/10"
-          >
-            <span className="relative block h-40 w-full">
-              <Image
-                src={photos.nepal}
-                alt="Our base in Kathmandu, Nepal"
-                fill
-                sizes="(min-width:1024px) 40vw, 100vw"
-                className="object-cover opacity-70 grayscale transition-all duration-500 group-hover:opacity-90 group-hover:grayscale-0"
-              />
-              <span className="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent" />
-              <span className="absolute bottom-3 left-4 inline-flex items-center gap-2 text-[0.72rem] font-bold text-cream">
-                <MapPin className="h-4 w-4 text-coral-bright" />
-                Kathmandu, Nepal — open the map
-              </span>
-            </span>
-          </a>
+          <p className="mt-8 max-w-sm rounded-2xl border border-line bg-white p-5 text-sm leading-relaxed text-ink-soft">
+            Prefer to meet in person? Our Kathmandu team can arrange a private
+            consultation at the office before or after your arrival.
+          </p>
         </Reveal>
 
         {/* Enquiry form */}
         <Reveal variant="up" delay={0.1}>
-          <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm sm:p-9">
+          <div className="rounded-3xl bg-white p-6 shadow-xl ring-1 ring-line sm:p-9">
             {sent ? (
               <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
                 <span className="grid h-16 w-16 place-items-center rounded-full bg-coral text-white">
                   <Send className="h-6 w-6" />
                 </span>
-                <h3 className="display mt-6 text-3xl text-cream">
+                <h3 className="display mt-6 text-3xl text-ink">
                   Consider it <span className="display-accent">received.</span>
                 </h3>
-                <p className="mt-3 max-w-xs text-cream/65">
+                <p className="mt-3 max-w-xs text-ink-soft">
                   Thank you — a travel designer will reply personally, usually
                   within a day.
                 </p>
@@ -166,7 +140,7 @@ export default function ContactSection() {
                       ))}
                       <option value="tours">A tour or private journey</option>
                     </select>
-                    <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-cream/40" />
+                    <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
                   </div>
                 </label>
 
@@ -177,7 +151,7 @@ export default function ContactSection() {
                       <select name="month" defaultValue="Flexible" className={`${field} appearance-none pr-10 [&>option]:text-ink`}>
                         {MONTHS.map((m) => <option key={m}>{m}</option>)}
                       </select>
-                      <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-cream/40" />
+                      <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
                     </div>
                   </label>
                   <label className="block">

@@ -11,9 +11,15 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-/* ----------------------------------------------------------------- */
-/*  Auth                                                              */
-/* ----------------------------------------------------------------- */
+/**
+ * -----------------------------------------------------------------
+ */
+/**
+ * Auth
+ */
+/**
+ * -----------------------------------------------------------------
+ */
 
 enum Role {
   USER
@@ -74,9 +80,15 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
-/* ----------------------------------------------------------------- */
-/*  Domain — treks & mountaineering peaks                             */
-/* ----------------------------------------------------------------- */
+/**
+ * -----------------------------------------------------------------
+ */
+/**
+ * Domain — treks & mountaineering peaks
+ */
+/**
+ * -----------------------------------------------------------------
+ */
 
 enum Kind {
   TREK
@@ -84,41 +96,41 @@ enum Kind {
 }
 
 model Expedition {
-  id         String   @id @default(cuid())
-  slug       String   @unique
-  kind       Kind     @default(TREK)
-  band       String? // peaks only: "6000m" | "7000m"
-  name       String
-  region     String
-  meta       String
-  days       String
-  altitude   String
-  grade      String
-  priceUSD   Int
-  season     String
-  tagline    String
-  blurb      String
-  overview      String[]
-  image         String
-  hero          String
-  gallery       String[]
-  highlights    String[]
-  included      String[]
-  notIncluded   String[] @default([])
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  kind           Kind     @default(TREK)
+  band           String? // peaks only: "6000m" | "7000m"
+  name           String
+  region         String
+  meta           String
+  days           String
+  altitude       String
+  grade          String
+  priceUSD       Int
+  season         String
+  tagline        String
+  blurb          String
+  overview       String[]
+  image          String
+  hero           String
+  gallery        String[]
+  highlights     String[]
+  included       String[]
+  notIncluded    String[] @default([])
   availableDates String[] @default([])
-  mapImage      String?  // route map (admin-uploaded, falls back to /map.jpg)
-  mapNote       String? // short blurb shown alongside the map
+  mapImage       String? // route map (admin-uploaded, falls back to /map.jpg)
+  mapNote        String? // short blurb shown alongside the map
   // Rich detail-page sections (admin-editable; each falls back to sensible
   // defaults derived from the trek's facts when null/empty).
-  approach      String[] @default([]) // "Approach & Timeline" steps
-  permits       Json? // array of { name, note, included }
-  safety        Json? // array of { title, body }
-  seasons       Json? // array of { name, months, note, wind, temp, window, crowd, recommended }
-  flagship      Boolean  @default(false) // home-page spotlight
-  featured      Boolean  @default(false) // "Most Popular" spotlight on the treks/peaks index
-  published     Boolean  @default(true)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  approach       String[] @default([]) // "Approach & Timeline" steps
+  permits        Json? // array of { name, note, included }
+  safety         Json? // array of { title, body }
+  seasons        Json? // array of { name, months, note, wind, temp, window, crowd, recommended }
+  flagship       Boolean  @default(false) // home-page spotlight
+  featured       Boolean  @default(false) // "Most Popular" spotlight on the treks/peaks index
+  published      Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   itinerary ItineraryDay[]
   bookings  Booking[]
@@ -133,15 +145,22 @@ model ItineraryDay {
   title        String
   detail       String
   points       String[]   @default([]) // expandable bullet points
+  note         String? // optional admin advisory for this itinerary day
   dayImage     String? // optional image shown when the day is expanded
   expedition   Expedition @relation(fields: [expeditionId], references: [id], onDelete: Cascade)
 
   @@index([expeditionId])
 }
 
-/* ----------------------------------------------------------------- */
-/*  Bookings                                                          */
-/* ----------------------------------------------------------------- */
+/**
+ * -----------------------------------------------------------------
+ */
+/**
+ * Bookings
+ */
+/**
+ * -----------------------------------------------------------------
+ */
 
 enum BookingStatus {
   PENDING // created, not yet paid
@@ -178,9 +197,15 @@ model Booking {
   @@index([expeditionId])
 }
 
-/* ----------------------------------------------------------------- */
-/*  Reviews                                                           */
-/* ----------------------------------------------------------------- */
+/**
+ * -----------------------------------------------------------------
+ */
+/**
+ * Reviews
+ */
+/**
+ * -----------------------------------------------------------------
+ */
 
 enum ReviewStatus {
   PENDING // submitted by a booker, awaiting admin approval
@@ -208,9 +233,15 @@ model Review {
   @@index([userId])
 }
 
-/* ----------------------------------------------------------------- */
-/*  Private trek requests (custom / tailor-made enquiries)           */
-/* ----------------------------------------------------------------- */
+/**
+ * -----------------------------------------------------------------
+ */
+/**
+ * Private trek requests (custom / tailor-made enquiries)
+ */
+/**
+ * -----------------------------------------------------------------
+ */
 
 enum RequestStatus {
   NEW // just submitted
@@ -219,9 +250,15 @@ enum RequestStatus {
   CLOSED // declined / archived
 }
 
-/* ----------------------------------------------------------------- */
-/*  Gallery (admin-managed)                                           */
-/* ----------------------------------------------------------------- */
+/**
+ * -----------------------------------------------------------------
+ */
+/**
+ * Gallery (admin-managed)
+ */
+/**
+ * -----------------------------------------------------------------
+ */
 
 model GalleryImage {
   id        String   @id @default(cuid())
@@ -236,9 +273,15 @@ model GalleryImage {
   @@index([published])
 }
 
-/* ----------------------------------------------------------------- */
-/*  Blog / journal (admin-managed)                                    */
-/* ----------------------------------------------------------------- */
+/**
+ * -----------------------------------------------------------------
+ */
+/**
+ * Blog / journal (admin-managed)
+ */
+/**
+ * -----------------------------------------------------------------
+ */
 
 model BlogPost {
   id        String   @id @default(cuid())
@@ -257,9 +300,15 @@ model BlogPost {
   @@index([published])
 }
 
-/* ----------------------------------------------------------------- */
-/*  Contact enquiries (the homepage "start a conversation" form)      */
-/* ----------------------------------------------------------------- */
+/**
+ * -----------------------------------------------------------------
+ */
+/**
+ * Contact enquiries (the homepage "start a conversation" form)
+ */
+/**
+ * -----------------------------------------------------------------
+ */
 
 enum ContactStatus {
   NEW // just submitted
@@ -269,38 +318,101 @@ enum ContactStatus {
 }
 
 model ContactMessage {
-  id           String        @id @default(cuid())
-  userId       String? // set if submitted while signed in
-  expeditionId String? // set if the enquiry referenced a specific trek
-  name         String
-  email        String
-  trek         String? // free-text expedition choice from the form ("bespoke", a slug, or "mountaineering")
+  id             String        @id @default(cuid())
+  userId         String? // set if submitted while signed in
+  expeditionId   String? // set if the enquiry referenced a specific trek
+  name           String
+  email          String
+  trek           String? // free-text expedition choice from the form ("bespoke", a slug, or "mountaineering")
   preferredMonth String?
-  groupSize    Int           @default(1)
-  message      String
-  status       ContactStatus @default(NEW)
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
+  groupSize      Int           @default(1)
+  message        String
+  status         ContactStatus @default(NEW)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
 
   @@index([status])
 }
 
 model PrivateTrekRequest {
-  id           String        @id @default(cuid())
+  id            String        @id @default(cuid())
   // optional links — a request may come from a signed-in user and/or reference a trek
-  userId       String?
-  expeditionId String?
-  name         String
-  email        String
-  phone        String?
+  userId        String?
+  expeditionId  String?
+  name          String
+  email         String
+  phone         String?
   preferredDate String?
-  groupSize    Int           @default(1)
-  budgetUSD    Int?
-  message      String
-  status       RequestStatus @default(NEW)
-  bookingId    String? // set once converted into a booking
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
+  groupSize     Int           @default(1)
+  budgetUSD     Int?
+  message       String
+  status        RequestStatus @default(NEW)
+  bookingId     String? // set once converted into a booking
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
 
   @@index([status])
 }
+
+/**
+ * -----------------------------------------------------------------
+ */
+/**
+ * Tibet & Bhutan journey packages (separate from treks/peaks)
+ */
+/**
+ * -----------------------------------------------------------------
+ */
+
+enum JourneyCountry {
+  Bhutan
+  Tibet
+}
+
+model JourneyPackage {
+  id        String         @id @default(cuid())
+  slug      String         @unique
+  country   JourneyCountry
+  name      String
+  kicker    String
+  region    String
+  days      String
+  price     String // free-text e.g. "from USD 2,760"
+  hero      String
+  gallery   String[]       @default([])
+  lead      String
+  overview  String[]       @default([])
+  facts     Json // { label, value }[]
+  highlights String[]      @default([])
+  included  String[]       @default([])
+  bestTime  String
+  // Rich detail sections (same pattern as Expedition)
+  mapImage  String?
+  mapNote   String?
+  approach  String[]       @default([])
+  permits   Json?
+  safety    Json?
+  featured  Boolean        @default(false)
+  published Boolean        @default(true)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  itinerary JourneyDay[]
+
+  @@index([country])
+  @@index([published])
+}
+
+model JourneyDay {
+  id        String         @id @default(cuid())
+  packageId String
+  order     Int
+  day       String
+  title     String
+  text      String
+  note      String?
+  package   JourneyPackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+
+  @@index([packageId])
+}
+

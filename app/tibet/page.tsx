@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import CountryHub from "@/components/paradise/CountryHub";
+import CountryHub, { type DynamicCard } from "@/components/paradise/CountryHub";
 import { getCountry } from "@/lib/countries";
+import { prisma } from "@/lib/prisma";
 
 const country = getCountry("tibet")!;
 
@@ -11,11 +12,27 @@ export const metadata: Metadata = {
   description: country.lead,
 };
 
-export default function TibetPage() {
+export default async function TibetPage() {
+  const journeys = await prisma.journeyPackage.findMany({
+    where: { published: true, country: "Tibet" },
+    orderBy: { createdAt: "asc" },
+  });
+  
+  const dynamicCards: DynamicCard[] = journeys.map(j => ({
+    id: j.id,
+    name: j.name,
+    meta: `${j.days} · ${j.region}`,
+    href: `/tours/tibet/${j.slug}`,
+    image: j.hero,
+    price: j.price,
+    days: j.days,
+    lead: j.lead,
+  }));
+
   return (
     <>
       <Navbar overDark />
-      <CountryHub country={country} />
+      <CountryHub country={country} dynamicCards={dynamicCards} />
       <Footer />
     </>
   );

@@ -98,7 +98,7 @@ export default function HeroSlider() {
               delay={0.6}
             />
           </h1>
-          <div data-hero-line className="mt-8 flex w-full justify-center">
+          <div data-hero-line className="mt-12 flex w-full justify-center">
             <HeroSearch />
           </div>
         </div>

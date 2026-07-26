@@ -38,7 +38,7 @@ type DbExpedition = {
   seasons: unknown;
   flagship: boolean;
   featured: boolean;
-  itinerary?: { order: number; day: string; title: string; detail: string; points: string[]; dayImage: string | null }[];
+  itinerary?: { order: number; day: string; title: string; detail: string; points: string[]; note: string | null; dayImage: string | null }[];
 };
 
 /** A Trek (the UI shape) plus the DB id + editable list fields. */
@@ -58,6 +58,7 @@ function toTrek(e: DbExpedition): ExpeditionRecord {
       title: d.title,
       detail: d.detail,
       points: d.points ?? [],
+      note: d.note ?? undefined,
       dayImage: d.dayImage ?? undefined,
     }));
 
@@ -200,7 +201,7 @@ export async function getExpeditionBySlug(slug: string): Promise<ExpeditionRecor
       where: { slug, published: true },
       select: {
         ...baseSelect,
-        itinerary: { select: { order: true, day: true, title: true, detail: true, points: true, dayImage: true } },
+        itinerary: { select: { order: true, day: true, title: true, detail: true, points: true, note: true, dayImage: true } },
       },
     });
     return row ? toTrek(row) : null;

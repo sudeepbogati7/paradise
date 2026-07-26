@@ -27,7 +27,7 @@ export default async function EditExpeditionPage({ params }: { params: Promise<{
     .join("\n");
 
   return (
-    <div className="max-w-3xl">
+    <div className="max-w-5xl">
       <Link href="/admin/expeditions" className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-muted hover:text-ink">← All expeditions</Link>
       <h1 className="display mt-3 text-3xl text-ink sm:text-4xl">Edit · {e.name}</h1>
       <p className="mt-2 text-ink-soft">Changes publish immediately to the live site.</p>
@@ -70,6 +70,7 @@ export default async function EditExpeditionPage({ params }: { params: Promise<{
               title: d.title,
               detail: d.detail,
               points: d.points,
+              note: d.note ?? "",
               dayImage: d.dayImage ?? "",
             })),
           }}

@@ -765,7 +765,12 @@ export type EbcOption = {
   key: string;
   name: string;
   href: string;
+  image: string;
+  region: string;
   duration: string;
+  altitude: string;
+  grade: string;
+  season: string;
   priceFrom: string;
   badge: string;
   best?: boolean;
@@ -777,7 +782,12 @@ export const ebcOptions: EbcOption[] = [
     key: "classic",
     name: "Everest Base Camp Trek",
     href: "/treks",
+    image: photos.baseCamp,
+    region: "Khumbu · Everest",
     duration: "14 Days",
+    altitude: "5,364 m",
+    grade: "Moderate",
+    season: "Mar–May · Sep–Nov",
     priceFrom: "from $1,890",
     badge: "Best of the Best",
     best: true,
@@ -794,7 +804,12 @@ export const ebcOptions: EbcOption[] = [
     key: "heli-return",
     name: "EBC Trek with Helicopter Return",
     href: "/tours/helicopter-tours",
+    image: photos.khumbu,
+    region: "Khumbu · Everest",
     duration: "12 Days",
+    altitude: "5,364 m",
+    grade: "Moderate",
+    season: "Mar–May · Sep–Nov",
     priceFrom: "from $2,690",
     badge: "Comfort",
     points: [
@@ -810,7 +825,12 @@ export const ebcOptions: EbcOption[] = [
     key: "luxury",
     name: "Everest Base Camp Luxury Trek",
     href: "/tours/luxury-travel",
+    image: photos.himalayas,
+    region: "Khumbu · Everest",
     duration: "15 Days",
+    altitude: "5,364 m",
+    grade: "Signature",
+    season: "Mar–May · Sep–Nov",
     priceFrom: "from $4,200",
     badge: "Signature",
     points: [
