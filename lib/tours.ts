@@ -1,17 +1,13 @@
 /**
- * PARADISE ADVENTURE — tour pages (Tours menu).
+ * PARADISE ADVENTURE — tour category pages (Tours menu).
  *
- * Static, illustration-led journey pages: Luxury Travel, Cultural Tours,
- * Tibet, Bhutan, Helicopter Tours and Wildlife Safari. Photography for
- * Tibet/Bhutan/safari will be supplied by the client later — until then the
- * pages lead with the brand's SVG line illustrations, and `gallery` is only
- * set where our existing Himalayan photo library genuinely fits.
+ * Each tour is an editorially rich landing page with a photo hero, highlights
+ * and signature experiences. Featured trips are now pulled dynamically from
+ * the database in `app/tours/[slug]/page.tsx`.
  */
-import { photos } from "./data";
 
 export type TourHighlight = { icon: string; title: string; text: string };
 export type TourExperience = { title: string; text: string };
-export type TourStep = { label: string; title: string; text: string };
 
 export type Tour = {
   slug: string;
@@ -26,8 +22,6 @@ export type Tour = {
   meta: { duration: string; bestTime: string; style: string };
   highlights: TourHighlight[];
   experiences: TourExperience[];
-  journey: TourStep[];
-  gallery?: { src: string; alt: string }[];
   ctaNote: string;
 };
 
@@ -55,18 +49,6 @@ export const tours: Tour[] = [
       { title: "Kathmandu after hours", text: "Private evening access to courtyards and shrines with a historian guide, followed by dinner in a candle-lit Rana palace." },
       { title: "Champagne sunset at Sarangkot", text: "The entire Annapurna range turns rose-gold above Pokhara's lake while your table is set on a private terrace." },
     ],
-    journey: [
-      { label: "Day 1–2", title: "Arrive in style", text: "Fast-tracked through the airport, private transfer to a heritage suite, and an evening walk through old Kathmandu with your personal guide." },
-      { label: "Day 3–5", title: "Into the hills", text: "Helicopter to the Annapurna foothills and begin a gentle luxury-lodge traverse — walking mornings, spa afternoons." },
-      { label: "Day 6–7", title: "The Everest moment", text: "Dawn helicopter to Kala Patthar's flank for the close-up of Everest, then breakfast at the world's highest luxury lodge." },
-      { label: "Day 8+", title: "Yours entirely", text: "Extend into Chitwan's jungle, Pokhara's lakeside, or a private cultural immersion — your designer builds it around you." },
-    ],
-    gallery: [
-      { src: photos.accommodation, alt: "A hand-selected mountain lodge on the trail" },
-      { src: photos.himalayas, alt: "The Himalaya at first light" },
-      { src: photos.khumbu, alt: "The Khumbu valley from above" },
-      { src: photos.nightSky, alt: "Night sky over the high Himalaya" },
-    ],
     ctaNote: "Every luxury journey is private and priced to its design — tell us your dates and dreams.",
   },
   {
@@ -91,12 +73,6 @@ export const tours: Tour[] = [
       { title: "Bhaktapur with a potter", text: "Wander the best-preserved medieval city in the Himalaya, then take a wheel in Pottery Square with a fifth-generation master." },
       { title: "A Newari feast", text: "Twelve courses on a leaf plate in a family courtyard in Patan, with home-pressed rice wine and stories to match." },
       { title: "Himalaya from Nagarkot", text: "End a heritage day on the valley rim, watching sunset run the length of the range from Annapurna to Everest." },
-    ],
-    journey: [
-      { label: "Day 1", title: "Old Kathmandu", text: "Durbar Square, the Kumari's palace and the hidden courtyards of Asan — then Swayambhunath at golden hour." },
-      { label: "Day 2", title: "Patan & the artisans", text: "The finest Durbar square, the Patan Museum, and afternoons in bronze-casting and thangka studios." },
-      { label: "Day 3", title: "Bhaktapur & Nagarkot", text: "A medieval city in the morning, pottery at noon, and a Himalayan sunset from the valley rim." },
-      { label: "Day 4+", title: "Sacred circuits", text: "Boudhanath and Pashupatinath, or venture further — Lumbini, Bandipur, Gorkha — as your interests lead." },
     ],
     ctaNote: "Cultural journeys run privately on your dates, with guides matched to your interests.",
   },
@@ -123,12 +99,6 @@ export const tours: Tour[] = [
       { title: "Yamdrok-Tso", text: "A scorpion-shaped lake of impossible turquoise beneath 7,000 m peaks — the plateau's signature view." },
       { title: "Rongbuk & Everest north face", text: "Sunset from the world's highest monastery, the entire Kangshung light-show to yourself." },
     ],
-    journey: [
-      { label: "Day 1–3", title: "Lhasa, gently", text: "Fly in, acclimatise over courtyard tea, and take the Potala, Jokhang and Sera monastery at an unhurried pace." },
-      { label: "Day 4–5", title: "Lakes & passes", text: "Over the Kamba La to Yamdrok Lake and on to Gyantse's great Kumbum stupa and Shigatse." },
-      { label: "Day 6–7", title: "Everest north side", text: "Cross the plateau to Rongbuk for sunset and dawn on the north face." },
-      { label: "Day 8", title: "Border or back", text: "Descend the gorge to the Nepal border — or loop back to Lhasa for the flight out." },
-    ],
     ctaNote: "Tibet permits take 15–20 days to arrange — talk to us early and we'll handle the rest.",
   },
   {
@@ -153,12 +123,6 @@ export const tours: Tour[] = [
       { title: "Punakha Dzong in jacaranda", text: "The kingdom's most beautiful fortress, moored like a ship between two rivers." },
       { title: "Dochu La's 108 chortens", text: "Cross the pass where a hundred and eight stupas face the whole eastern Himalaya." },
       { title: "An evening of archery", text: "Bhutan's national sport, played with bamboo bows, whisky and outrageous trash-talk." },
-    ],
-    journey: [
-      { label: "Day 1–2", title: "Paro & Thimphu", text: "Fly the spectacular approach into Paro, then the capital's dzong, weekend market and giant golden Buddha." },
-      { label: "Day 3–4", title: "Over Dochu La", text: "Cross the chorten-crowned pass into subtropical Punakha — fortress, suspension bridge and river valley." },
-      { label: "Day 5–6", title: "The Tiger's Nest", text: "Back to Paro for the dawn pilgrimage to Taktsang, then a farmhouse hot-stone bath to finish." },
-      { label: "Day 7+", title: "Deeper in", text: "Extend east to Gangtey's crane valley or the hidden hot springs of Gasa — few ever do." },
     ],
     ctaNote: "Bhutan runs on limited daily visas — reserve your window early and we'll shape the journey around it.",
   },
@@ -185,18 +149,6 @@ export const tours: Tour[] = [
       { title: "Annapurna sanctuary", text: "Land inside a ring of six-, seven- and eight-thousanders that took trekkers a week to reach." },
       { title: "Langtang overflight", text: "The valley of glaciers at rotor height — an untouristed masterpiece an hour from the capital." },
     ],
-    journey: [
-      { label: "06:30", title: "Lift off", text: "Wheels up from Kathmandu as the range catches first light — the whole city below in a minute." },
-      { label: "07:30", title: "Among the giants", text: "Refuel at Lukla, then climb past Ama Dablam into the amphitheatre of the world's highest peaks." },
-      { label: "08:15", title: "The landing", text: "Fifteen minutes at Kala Patthar's shoulder — Everest, Nuptse and the ice-fall close enough to touch." },
-      { label: "09:30", title: "Breakfast & back", text: "Eggs and espresso on the terrace of Hotel Everest View, then home before the clouds build." },
-    ],
-    gallery: [
-      { src: photos.himalayas, alt: "The Himalayan range from altitude" },
-      { src: photos.demali, alt: "A summit ridge above the clouds" },
-      { src: photos.baseCamp, alt: "Base camp beneath the peaks" },
-      { src: photos.cook, alt: "Glaciated peaks from the air" },
-    ],
     ctaNote: "Charters are private and weather-flexible — we hold a backup morning for every flight.",
   },
   {
@@ -221,12 +173,6 @@ export const tours: Tour[] = [
       { title: "Canoe with crocodiles", text: "Drift silently down the Rapti past gharials and kingfishers as the jungle wakes." },
       { title: "On foot with a tracker", text: "A guided jungle walk — the safest thrill in Nepal — reading tiger pugmarks pressed fresh into the sand." },
       { title: "Tharu stick dance", text: "Firelight, drums and the indigenous culture of the Terai, hosted at your lodge." },
-    ],
-    journey: [
-      { label: "Day 1", title: "To the Terai", text: "Fly or drive south to your river lodge — sunset canoe and briefing with your naturalist." },
-      { label: "Day 2", title: "Deep jungle", text: "Dawn game drive for rhino and tiger, afternoon jungle walk and a riverside dinner." },
-      { label: "Day 3", title: "River & village", text: "Canoe safari past crocodiles, elephant-grass hides for birding, Tharu culture by fire." },
-      { label: "Day 4+", title: "Further wild", text: "Continue to remote Bardia for Nepal's best tiger odds, or connect to Lumbini's sacred gardens." },
     ],
     ctaNote: "Safaris pair beautifully with any trek — two days of jungle warmth after the high passes.",
   },
