@@ -419,9 +419,9 @@ export const getJourneyCategory = (slug: string) =>
 /*  Hero (video background)                                           */
 /* ----------------------------------------------------------------- */
 export const hero = {
-  /** optimized H.264 (broad support) + WebM (smaller, modern browsers) */
-  video: "/hero-220945.mp4",
-  videoWebm: "/hero-220945.webm",
+  /** H.264 background film (MP4 only — no WebM variant for this source) */
+  video: "/15130947_1920_1080_30fps.mp4",
+  videoWebm: null as string | null,
   /** shown until the video is ready — a gallery frame that suits the hero */
   poster: "/hero-poster-220945.jpg",
   heading: "Redefining Himalayan Luxury",

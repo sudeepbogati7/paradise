@@ -66,7 +66,7 @@ export default function HeroSlider() {
           videoReady ? "opacity-100" : "opacity-0"
         }`}
       >
-        <source src={hero.videoWebm} type="video/webm" />
+        {hero.videoWebm && <source src={hero.videoWebm} type="video/webm" />}
         <source src={hero.video} type="video/mp4" />
       </video>
 
