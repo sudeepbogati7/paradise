@@ -64,6 +64,7 @@ export default async function EditExpeditionPage({ params }: { params: Promise<{
             safety: safetyText,
             flagship: e.flagship,
             featured: e.featured,
+            luxury: e.luxury,
             published: e.published,
             itinerary: e.itinerary.map((d) => ({
               day: d.day,

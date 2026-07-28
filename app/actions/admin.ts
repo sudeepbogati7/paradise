@@ -58,6 +58,7 @@ function parseExpeditionForm(formData: FormData) {
     safety: parseSafety(formData.get("safety")),
     flagship: formData.get("flagship") === "on",
     featured: formData.get("featured") === "on",
+    luxury: formData.get("luxury") === "on",
     published: formData.get("published") === "on",
   };
 }

@@ -38,6 +38,7 @@ type DbExpedition = {
   seasons: unknown;
   flagship: boolean;
   featured: boolean;
+  luxury: boolean;
   itinerary?: { order: number; day: string; title: string; detail: string; points: string[]; note: string | null; dayImage: string | null }[];
 };
 
@@ -95,6 +96,7 @@ function toTrek(e: DbExpedition): ExpeditionRecord {
     itinerary,
     flagship: e.flagship,
     featured: e.featured,
+    luxury: e.luxury,
   };
 }
 
@@ -129,6 +131,7 @@ const baseSelect = {
   seasons: true,
   flagship: true,
   featured: true,
+  luxury: true,
 } as const;
 
 /**
@@ -163,6 +166,18 @@ export async function getFlagshipTreks(): Promise<ExpeditionRecord[]> {
   return safeQuery(async () => {
     const rows = await prisma.expedition.findMany({
       where: { kind: "TREK", published: true, flagship: true },
+      orderBy: { createdAt: "asc" },
+      select: baseSelect,
+    });
+    return rows.map(toTrek);
+  }, []);
+}
+
+/** Luxury treks for the Luxury Treks page (admin-flagged luxury = true). */
+export async function getLuxuryTreks(): Promise<ExpeditionRecord[]> {
+  return safeQuery(async () => {
+    const rows = await prisma.expedition.findMany({
+      where: { kind: "TREK", published: true, luxury: true },
       orderBy: { createdAt: "asc" },
       select: baseSelect,
     });

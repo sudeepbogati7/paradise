@@ -10,10 +10,15 @@ export type RequestState = { ok?: boolean; error?: string } | undefined;
 
 /**
  * Submit a private / custom trek request. Saves to the DB and emails the admin
- * (and a confirmation to the requester). Works whether or not the user is
- * signed in and whether or not a specific trek was referenced.
+ * (and a confirmation to the requester). Requires the user to be signed in —
+ * the booking UI gates this behind login, and this is the server-side guard.
  */
 export async function submitPrivateRequest(_state: RequestState, formData: FormData): Promise<RequestState> {
+  const session = await auth();
+  if (!session?.user?.id) {
+    return { error: "Please log in to send a request." };
+  }
+
   const parsed = privateRequestSchema.safeParse({
     slug: formData.get("slug") || "",
     name: formData.get("name"),
@@ -32,7 +37,6 @@ export async function submitPrivateRequest(_state: RequestState, formData: FormD
 
   const { slug, name, email, phone, preferredDate, groupSize, budgetUSD, message } = parsed.data;
 
-  const session = await auth();
   const exp = slug
     ? await prisma.expedition.findUnique({ where: { slug }, select: { id: true, name: true } })
     : null;

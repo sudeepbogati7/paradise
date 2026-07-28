@@ -44,13 +44,13 @@ async function seedExpedition(t: Trek) {
     published: true,
   };
 
-  // notIncluded + availableDates + featured are admin-editable; only seed them
-  // on create so re-seeding never clobbers changes made in the admin panel.
+  // notIncluded + availableDates + featured + luxury are admin-editable; only
+  // seed them on create so re-seeding never clobbers admin-panel changes.
   const seededDates = departures(t.slug).map((d) => d.date);
 
   const exp = await prisma.expedition.upsert({
     where: { slug: t.slug },
-    create: { ...data, notIncluded, availableDates: seededDates, featured: !!t.featured },
+    create: { ...data, notIncluded, availableDates: seededDates, featured: !!t.featured, luxury: !!t.luxury },
     update: data,
   });
 

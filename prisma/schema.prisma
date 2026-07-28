@@ -128,6 +128,7 @@ model Expedition {
   seasons        Json? // array of { name, months, note, wind, temp, window, crowd, recommended }
   flagship       Boolean  @default(false) // home-page spotlight
   featured       Boolean  @default(false) // "Most Popular" spotlight on the treks/peaks index
+  luxury         Boolean  @default(false) // listed on the Luxury Treks page
   published      Boolean  @default(true)
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt

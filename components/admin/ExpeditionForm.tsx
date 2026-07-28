@@ -36,6 +36,7 @@ export type ExpeditionFormValues = {
   safety: string; // "Title | body" per line
   flagship: boolean;
   featured: boolean;
+  luxury: boolean;
   published: boolean;
   itinerary: { day: string; title: string; detail: string; points: string[]; note: string; dayImage: string }[];
 };
@@ -125,6 +126,9 @@ export default function ExpeditionForm({
             </label>
             <label className="flex items-center gap-2 text-sm font-semibold text-ink">
               <input type="checkbox" name="featured" defaultChecked={initial?.featured} className="h-4 w-4 accent-coral" /> Featured (&ldquo;Most Popular&rdquo; on the index)
+            </label>
+            <label className="flex items-center gap-2 text-sm font-semibold text-ink">
+              <input type="checkbox" name="luxury" defaultChecked={initial?.luxury} className="h-4 w-4 accent-coral" /> Luxury (Luxury Treks page)
             </label>
             <label className="flex items-center gap-2 text-sm font-semibold text-ink">
               <input type="checkbox" name="published" defaultChecked={initial?.published ?? true} className="h-4 w-4 accent-coral" /> Published

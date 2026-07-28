@@ -258,18 +258,10 @@ export const journeyCategories: JourneyCategory[] = [
     image: photos.himalayas,
     source: { kind: "treks" },
   },
-  {
-    slug: "luxury-treks",
-    title: "Luxury Treks",
-    lead: "The great trails, walked in five-star comfort.",
-    intro:
-      "Hand-picked lodges with the finest views, curated dining at altitude, helicopter connections on demand and a dedicated team whose only job is your comfort. Same legendary trails — a completely different way to walk them.",
-    image: photos.accommodation,
-    source: {
-      kind: "tours",
-      slugs: ["luxury-travel", "helicopter-tours"],
-    },
-  },
+  // NOTE: "luxury-treks" has its own dedicated page at
+  // app/journeys/luxury-treks/page.tsx (real treks from the DB + status flags),
+  // so it is intentionally NOT listed here — otherwise the [slug] route would
+  // pre-render and shadow it.
   {
     slug: "day-trips",
     title: "Day Trips",
@@ -322,6 +314,104 @@ export const journeyCategories: JourneyCategory[] = [
   },
 ];
 
+/* ----------------------------------------------------------------- */
+/*  Extend-your-trip add-ons — richer data for the dedicated add-on   */
+/*  layout at /journeys/extend-your-trip. Each wires into the uniform */
+/*  BookingChooser (private enquiry).                                 */
+/* ----------------------------------------------------------------- */
+export type Addon = {
+  slug: string;
+  name: string;
+  category: "Wildlife" | "Adventure" | "Culture" | "Wellness";
+  duration: string;
+  priceFrom: string;
+  image: string;
+  blurb: string;
+};
+
+export const extendAddons: Addon[] = [
+  {
+    slug: "chitwan-jungle-safari",
+    name: "Chitwan Jungle Safari",
+    category: "Wildlife",
+    duration: "3 Days",
+    priceFrom: "$390",
+    image: photos.nepal,
+    blurb:
+      "Trade thin mountain air for the warm Terai. Dawn jeep drives for one-horned rhino, dugout canoes past gharial crocodiles, and Tharu culture by the fire.",
+  },
+  {
+    slug: "bardia-jungle-safari",
+    name: "Bardia Jungle Safari",
+    category: "Wildlife",
+    duration: "4 Days",
+    priceFrom: "$540",
+    image: photos.walking,
+    blurb:
+      "Nepal's wildest, least-visited park — the country's best tiger odds, far from the crowds, in a river-view lodge on the forest edge.",
+  },
+  {
+    slug: "pokhara-paragliding",
+    name: "Paragliding in Pokhara",
+    category: "Adventure",
+    duration: "1 Day",
+    priceFrom: "$95",
+    image: photos.himalayas,
+    blurb:
+      "Launch from Sarangkot and soar tandem over Phewa Lake with the whole Annapurna range filling the horizon — the softest thrill in Nepal.",
+  },
+  {
+    slug: "trishuli-rafting",
+    name: "Trishuli River Rafting",
+    category: "Adventure",
+    duration: "1 Day",
+    priceFrom: "$65",
+    image: photos.khumbu,
+    blurb:
+      "Grade 3+ white water on the drive between Kathmandu and Pokhara — a half-day of rapids that turns a transfer day into an adventure.",
+  },
+  {
+    slug: "everest-heli-day",
+    name: "Everest Base Camp Heli Day",
+    category: "Adventure",
+    duration: "1 Day",
+    priceFrom: "$1,150",
+    image: photos.demali,
+    blurb:
+      "Fly to the foot of Everest, land at Kala Patthar's shoulder and breakfast at the world's highest lodge — back in Kathmandu by lunch.",
+  },
+  {
+    slug: "kathmandu-heritage-day",
+    name: "Kathmandu Heritage Day",
+    category: "Culture",
+    duration: "1 Day",
+    priceFrom: "$75",
+    image: photos.baseCamp,
+    blurb:
+      "Seven UNESCO World Heritage sites with a storyteller guide — medieval squares, the great stupas and a Newari feast to finish.",
+  },
+  {
+    slug: "pokhara-lakeside-spa",
+    name: "Pokhara Lakeside & Spa",
+    category: "Wellness",
+    duration: "2 Days",
+    priceFrom: "$260",
+    image: photos.himalayas,
+    blurb:
+      "Unwind after the trek: a lakeside boutique stay, a Himalayan-herb spa day and a sunrise from Sarangkot to send you home glowing.",
+  },
+  {
+    slug: "nagarkot-sunrise",
+    name: "Nagarkot Sunrise Escape",
+    category: "Wellness",
+    duration: "2 Days",
+    priceFrom: "$180",
+    image: photos.nightSky,
+    blurb:
+      "A quiet ridge-top retreat on the valley rim, ending with a sunrise that runs the length of the range from Annapurna to Everest.",
+  },
+];
+
 export const getJourneyCategory = (slug: string) =>
   journeyCategories.find((c) => c.slug === slug);
 
@@ -329,9 +419,9 @@ export const getJourneyCategory = (slug: string) =>
 /*  Hero (video background)                                           */
 /* ----------------------------------------------------------------- */
 export const hero = {
-  /** optimized H.264 (broad support) + WebM (smaller, modern browsers) */
-  video: "/hero-220945.mp4",
-  videoWebm: "/hero-220945.webm",
+  /** H.264 background film (MP4 only — no WebM variant for this source) */
+  video: "/15130947_1920_1080_30fps.mp4",
+  videoWebm: null as string | null,
   /** shown until the video is ready — a gallery frame that suits the hero */
   poster: "/hero-poster-220945.jpg",
   heading: "Redefining Himalayan Luxury",
@@ -345,6 +435,15 @@ export const heroStats: { value: string; label: string; icon: string }[] = [
   { value: "10,000+", label: "Happy Travelers", icon: "/stats/happy-travellers.svg" },
   { value: "24/7", label: "Customer Support", icon: "/stats/support.svg" },
   { value: "100%", label: "Customizable Itineraries", icon: "/stats/custom-itenaries.svg" },
+];
+
+/** Quick-link chips shown directly beneath the hero search bar. */
+export const heroPopular: { label: string; href: string }[] = [
+  { label: "Everest Base Camp", href: "/treks?q=everest" },
+  { label: "Annapurna", href: "/treks?q=annapurna" },
+  { label: "Luxury Treks", href: "/journeys/luxury-treks" },
+  { label: "Bhutan", href: "/tours/bhutan-tours" },
+  { label: "Helicopter Tours", href: "/tours/helicopter-tours" },
 ];
 
 /* ----------------------------------------------------------------- */

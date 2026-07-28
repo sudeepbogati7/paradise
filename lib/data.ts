@@ -184,6 +184,8 @@ export type Trek = {
   flagship?: boolean;
   /** featured = "Most Popular" spotlight on the treks / mountaineering index */
   featured?: boolean;
+  /** luxury = listed on the Luxury Treks page (/journeys/luxury-treks) */
+  luxury?: boolean;
   /** "trek" (default) or "peak" — drives detail-page facts & routing */
   kind?: "trek" | "peak";
   /** for peaks: "6000m" | "7000m" */
@@ -633,6 +635,147 @@ export const featuredTreks: Trek[] = [
       { day: "04", title: "Pikey Peak sunrise", detail: "Pre-dawn climb for the full Himalayan panorama." },
       { day: "05–06", title: "Monasteries & descent", detail: "Visit Thuptenchholing and descend through Solu." },
       { day: "07", title: "Drive back", detail: "Return drive to the city." },
+    ],
+  },
+  /* --------------------------------------------------------------- */
+  /*  Luxury treks — the three Everest options shown on the landing   */
+  /*  page (EBCOptions). Flagged `luxury` so they surface on the      */
+  /*  Luxury Treks page; the admin panel can toggle any trek.         */
+  /* --------------------------------------------------------------- */
+  {
+    slug: "everest-base-camp-luxury",
+    luxury: true,
+    name: "Everest Base Camp Luxury Trek",
+    region: "Khumbu · Everest",
+    meta: "Signature five-star departure",
+    days: "15 days",
+    altitude: "5,364 m",
+    grade: "Signature",
+    price: "from $4,200",
+    season: "Mar–May · Sep–Nov",
+    tagline: "Everest, at its most refined",
+    blurb:
+      "The classic route to Everest Base Camp, reimagined as a fully private five-star expedition — the finest lodges on the trail, curated dining at altitude, helicopter connections on demand and a dedicated travel designer from arrival to farewell.",
+    overview: [
+      "This is the greatest trek on earth, walked the way it should be. We stay in the best rooms the Khumbu has, pace the acclimatisation for comfort as much as safety, and keep a helicopter on standby so a weather day is never a lost day.",
+      "A private guide, a porter team and a chef who learns your tastes travel with you throughout — so from your suite in Kathmandu to Kala Patthar's sunrise on Everest, every moment is quietly taken care of.",
+    ],
+    image: photos.himalayas,
+    hero: photos.himalayas,
+    gallery: [photos.himalayas, photos.khumbu, photos.baseCamp, photos.nightSky],
+    highlights: [
+      "Finest lodges on the trail",
+      "Helicopter connections on demand",
+      "Dedicated travel designer",
+      "Curated dining at altitude",
+      "Private guide & porter team",
+      "Kala Patthar sunrise on Everest",
+    ],
+    included: [
+      "Scenic flights Kathmandu–Lukla",
+      "Hand-picked luxury lodges",
+      "Private guide, porters & chef",
+      "All permits & national-park fees",
+      "Full rescue insurance & O₂ checks",
+      "Helicopter on standby",
+    ],
+    itinerary: [
+      { day: "01–02", title: "Kathmandu in style", detail: "Arrive to a heritage suite and a private evening of the old city." },
+      { day: "03–05", title: "Fly to Lukla → Namche", detail: "Scenic flight, then climb gently to Namche's best lodge." },
+      { day: "06–10", title: "Up the Khumbu", detail: "Tengboche, Dingboche and Lobuche — luxury lodges, unhurried pacing." },
+      { day: "11–12", title: "Base Camp & Kala Patthar", detail: "Stand at Base Camp; sunrise on Everest from Kala Patthar." },
+      { day: "13–15", title: "Descend & fly out", detail: "Retrace to Lukla, fly to Kathmandu, farewell dinner." },
+    ],
+  },
+  {
+    slug: "everest-base-camp-heli-return",
+    luxury: true,
+    name: "EBC Trek with Helicopter Return",
+    region: "Khumbu · Everest",
+    meta: "Trek up, fly out",
+    days: "12 days",
+    altitude: "5,364 m",
+    grade: "Moderate",
+    price: "from $2,690",
+    season: "Mar–May · Sep–Nov",
+    tagline: "The comfort way to Everest Base Camp",
+    blurb:
+      "Walk up to Everest Base Camp at a beautiful pace, then skip the long descent with a private helicopter straight back to Kathmandu — an Everest fly-past included. The ideal luxury trek for travellers short on time.",
+    overview: [
+      "You get the whole reward of the classic trek — Namche, the monasteries, Base Camp and the Kala Patthar sunrise — without the repetitive walk-out days. From Gorak Shep a private helicopter lifts you over the Khumbu ice-fall for an Everest fly-past on the way home.",
+      "Premium lodges throughout, a private guide and porter team, and all flights and permits handled end to end.",
+    ],
+    image: photos.khumbu,
+    hero: photos.khumbu,
+    gallery: [photos.khumbu, photos.baseCamp, photos.demali, photos.himalayas],
+    highlights: [
+      "Trek up, fly out by private heli",
+      "Everest breakfast fly-past",
+      "Skip the long descent days",
+      "Premium lodges throughout",
+      "Ideal for limited holidays",
+      "All permits & flights included",
+    ],
+    included: [
+      "Scenic flight Kathmandu–Lukla",
+      "Private helicopter return",
+      "Premium lodge accommodation",
+      "Private guide & porter team",
+      "All permits & national-park fees",
+      "Full rescue insurance & O₂ checks",
+    ],
+    itinerary: [
+      { day: "01–02", title: "Kathmandu & fly to Lukla", detail: "Arrive, brief, and take the scenic flight into the Khumbu." },
+      { day: "03–05", title: "Namche & Tengboche", detail: "Acclimatise at Namche; on to the great monastery at Tengboche." },
+      { day: "06–09", title: "To Base Camp", detail: "Dingboche and Lobuche, then Gorak Shep and Everest Base Camp." },
+      { day: "10", title: "Kala Patthar → heli out", detail: "Sunrise on Everest, then a private helicopter back to Kathmandu." },
+      { day: "11–12", title: "Kathmandu & depart", detail: "A relaxed final day in the city before flying home." },
+    ],
+  },
+  {
+    slug: "everest-base-camp-classic-luxury",
+    luxury: true,
+    featured: true,
+    name: "Everest Base Camp Trek",
+    region: "Khumbu · Everest",
+    meta: "The classic, in comfort",
+    days: "14 days",
+    altitude: "5,364 m",
+    grade: "Moderate",
+    price: "from $1,890",
+    season: "Mar–May · Sep–Nov",
+    tagline: "The best of the best, done properly",
+    blurb:
+      "The original trek to the foot of the world's highest mountain — walked with hand-picked luxury lodges, five-star acclimatisation pacing and a private guide and porter team. The classic trail, without a single rough edge.",
+    overview: [
+      "This is the trek that started it all, and still the one most travellers dream of. We run it with the best lodges available at each stop, a careful climb-high-sleep-low profile and a private crew, so you can give everything to the mountain and nothing to the logistics.",
+      "A scenic flight to Lukla, the Sherpa heartland of the Khumbu, and the unforgettable sunrise on Everest from Kala Patthar — all handled end to end.",
+    ],
+    image: photos.baseCamp,
+    hero: photos.baseCamp,
+    gallery: [photos.baseCamp, photos.khumbu, photos.himalayas, photos.walking],
+    highlights: [
+      "Scenic flight to Lukla",
+      "Hand-picked luxury lodges",
+      "5-star acclimatisation pacing",
+      "Kala Patthar sunrise on Everest",
+      "Private guide & porter team",
+      "Full rescue insurance & O₂ checks",
+    ],
+    included: [
+      "Scenic flights Kathmandu–Lukla",
+      "Hand-picked luxury lodges",
+      "Private guide & porter team",
+      "All permits & national-park fees",
+      "Pre-trip briefing & gear check",
+      "Full rescue insurance & O₂ checks",
+    ],
+    itinerary: [
+      { day: "01–02", title: "Kathmandu & fly to Lukla", detail: "Arrive, brief, and take the scenic flight into the Khumbu." },
+      { day: "03–05", title: "Namche Bazaar", detail: "Climb to Namche and acclimatise with a day hike for the views." },
+      { day: "06–09", title: "Tengboche → Lobuche", detail: "The monastery, Dingboche and the high trail to Lobuche." },
+      { day: "10–11", title: "Base Camp & Kala Patthar", detail: "Reach Everest Base Camp; sunrise on Everest from Kala Patthar." },
+      { day: "12–14", title: "Descend & fly out", detail: "Retrace to Lukla, fly to Kathmandu, farewell dinner." },
     ],
   },
 ];
