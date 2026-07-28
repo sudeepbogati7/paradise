@@ -11,7 +11,15 @@ import { paradiseNav, type PNavItem } from "@/lib/paradise";
 /* ------------------------------------------------------------------ */
 /*  Desktop mega-menu (category rail on the left, link list on right)  */
 /* ------------------------------------------------------------------ */
-function MegaMenu({ item, open }: { item: PNavItem; open: boolean }) {
+function MegaMenu({
+  item,
+  open,
+  onNavigate,
+}: {
+  item: PNavItem;
+  open: boolean;
+  onNavigate: () => void;
+}) {
   const [cat, setCat] = useState(0);
   const categories = item.mega ?? [];
   const active = categories[cat];
@@ -35,6 +43,7 @@ function MegaMenu({ item, open }: { item: PNavItem; open: boolean }) {
                 key={c.label}
                 href={c.href}
                 onMouseEnter={() => setCat(i)}
+                onClick={onNavigate}
                 className="group/cat relative flex items-center justify-between gap-3 py-2.5 pl-4 pr-2 text-[0.86rem] transition-colors duration-200"
               >
                 {/* animated coral marker */}
@@ -70,6 +79,7 @@ function MegaMenu({ item, open }: { item: PNavItem; open: boolean }) {
               <Link
                 key={l.label}
                 href={l.href}
+                onClick={onNavigate}
                 className="group/link inline-flex items-center gap-2 py-2 text-[0.88rem] text-ink-soft transition-colors duration-200 hover:text-coral-dark"
               >
                 <span className="h-1 w-1 shrink-0 rounded-full bg-coral/0 transition-colors duration-200 group-hover/link:bg-coral" />
@@ -89,7 +99,15 @@ function MegaMenu({ item, open }: { item: PNavItem; open: boolean }) {
 /* ------------------------------------------------------------------ */
 /*  Desktop simple dropdown (Company / Guidance)                       */
 /* ------------------------------------------------------------------ */
-function Dropdown({ item, open }: { item: PNavItem; open: boolean }) {
+function Dropdown({
+  item,
+  open,
+  onNavigate,
+}: {
+  item: PNavItem;
+  open: boolean;
+  onNavigate: () => void;
+}) {
   return (
     <div
       className={`absolute left-1/2 top-full w-[17rem] -translate-x-1/2 pt-3 transition-opacity duration-200 ${
@@ -102,6 +120,7 @@ function Dropdown({ item, open }: { item: PNavItem; open: boolean }) {
           <Link
             key={child.label}
             href={child.href}
+            onClick={onNavigate}
             className="group/link flex items-center gap-2.5 py-2.5 pl-2 text-[0.88rem] font-medium text-ink-soft transition-colors duration-200 hover:text-coral-dark"
           >
             <span className="h-1 w-1 shrink-0 rounded-full bg-coral/0 transition-colors duration-200 group-hover/link:bg-coral" />
@@ -117,58 +136,66 @@ function Dropdown({ item, open }: { item: PNavItem; open: boolean }) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Desktop nav item — opens its panel on hover, closes after a short  */
-/*  delay so moving the cursor across the gap into the panel is safe.  */
+/*  Desktop nav item — panel opens on CLICK only (never on hover).     */
+/*  Items with a panel toggle it; a second click (or clicking away)    */
+/*  closes it. Items without a panel navigate normally.                */
 /* ------------------------------------------------------------------ */
-function NavItem({ item, solid }: { item: PNavItem; solid: boolean }) {
-  const [open, setOpen] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+function NavItem({
+  item,
+  solid,
+  open,
+  onToggle,
+  onClose,
+}: {
+  item: PNavItem;
+  solid: boolean;
+  open: boolean;
+  onToggle: () => void;
+  onClose: () => void;
+}) {
   const hasPanel = Boolean(item.mega || item.children);
 
-  const openNow = () => {
-    if (timer.current) clearTimeout(timer.current);
-    if (hasPanel) setOpen(true);
-  };
-  // small close delay bridges the visual gap between trigger and panel
-  const closeSoon = () => {
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setOpen(false), 140);
-  };
-
   return (
-    <div
-      className="static flex h-full items-center"
-      onMouseEnter={openNow}
-      onMouseLeave={closeSoon}
-    >
-      <Link
-        href={item.href}
-        onClick={() => setOpen(false)}
-        className={`group/nav relative inline-flex items-center gap-1 px-3.5 py-2 text-[0.8rem] font-bold uppercase tracking-[0.13em] transition-colors ${
-          solid
-            ? open
-              ? "text-coral-dark"
-              : "text-ink-soft hover:text-coral-dark"
-            : open
-              ? "text-coral-bright"
-              : "text-cream/90 hover:text-coral-bright"
-        }`}
-      >
-        {item.label}
-        {hasPanel && (
+    <div className="static flex h-full items-center">
+      {hasPanel ? (
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={onToggle}
+          className={`group/nav relative inline-flex items-center gap-1 px-3.5 py-2 text-[0.8rem] font-bold uppercase tracking-[0.13em] transition-colors ${
+            solid
+              ? open
+                ? "text-coral-dark"
+                : "text-ink-soft hover:text-coral-dark"
+              : open
+                ? "text-coral-bright"
+                : "text-cream/90 hover:text-coral-bright"
+          }`}
+        >
+          {item.label}
           <ChevronDown
             className={`h-3.5 w-3.5 opacity-50 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
           />
-        )}
-        {/* animated underline indicator */}
-        <span
-          className={`pointer-events-none absolute bottom-0 left-3.5 right-3.5 h-0.5 origin-center rounded-full bg-coral transition-transform duration-300 ease-out ${
-            open ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100"
+          <span
+            className={`pointer-events-none absolute bottom-0 left-3.5 right-3.5 h-0.5 origin-center rounded-full bg-coral transition-transform duration-300 ease-out ${
+              open ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100"
+            }`}
+          />
+        </button>
+      ) : (
+        <Link
+          href={item.href}
+          onClick={onClose}
+          className={`group/nav relative inline-flex items-center gap-1 px-3.5 py-2 text-[0.8rem] font-bold uppercase tracking-[0.13em] transition-colors ${
+            solid ? "text-ink-soft hover:text-coral-dark" : "text-cream/90 hover:text-coral-bright"
           }`}
-        />
-      </Link>
-      {item.mega && <MegaMenu item={item} open={open} />}
-      {item.children && <Dropdown item={item} open={open} />}
+        >
+          {item.label}
+          <span className="pointer-events-none absolute bottom-0 left-3.5 right-3.5 h-0.5 origin-center scale-x-0 rounded-full bg-coral transition-transform duration-300 ease-out group-hover/nav:scale-x-100" />
+        </Link>
+      )}
+      {item.mega && <MegaMenu item={item} open={open} onNavigate={onClose} />}
+      {item.children && <Dropdown item={item} open={open} onNavigate={onClose} />}
     </div>
   );
 }
@@ -187,6 +214,9 @@ export default function Navbar({ overDark = false }: { overDark?: boolean } = {}
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [openSub, setOpenSub] = useState<string | null>(null);
+  // Which desktop panel is open (by item label); null = none.
+  const [openNav, setOpenNav] = useState<string | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -194,6 +224,23 @@ export default function Navbar({ overDark = false }: { overDark?: boolean } = {}
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Close the open desktop panel on outside click / Escape.
+  useEffect(() => {
+    if (!openNav) return;
+    const onDoc = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setOpenNav(null);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenNav(null);
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [openNav]);
 
   // Close the mobile panel on navigation. We close it from the link click
   // handlers (below) rather than a pathname effect, which avoids a
@@ -204,11 +251,11 @@ export default function Navbar({ overDark = false }: { overDark?: boolean } = {}
   };
 
   // Transparent only when sitting over a dark hero at the very top; solid cream
-  // once scrolled, when the menu is open, or on any page without a dark hero.
-  const solid = scrolled || open || !overDark;
+  // once scrolled, when a menu is open, or on any page without a dark hero.
+  const solid = scrolled || open || Boolean(openNav) || !overDark;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
       {/* ---- Main bar ---- */}
       <div
         className={`transition-all duration-500 ${
@@ -225,7 +272,16 @@ export default function Navbar({ overDark = false }: { overDark?: boolean } = {}
           {/* Desktop nav */}
           <nav className="hidden items-center self-stretch lg:flex" aria-label="Primary">
             {paradiseNav.map((item) => (
-              <NavItem key={item.label} item={item} solid={solid} />
+              <NavItem
+                key={item.label}
+                item={item}
+                solid={solid}
+                open={openNav === item.label}
+                onToggle={() =>
+                  setOpenNav((v) => (v === item.label ? null : item.label))
+                }
+                onClose={() => setOpenNav(null)}
+              />
             ))}
           </nav>
 
@@ -233,18 +289,6 @@ export default function Navbar({ overDark = false }: { overDark?: boolean } = {}
             <div className="hidden md:block">
               <AccountMenu onDark={!solid} />
             </div>
-            {/* Plan-your-trip CTA (desktop) */}
-            <Link
-              href="/contact"
-              className={`group/cta hidden items-center gap-2 rounded-full px-5 py-2.5 text-[0.72rem] font-extrabold uppercase tracking-[0.14em] transition-all duration-300 lg:inline-flex ${
-                solid
-                  ? "bg-coral text-ink hover:bg-coral-dark hover:text-white"
-                  : "bg-cream/95 text-ink hover:bg-coral hover:text-white"
-              }`}
-            >
-              Plan your trip
-              <ChevronRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/cta:translate-x-0.5" />
-            </Link>
             {/* Hamburger */}
             <button
               type="button"

@@ -12,12 +12,22 @@ export const metadata: Metadata = {
   description: country.lead,
 };
 
+// Read the live DB on each request; never cache a stale/empty snapshot.
+export const revalidate = 0;
+
 export default async function NepalPage() {
-  const exps = await prisma.expedition.findMany({
-    where: { published: true },
-    orderBy: { priceUSD: "asc" },
-  });
-  
+  // Resilient read: if the DB is briefly unreachable or a migration is still
+  // propagating, fall back to an empty list rather than failing the build/page.
+  let exps: Awaited<ReturnType<typeof prisma.expedition.findMany>> = [];
+  try {
+    exps = await prisma.expedition.findMany({
+      where: { published: true },
+      orderBy: { priceUSD: "asc" },
+    });
+  } catch (e) {
+    console.error("[nepal] expedition query failed — using fallback:", e instanceof Error ? e.message : e);
+  }
+
   const dynamicCards: DynamicCard[] = exps.map(e => ({
     id: e.id,
     name: e.name,

@@ -7,6 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Reveal from "@/components/ui/Reveal";
 import { StarIcon, ShieldIcon } from "@/components/ui/icons";
+import BookingChooser from "@/components/booking/BookingChooser";
 import { getTour, tours } from "@/lib/tours";
 import { getAllTreks, getAllExpeditions } from "@/lib/expeditions";
 import { getJourneyPackagesByCountry } from "@/lib/journeyPackages";
@@ -153,6 +154,16 @@ export default async function TourPage({
   const heroImg = heroPhotos[slug] ?? photos.himalayas;
   const showcase = showcasePhotos[slug] ?? [photos.himalayas, photos.khumbu, photos.baseCamp, photos.nepal];
 
+  // Synthetic trip used by the uniform BookingChooser (bespoke → private enquiry).
+  const bookingTrip = {
+    slug: `tour-${tour.slug}`,
+    name: tour.name,
+    image: heroImg,
+    days: tour.meta.duration,
+    region: tour.kicker,
+    price: "On request",
+  };
+
   return (
     <>
       <Navbar overDark />
@@ -202,13 +213,13 @@ export default async function TourPage({
                 </div>
 
                 <div className="mt-10 flex flex-wrap gap-4">
-                  <Link
-                    href="/contact"
+                  <BookingChooser
+                    trip={bookingTrip}
+                    privateOnly
+                    noun="journey"
+                    label="Design this journey"
                     className="group inline-flex items-center gap-3 rounded-full bg-[#f07b1d] px-8 py-4 text-[0.75rem] font-extrabold uppercase tracking-[0.18em] text-white shadow-[0_14px_36px_rgba(240,123,29,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d4690f]"
-                  >
-                    Design this journey
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
+                  />
                   <a
                     href="#featured-trips"
                     className="rounded-full border border-white/30 px-8 py-4 text-[0.75rem] font-extrabold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-white/10 backdrop-blur-sm"
@@ -475,13 +486,13 @@ export default async function TourPage({
                 {tour.ctaNote}
               </p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-                <Link
-                  href="/contact"
+                <BookingChooser
+                  trip={bookingTrip}
+                  privateOnly
+                  noun="journey"
+                  label="Start the conversation"
                   className="group inline-flex items-center gap-3 rounded-full bg-[#f07b1d] px-9 py-4 text-[0.75rem] font-extrabold uppercase tracking-[0.18em] text-white shadow-[0_14px_36px_rgba(240,123,29,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d4690f]"
-                >
-                  Start the conversation
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
+                />
                 <Link
                   href="/tours"
                   className="rounded-full border border-white/30 px-9 py-4 text-[0.75rem] font-extrabold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-white/10"
