@@ -1,7 +1,31 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Calendar, Gauge, Star } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import CardGlow from "@/components/modern/CardGlow";
+
+/**
+ * Fact icon rendered from a /public SVG via CSS mask, so the illustration
+ * inherits the surrounding text colour (currentColor) exactly like the old
+ * lucide icons did — e.g. muted for facts, coral for the rating.
+ */
+function FactIcon({ src, className = "h-4 w-4" }: { src: string; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={`inline-block shrink-0 bg-current ${className}`}
+      style={{
+        maskImage: `url(${src})`,
+        WebkitMaskImage: `url(${src})`,
+        maskRepeat: "no-repeat",
+        WebkitMaskRepeat: "no-repeat",
+        maskPosition: "center",
+        WebkitMaskPosition: "center",
+        maskSize: "contain",
+        WebkitMaskSize: "contain",
+      }}
+    />
+  );
+}
 
 export type TrekCardData = {
   slug: string;
@@ -83,14 +107,14 @@ export default function TrekCard({
           <div className="mt-4 space-y-2 text-[0.8rem] font-semibold text-ink-soft">
             <div className="flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-4 w-4 text-muted" /> {c.days}
+                <FactIcon src="/short-treks.svg" className="h-4 w-4 text-muted" /> {c.days}
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Star className="h-4 w-4 fill-coral text-coral" /> 5.0
+              <span className="inline-flex items-center gap-1.5 text-coral">
+                <FactIcon src="/stats/reviews.svg" className="h-4 w-4" /> 5.0
               </span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Gauge className="h-4 w-4 shrink-0 text-muted" />
+              <FactIcon src="/experience.svg" className="h-4 w-4 text-muted" />
               <span className="truncate">{typeLabel} · {c.grade}</span>
             </div>
           </div>

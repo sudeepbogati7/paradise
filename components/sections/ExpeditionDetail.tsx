@@ -169,7 +169,12 @@ export default function ExpeditionDetail({
             </span>
           </div>
           <p className="eyebrow mt-8 text-cream/60">{data.region}</p>
-          <h1 className="display mt-3 max-w-4xl text-4xl uppercase leading-[0.92] sm:text-6xl lg:text-7xl">{data.name}</h1>
+          <div className="mt-3 flex max-w-5xl flex-wrap items-end gap-x-5 gap-y-3">
+            <h1 className="display text-4xl uppercase leading-[0.92] sm:text-6xl lg:text-7xl">{data.name}</h1>
+            <span className="mb-1 inline-flex items-center gap-2 rounded-full bg-coral px-5 py-2 text-lg font-extrabold text-ink shadow-[0_8px_24px_rgba(240,123,29,0.45)] sm:mb-2.5 sm:text-xl">
+              <MountainIcon className="h-5 w-5" /> {data.altitude}
+            </span>
+          </div>
           <p className="mt-4 max-w-2xl text-base text-cream/85 sm:text-lg">{data.tagline}.</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
             <span className="flex items-center gap-2"><Stars /> <span className="text-cream/70">{avgRating} · {reviewCount} reviews</span></span>
