@@ -1081,7 +1081,7 @@ export const nav: NavItem[] = [
       { label: "Trip guidance", href: "/guidance", icon: "shield", note: "Gear, permits & altitude" },
     ],
   },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /** Compact link set used in the footer columns. */
@@ -1093,7 +1093,7 @@ export const navLinks = [
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Guidance", href: "/guidance" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /** Site-wide contact / social config — swap these for the real ones. */

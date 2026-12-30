@@ -6,23 +6,16 @@ export const credentialsSchema = z.object({
   password: z.string().min(1, { message: "Enter your password." }),
 });
 
-/** Registration — stricter password rules. */
-export const registerSchema = z.object({
-  name: z.string().min(2, { message: "Name must be at least 2 characters." }).trim(),
-  email: z.string().email({ message: "Enter a valid email." }).trim(),
-  password: z
-    .string()
-    .min(8, { message: "Password must be at least 8 characters." })
-    .regex(/[a-zA-Z]/, { message: "Include at least one letter." })
-    .regex(/[0-9]/, { message: "Include at least one number." }),
-});
-
-/** Create-booking input (from the booking step). */
+/** Create-booking input (from the booking step). Guests book with contact details only. */
 export const bookingSchema = z.object({
   slug: z.string().min(1),
+  name: z.string().trim().min(2, { message: "Enter your full name." }).max(120),
+  email: z.string().trim().email({ message: "Enter a valid email address." }),
+  phone: z.string().trim().min(6, { message: "Enter a phone or WhatsApp number." }).max(40),
+  country: z.string().trim().min(2, { message: "Enter your country." }).max(80),
   travellers: z.coerce.number().int().min(1).max(10),
   departureDate: z.string().min(1, { message: "Pick a departure date." }),
-  note: z.string().max(500).optional(),
+  note: z.string().max(500, { message: "Please keep the note under 500 characters." }).optional(),
 });
 
 /** Profile update. */

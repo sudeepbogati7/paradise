@@ -64,23 +64,6 @@ export const paradiseNav: PNavItem[] = [
     href: "/nepal",
     mega: [
       {
-        label: "Trekking in Nepal",
-        href: "/treks",
-        links: [
-          { label: "Everest Base Camp Trek", href: "/treks?q=everest" },
-          { label: "Everest Base Camp with Helicopter Return", href: "/treks?q=everest" },
-          { label: "Annapurna Base Camp Trek", href: "/treks?q=annapurna" },
-          { label: "Annapurna Circuit Trek", href: "/treks?q=annapurna" },
-          { label: "Manaslu Circuit Trek", href: "/treks/manaslu-tsum" },
-          { label: "Manaslu & Tsum Valley Trek", href: "/treks/manaslu-tsum" },
-          { label: "Upper Mustang Trek", href: "/treks/upper-mustang" },
-          { label: "Kanchenjunga Base Camp Trek", href: "/treks/kanchenjunga" },
-          { label: "Upper Dolpo Trek", href: "/treks/dolpo" },
-          { label: "Nar & Phu Valley Trek", href: "/treks/nar-phu" },
-          { label: "All Nepal treks", href: "/treks" },
-        ],
-      },
-      {
         label: "Luxury Treks",
         href: "/journeys/luxury-treks",
         links: [
@@ -90,18 +73,6 @@ export const paradiseNav: PNavItem[] = [
           { label: "Everest Base Camp Luxury Trek", href: "/tours/luxury-travel" },
           { label: "Luxury EBC Trek with Helicopter Return", href: "/tours/helicopter-tours" },
           { label: "All luxury treks", href: "/journeys/luxury-treks" },
-        ],
-      },
-      {
-        label: "Cultural Tour & Sightseeing",
-        href: "/tours/cultural-tours",
-        links: [
-          { label: "Kathmandu Heritage Tour", href: "/tours/cultural-tours" },
-          { label: "Glimpse of Nepal", href: "/tours/cultural-tours" },
-          { label: "Kathmandu & Pokhara Unveiled", href: "/tours/cultural-tours" },
-          { label: "Nepal Heritage Tour", href: "/tours/cultural-tours" },
-          { label: "Upper Mustang Tiji Festival Tour", href: "/tours/cultural-tours" },
-          { label: "All cultural tours", href: "/tours/cultural-tours" },
         ],
       },
       {
@@ -125,25 +96,6 @@ export const paradiseNav: PNavItem[] = [
           { label: "All day trips", href: "/journeys/day-trips" },
         ],
       },
-      {
-        label: "Multi Country Tours",
-        href: "/journeys/multi-country",
-        links: [
-          { label: "Nepal & Tibet — 15 Days", href: "/journeys/multi-country" },
-          { label: "Nepal & Bhutan — 15 Days", href: "/journeys/multi-country" },
-          { label: "Nepal, Tibet & Bhutan — 20 Days", href: "/journeys/multi-country" },
-        ],
-      },
-      {
-        label: "Extend Your Trip",
-        href: "/journeys/extend-your-trip",
-        links: [
-          { label: "Chitwan Jungle Safari", href: "/tours/wildlife-safari" },
-          { label: "Bardia Jungle Safari", href: "/tours/wildlife-safari" },
-          { label: "Paragliding in Pokhara", href: "/journeys/extend-your-trip" },
-          { label: "Trishuli River Rafting", href: "/journeys/extend-your-trip" },
-        ],
-      },
     ],
   },
   {
@@ -160,47 +112,13 @@ export const paradiseNav: PNavItem[] = [
           { label: "Bhutan Multi Sports Tour — 11 Days", href: "/journeys/trip/bhutan-multi-sports-tour" },
         ],
       },
-      {
-        label: "Trekking in Bhutan",
-        href: "/bhutan",
-        links: [
-          { label: "Druk Path Trek — 8 Days", href: "/journeys/trip/druk-path-trek" },
-          { label: "Hidden Valley Trek — 11 Days", href: "/journeys/trip/hidden-valley-trek" },
-          { label: "Bhutan Multi Sports Tour — 11 Days", href: "/journeys/trip/bhutan-multi-sports-tour" },
-        ],
-      },
-      {
-        label: "Festival Tours",
-        href: "/bhutan",
-        links: [
-          { label: "Paro Tshechu Festival — 8 Days", href: "/journeys/trip/paro-tshechu-festival" },
-          { label: "All Bhutan journeys", href: "/bhutan" },
-        ],
-      },
     ],
   },
   {
     label: "Tibet",
     href: "/tibet",
-    mega: [
-      {
-        label: "Cultural Tour & Sightseeing",
-        href: "/tibet",
-        links: [
-          { label: "Lhasa Tour from Kathmandu — 10 Days", href: "/journeys/trip/lhasa-tour" },
-          { label: "Lhasa Overland Tour — 13 Days", href: "/journeys/trip/lhasa-overland-tour" },
-          { label: "Kathmandu to Lhasa Overland with EBC — 15 Days", href: "/journeys/trip/kathmandu-lhasa-overland-ebc" },
-          { label: "Kailash Mansarovar Yatra — 16 Days", href: "/journeys/trip/kailash-mansarovar-yatra" },
-        ],
-      },
-      {
-        label: "Everest & Trekking",
-        href: "/tibet",
-        links: [
-          { label: "Tibet Everest Base Camp Tour — 14 Days", href: "/journeys/trip/tibet-everest-base-camp" },
-          { label: "All Tibet journeys", href: "/tibet" },
-        ],
-      },
+    children: [
+      { label: "Tibet Everest Base Camp Tour", href: "/journeys/trip/tibet-everest-base-camp" },
     ],
   },
   {
@@ -431,8 +349,8 @@ export const hero = {
 
 /** Hero stat row — icon paths point to /public/stats. */
 export const heroStats: { value: string; label: string; icon: string }[] = [
-  { value: "500+", label: "Treks & Tours", icon: "/stats/trek-tours.png" },
-  { value: "10,000+", label: "Happy Travelers", icon: "/stats/happy-travellers.svg" },
+  { value: "50+", label: "Treks & Tours", icon: "/stats/trek-tours.png" },
+  { value: "1,000+", label: "Happy Travelers", icon: "/stats/happy-travellers.svg" },
   { value: "24/7", label: "Customer Support", icon: "/stats/support.svg" },
   { value: "100%", label: "Customizable Itineraries", icon: "/stats/custom-itenaries.svg" },
 ];
@@ -765,29 +683,6 @@ export const regionCards: RegionCard[] = [
     image: "/tibet.jpg",
     span: "std",
   },
-];
-
-/* ----------------------------------------------------------------- */
-/*  Activities we offer — five signature ways to travel.              */
-/* ----------------------------------------------------------------- */
-export type Activity = {
-  name: string;
-  note: string;
-  href: string;
-  image: string;
-  badge?: string;
-};
-
-// Mirrors the Nepal nav categories — each links to a real page. No repeats,
-// and only experiences we actually run.
-export const activities: Activity[] = [
-  { name: "Trekking in Nepal", note: "Legendary trails, luxury lodges", href: "/treks", image: photos.walking },
-  { name: "Luxury Treks", note: "The great trails, five-star comfort", href: "/journeys/luxury-treks", image: photos.accommodation },
-  { name: "Cultural Tour & Sightseeing", note: "UNESCO heritage journeys", href: "/tours/cultural-tours", image: photos.nepal },
-  { name: "Luxury Tours", note: "Private, tailor-made escapes", href: "/tours/luxury-travel", image: photos.himalayas },
-  { name: "Day Trips", note: "The Himalaya in a single day", href: "/journeys/day-trips", image: photos.khumbu },
-  { name: "Multi Country Tours", note: "Nepal · Tibet · Bhutan", href: "/journeys/multi-country", image: photos.demali },
-  { name: "Extend Your Trip", note: "Jungle, river & lakeside add-ons", href: "/journeys/extend-your-trip", image: photos.snowedIn },
 ];
 
 /* ----------------------------------------------------------------- */
@@ -1208,6 +1103,27 @@ export const paradiseTestimonials: PTestimonial[] = [
     meta: "Melbourne, AU · Manaslu in style",
     initials: "SL",
   },
+  {
+    quote:
+      "Their attention to detail was exceptional. Quick to answer questions prior to the trip, and nothing was ever too much trouble on the trail.",
+    name: "Stuart C.",
+    meta: "Everest Base Camp Trek",
+    initials: "SC",
+  },
+  {
+    quote:
+      "Completed the EBC + Gokyo trek with Paradise and it was a mindblowing experience. The immense patience, constant encouragement and support shown by the crew throughout the trip are the reasons we would return.",
+    name: "Yi Pei Tan",
+    meta: "EBC + Gokyo Lakes",
+    initials: "YT",
+  },
+  {
+    quote:
+      "My experience was nothing short of incredible. This was my first high altitude trek, and as a female solo traveller completing this trek in the shoulder season I felt completely safe.",
+    name: "Flo Nusselder",
+    meta: "Everest Base Camp Trek",
+    initials: "FN",
+  },
 ];
 
 /* ----------------------------------------------------------------- */
@@ -1259,22 +1175,15 @@ export const paradiseFaqs: PFaq[] = [
 ];
 
 /* ----------------------------------------------------------------- */
-/*  Newsletter + footer                                               */
+/*  Footer                                                            */
 /* ----------------------------------------------------------------- */
-export const newsletter = {
-  titlePlain: "Subscribe & Get ",
-  titleAccent: "10% Off",
-  blurb:
-    "Join 2,000+ travellers. Get exclusive deals, trek guides and Nepal travel inspiration.",
-};
-
 export const footerQuickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Our Team", href: "/about#our-team" },
   { label: "Gallery", href: "/gallery" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact Us", href: "/#contact" },
+  { label: "Contact Us", href: "/contact" },
   { label: "Privacy Policy", href: "/legal/privacy" },
   { label: "Terms & Conditions", href: "/legal/terms" },
   { label: "Refund Policy", href: "/legal/refund" },

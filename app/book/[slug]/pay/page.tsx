@@ -6,35 +6,34 @@ import AppFooter from "@/components/layout/AppFooter";
 import PaymentPanel from "@/components/booking/PaymentPanel";
 import BookingSummary from "@/components/booking/BookingSummary";
 import { ArrowIcon } from "@/components/ui/icons";
-import { requireUser } from "@/lib/auth";
+import { verifyBookingToken } from "@/lib/bookingAccess";
 import { getExpeditionBySlug } from "@/lib/expeditions";
 import { prisma } from "@/lib/prisma";
 import { stripeEnabled } from "@/lib/stripe";
 import { bankDetails } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Payment — Paradise Adventure" };
+export const metadata: Metadata = { title: "Payment — Paradise Adventure", robots: { index: false } };
 
 export default async function PayPage({
   params,
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ b?: string; canceled?: string }>;
+  searchParams: Promise<{ b?: string; t?: string; canceled?: string }>;
 }) {
   const { slug } = await params;
-  const { b: bookingId, canceled } = await searchParams;
-  const user = await requireUser(`/book/${slug}`);
+  const { b: bookingId, t: token, canceled } = await searchParams;
 
   const trip = await getExpeditionBySlug(slug);
   if (!trip) notFound();
 
-  // Booking must exist, belong to this user, and match the slug.
-  if (!bookingId) redirect(`/book/${slug}`);
+  // The signed link must be valid, and the booking must exist and match the slug.
+  if (!bookingId || !token || !verifyBookingToken(bookingId, token)) redirect(`/book/${slug}`);
   const booking = await prisma.booking.findUnique({
     where: { id: bookingId },
-    select: { id: true, userId: true, travellers: true, totalUSD: true, departureDate: true, expedition: { select: { slug: true } } },
+    select: { id: true, travellers: true, totalUSD: true, departureDate: true, expedition: { select: { slug: true } } },
   });
-  if (!booking || booking.userId !== user.id || booking.expedition.slug !== slug) {
+  if (!booking || booking.expedition.slug !== slug) {
     redirect(`/book/${slug}`);
   }
 
@@ -56,6 +55,7 @@ export default async function PayPage({
               <div className="order-2 lg:order-1">
                 <PaymentPanel
                   bookingId={booking.id}
+                  token={token}
                   slug={trip.slug}
                   total={booking.totalUSD}
                   stripeEnabled={stripeEnabled}

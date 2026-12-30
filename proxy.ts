@@ -6,48 +6,24 @@ import { authConfig } from "@/auth.config";
 // the session in the proxy. The full instance lives in auth.ts (Node runtime).
 const { auth } = NextAuth(authConfig);
 
-const PROTECTED = ["/account", "/book"];
-const ADMIN = "/admin";
-const AUTH_PAGES = ["/login", "/register"];
+// Only admins have accounts. /account holds the admin's own profile + password.
+const ADMIN_AREAS = ["/admin", "/account"];
 
 /**
  * Optimistic route gating (reads JWT only — no DB). The real authorization
- * checks still happen in each page / server action via lib/auth.ts.
+ * checks still happen in each page / server action via lib/auth.ts. Everything
+ * else, including /book, is open to guests.
  */
 export default auth((req) => {
   const { pathname } = req.nextUrl;
-  const session = req.auth;
-  const isLoggedIn = !!session?.user;
-  const isAdmin = session?.user?.role === "ADMIN";
 
   // The admin login page is the one /admin route that must stay open.
-  if (pathname === "/admin/login") {
-    return NextResponse.next();
-  }
+  if (pathname === "/admin/login") return NextResponse.next();
 
-  // Admin area — must be an admin. Unauthenticated/non-admins go to /admin/login.
-  if (pathname === ADMIN || pathname.startsWith(`${ADMIN}/`)) {
-    if (!isLoggedIn || !isAdmin) {
-      return NextResponse.redirect(new URL("/admin/login", req.nextUrl));
-    }
-    return NextResponse.next();
+  const gated = ADMIN_AREAS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  if (gated && req.auth?.user?.role !== "ADMIN") {
+    return NextResponse.redirect(new URL("/admin/login", req.nextUrl));
   }
-
-  // Protected user areas (/account, /book) — must be logged in.
-  if (PROTECTED.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
-    if (!isLoggedIn) {
-      const url = new URL("/login", req.nextUrl);
-      url.searchParams.set("callbackUrl", pathname);
-      return NextResponse.redirect(url);
-    }
-    return NextResponse.next();
-  }
-
-  // Already logged in → keep them out of login/register.
-  if (AUTH_PAGES.includes(pathname) && isLoggedIn) {
-    return NextResponse.redirect(new URL("/account", req.nextUrl));
-  }
-
   return NextResponse.next();
 });
 

@@ -4,9 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useSession } from "next-auth/react";
-import { CalendarCheck2, PencilLine, Check, X, Send, CreditCard, Mail, LogIn, Lock } from "lucide-react";
+import { CalendarCheck2, PencilLine, Check, X, Send, CreditCard, Mail } from "lucide-react";
 import { submitPrivateRequest, type RequestState } from "@/app/actions/request";
 
 type Trip = {
@@ -39,11 +37,6 @@ export default function BookingChooser({
   /** override the noun used in copy (e.g. "journey", "tour") */
   noun?: string;
 }) {
-  const { status } = useSession();
-  const isAuthed = status === "authenticated";
-  const pathname = usePathname();
-  const loginHref = `/login?callbackUrl=${encodeURIComponent(pathname || "/")}`;
-
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<"choose" | "private">(privateOnly ? "private" : "choose");
   const [mounted, setMounted] = useState(false);
@@ -83,52 +76,6 @@ export default function BookingChooser({
               <X className="h-4 w-4" />
             </button>
 
-            {/* ---- LOGIN GATE — must be signed in to book or enquire ---- */}
-            {!isAuthed ? (
-              <div className="py-6 text-center">
-                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-coral/15 text-coral">
-                  <Lock className="h-6 w-6" />
-                </span>
-                <h2 className="display mt-5 text-3xl text-ink">Sign in to continue</h2>
-                <p className="mx-auto mt-2 max-w-sm leading-relaxed text-ink-soft">
-                  Create a free account or log in to book <span className="font-semibold text-ink">{trip.name}</span> or send a private request. It keeps your bookings, dates and preferences in one place.
-                </p>
-
-                {/* trip context */}
-                <div className="mx-auto mt-6 flex max-w-sm items-center gap-4 rounded-2xl border border-line bg-cream-deep p-4 text-left">
-                  <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-cream">
-                    <Image src={trip.image} alt={trip.name} fill sizes="80px" className="object-cover" />
-                  </div>
-                  <div>
-                    <p className="display text-lg text-ink">{trip.name}</p>
-                    <p className="text-sm text-muted">{trip.days} · {trip.region}</p>
-                  </div>
-                </div>
-
-                <div className="mt-7 flex flex-col-reverse items-center justify-center gap-3 sm:flex-row">
-                  <button
-                    type="button"
-                    onClick={close}
-                    className="rounded-full border border-line px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-ink-soft transition-colors hover:border-ink hover:text-ink"
-                  >
-                    Cancel
-                  </button>
-                  <Link
-                    href={loginHref}
-                    className="inline-flex items-center justify-center gap-2.5 rounded-full bg-coral px-8 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-coral-dark"
-                  >
-                    <LogIn className="h-4 w-4" /> Log in to continue
-                  </Link>
-                </div>
-                <p className="mt-4 text-sm text-muted">
-                  New here?{" "}
-                  <Link href={`/register?callbackUrl=${encodeURIComponent(pathname || "/")}`} className="font-semibold text-[#c5621a] hover:underline">
-                    Create an account
-                  </Link>
-                </p>
-              </div>
-            ) : (
-            <>
             {/* ---- CHOOSE ---- */}
             {view === "choose" && (
               <>
@@ -312,8 +259,6 @@ export default function BookingChooser({
                   </form>
                 )}
               </>
-            )}
-            </>
             )}
           </div>
         </div>

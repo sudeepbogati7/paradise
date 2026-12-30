@@ -67,7 +67,7 @@ export default function ContactRow({ msg }: { msg: Msg }) {
       </div>
 
       {msg.message && (
-        <p className="mt-4 rounded-xl border border-line bg-cream-deep p-4 text-sm leading-relaxed text-ink-soft">{msg.message}</p>
+        <p className="mt-4 rounded-xl border border-line bg-cream-deep p-4 text-sm leading-relaxed whitespace-pre-line text-ink-soft">{msg.message}</p>
       )}
 
       <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">

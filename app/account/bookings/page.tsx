@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowIcon } from "@/components/ui/icons";
-import { requireUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import CancelBookingButton from "@/components/account/CancelBookingButton";
 import StatusPill from "@/components/ui/StatusPill";
@@ -9,7 +9,7 @@ import StatusPill from "@/components/ui/StatusPill";
 export const metadata = { title: "My bookings — Paradise Adventure" };
 
 export default async function BookingsPage() {
-  const user = await requireUser("/account/bookings");
+  const user = await requireAdmin();
 
   const bookings = await prisma.booking.findMany({
     where: { userId: user.id },

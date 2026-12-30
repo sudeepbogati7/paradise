@@ -3,13 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { sendMail, emailLayout, adminEmail } from "@/lib/mail";
+import { sendMail, emailLayout, adminEmail, escapeHtml } from "@/lib/mail";
 
 export type ContactState = { ok?: boolean; error?: string } | undefined;
 
 /**
- * Homepage "start a conversation" enquiry. Saves to the DB and emails the admin
- * (best-effort). Works whether or not the visitor is signed in.
+ * Contact-page enquiry (multi-step form). Saves to the DB and emails the admin
+ * (best-effort). No account needed.
  */
 export async function submitContact(_state: ContactState, formData: FormData): Promise<ContactState> {
   const name = String(formData.get("name") ?? "").trim();
@@ -17,7 +17,16 @@ export async function submitContact(_state: ContactState, formData: FormData): P
   const trek = String(formData.get("trek") ?? "").trim();
   const preferredMonth = String(formData.get("month") ?? "").trim();
   const groupSize = Math.max(1, parseInt(String(formData.get("group") ?? "1"), 10) || 1);
-  const message = String(formData.get("message") ?? "").trim();
+  const details: [string, string][] = [
+    ["Destination", "destination"],
+    ["Kind of trip", "style"],
+    ["Trip length", "duration"],
+    ["Budget per person", "budget"],
+    ["Phone / WhatsApp", "phone"],
+    ["Country", "country"],
+    ["Prefers contact by", "contactBy"],
+  ].map(([title, key]) => [title, String(formData.get(key) ?? "").trim().slice(0, 120) || "—"]);
+  const message = String(formData.get("message") ?? "").trim().slice(0, 2000);
 
   if (!name) return { error: "Please enter your name." };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Please enter a valid email address." };
@@ -39,7 +48,8 @@ export async function submitContact(_state: ContactState, formData: FormData): P
       trek: trek || null,
       preferredMonth: preferredMonth || null,
       groupSize,
-      message,
+      // Everything without its own column is kept readable at the top of the message.
+      message: [...details.map(([k, v]) => `${k}: ${v}`), ...(message ? ["", message] : [])].join("\n"),
       status: "NEW",
     },
   });
@@ -48,13 +58,14 @@ export async function submitContact(_state: ContactState, formData: FormData): P
   const rows = [
     ["Name", name],
     ["Email", email],
-    ["Expedition", trekLabel],
+    ["Trek", trekLabel],
+    ...details,
     ["Preferred month", preferredMonth || "Flexible"],
     ["Group size", String(groupSize)],
   ]
     .map(
       ([k, v]) =>
-        `<tr><td style="padding:4px 12px 4px 0;color:#6b7a85;font-size:13px">${k}</td><td style="padding:4px 0;font-size:13px"><strong>${v}</strong></td></tr>`,
+        `<tr><td style="padding:4px 12px 4px 0;color:#6b7a85;font-size:13px">${k}</td><td style="padding:4px 0;font-size:13px"><strong>${escapeHtml(v)}</strong></td></tr>`,
     )
     .join("");
 
@@ -65,7 +76,7 @@ export async function submitContact(_state: ContactState, formData: FormData): P
     html: emailLayout(
       "New contact enquiry",
       `<table style="border-collapse:collapse">${rows}</table>
-       ${message ? `<p style="margin-top:16px;font-size:13px;color:#43515c"><strong>Message</strong><br/>${message.replace(/\n/g, "<br/>")}</p>` : ""}
+       ${message ? `<p style="margin-top:16px;font-size:13px;color:#43515c"><strong>Message</strong><br/>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>` : ""}
        <p style="margin-top:16px;font-size:12px;color:#6b7a85">Manage this in the admin panel → Enquiries.</p>`,
     ),
   });

@@ -4,29 +4,28 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import AppFooter from "@/components/layout/AppFooter";
-import { requireUser } from "@/lib/auth";
+import { verifyBookingToken } from "@/lib/bookingAccess";
 import { prisma } from "@/lib/prisma";
 import { getStripe, stripeEnabled } from "@/lib/stripe";
 
-export const metadata: Metadata = { title: "Payment complete — Paradise Adventure" };
+export const metadata: Metadata = { title: "Payment complete — Paradise Adventure", robots: { index: false } };
 
 export default async function SuccessPage({
   params,
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ b?: string }>;
+  searchParams: Promise<{ b?: string; t?: string }>;
 }) {
   const { slug } = await params;
-  const { b: bookingId } = await searchParams;
-  const user = await requireUser(`/book/${slug}`);
-  if (!bookingId) redirect(`/book/${slug}`);
+  const { b: bookingId, t: token } = await searchParams;
+  if (!bookingId || !verifyBookingToken(bookingId, token)) redirect(`/book/${slug}`);
 
   const booking = await prisma.booking.findUnique({
     where: { id: bookingId },
-    select: { id: true, userId: true, status: true, stripeSessionId: true, totalUSD: true, expedition: { select: { name: true } } },
+    select: { id: true, status: true, stripeSessionId: true, totalUSD: true, expedition: { select: { name: true } } },
   });
-  if (!booking || booking.userId !== user.id) notFound();
+  if (!booking) notFound();
 
   // Fallback: if the webhook hasn't confirmed yet, verify the session directly
   // so the success page is accurate even without a configured webhook (local dev).
@@ -59,11 +58,11 @@ export default async function SuccessPage({
           <p className="mt-3 text-ink-soft">
             {paid
               ? `Your ${booking.expedition.name} booking is confirmed. A receipt is on its way to your email.`
-              : "We're confirming your payment — it'll show as confirmed in your account shortly."}
+              : "We're confirming your payment — our team will email you once it's confirmed."}
           </p>
           <div className="mt-8 flex items-center justify-center gap-5">
-            <Link href="/account/bookings" className="rounded-full bg-ink px-7 py-3.5 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-cream transition-colors hover:bg-coral hover:text-cream">
-              View my bookings
+            <Link href="/" className="rounded-full bg-ink px-7 py-3.5 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-cream transition-colors hover:bg-coral hover:text-cream">
+              Back to home
             </Link>
             <Link href={`/treks/${slug}`} className="text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-muted hover:text-ink">
               Back to the trip

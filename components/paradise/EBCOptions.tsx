@@ -21,8 +21,8 @@ export default function EBCOptions() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <Reveal variant="up" className="mx-auto mb-12 max-w-3xl text-center">
           <h2 className="display text-4xl text-ink sm:text-5xl">
-            Popular Luxury Trek{" "}
-            <span className="display-accent">options.</span>
+            Featured{" "}
+            <span className="display-accent">treks.</span>
           </h2>
           <p className="mt-4 text-[0.95rem] leading-relaxed text-ink-soft">
             Compare three signature ways to experience Everest, from the

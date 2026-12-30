@@ -7,8 +7,9 @@ import Footer from "@/components/layout/Footer";
 import Reveal from "@/components/ui/Reveal";
 import StatCounter from "@/components/ui/StatCounter";
 import WhyParadise from "@/components/paradise/WhyParadise";
+import TeamSection from "@/components/paradise/TeamSection";
 import Testimonials from "@/components/paradise/Testimonials";
-import { about, stats, photos, team, certifications } from "@/lib/data";
+import { about, stats, photos, certifications } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About — Paradise Adventure",
@@ -125,45 +126,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Team */}
-        <section id="our-team" className="paper scroll-mt-24 py-24 sm:py-32">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
-            <Reveal variant="up">
-              <p className="eyebrow eyebrow-lined text-coral-dark">Our Team</p>
-              <h2 className="display mt-5 max-w-3xl text-4xl text-ink sm:text-5xl">
-                The people who make it{" "}
-                <span className="display-accent">effortless.</span>
-              </h2>
-            </Reveal>
-            <div className="mt-12 grid max-w-4xl gap-8 sm:grid-cols-2">
-              {team.map((m, i) => (
-                <Reveal key={m.name} variant="up" delay={(i % 4) * 0.08}>
-                  <div className="group">
-                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-cream-deep">
-                      <Image
-                        src={m.img}
-                        alt={m.name}
-                        fill
-                        sizes="(max-width: 640px) 100vw, 45vw"
-                        className="object-cover grayscale transition-all duration-700 group-hover:scale-[1.04] group-hover:grayscale-0"
-                      />
-                      <span className="absolute left-4 top-4 rounded-full bg-dark/70 px-3 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-cream backdrop-blur">
-                        {m.tag}
-                      </span>
-                    </div>
-                    <h3 className="display mt-4 text-2xl text-ink">{m.name}</h3>
-                    <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-coral-dark">
-                      {m.role}
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                      {m.note}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
+        <TeamSection />
 
         {/* Certifications */}
         <section id="certifications" className="scroll-mt-24 bg-cream-deep py-24 sm:py-32">
@@ -226,7 +189,7 @@ export default function AboutPage() {
               </p>
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="group inline-flex items-center gap-3 rounded-full bg-coral px-9 py-4 text-[0.78rem] font-extrabold uppercase tracking-[0.18em] text-white shadow-[0_14px_36px_var(--orange-glow)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-coral-dark"
                 >
                   Start the conversation

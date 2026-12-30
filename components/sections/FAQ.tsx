@@ -101,7 +101,7 @@ export default function FAQ() {
 
               <p className="mt-6 text-sm text-ink-soft">
                 Still wondering about something?{" "}
-                <Link href="/#contact" className="font-semibold text-[#c5621a] hover:underline">
+                <Link href="/contact" className="font-semibold text-[#c5621a] hover:underline">
                   Drop us a line
                 </Link>{" "}
                 — we&apos;re trekkers, not a call centre.

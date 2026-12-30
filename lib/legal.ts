@@ -8,9 +8,13 @@
  *  jurisdiction where it markets (EU/UK/US) before relying on them.
  * ------------------------------------------------------------------ */
 
+import { cookieRows, privacy } from "./privacyPolicy";
+
+/** Text may use **double asterisks** for bold. */
 export type LegalBlock =
   | { type: "p"; text: string }
-  | { type: "list"; items: string[] };
+  | { type: "list"; items: string[] }
+  | { type: "table"; head: string[]; rows: string[][] };
 
 export type LegalSection = {
   id: string;
@@ -42,7 +46,7 @@ const terms: LegalDoc = {
   eyebrow: "Legal",
   summary:
     "The agreement between you and Paradise Adventure when you book a trek, climb or expedition with us.",
-  updated: "2026-07-01",
+  updated: "2026-12-30",
   sections: [
     {
       id: "about",
@@ -64,7 +68,7 @@ const terms: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "A booking is a request to join a Trip. It becomes a binding contract only once we have confirmed your place in writing (by email or through your account dashboard) and received the required deposit or full payment.",
+          text: "A booking is a request to join a Trip. It becomes a binding contract only once we have confirmed your place in writing (by email) and received the required deposit or full payment.",
         },
         {
           type: "list",
@@ -198,132 +202,6 @@ const terms: LegalDoc = {
 };
 
 /* ------------------------------------------------------------------ */
-/*  Privacy Policy                                                    */
-/* ------------------------------------------------------------------ */
-const privacy: LegalDoc = {
-  slug: "privacy",
-  title: "Privacy Policy",
-  eyebrow: "Legal",
-  summary:
-    "What personal data Paradise Adventure collects when you browse, register or book, and how we use, store and protect it.",
-  updated: "2026-07-01",
-  sections: [
-    {
-      id: "intro",
-      heading: "1. Introduction",
-      blocks: [
-        {
-          type: "p",
-          text: `${COMPANY} ("we", "us") respects your privacy. This policy explains what personal data we collect through this website and our booking process, why we collect it, how long we keep it and the choices you have. We are the data controller for the information described here.`,
-        },
-      ],
-    },
-    {
-      id: "collect",
-      heading: "2. Information we collect",
-      blocks: [
-        {
-          type: "list",
-          items: [
-            "Account data: your name, email address and a securely hashed password when you register. If you sign in with Google, we receive your name, email and profile picture from Google — never your Google password.",
-            "Booking data: the Trip you book, travel dates, party details, and information you volunteer such as dietary needs, medical notes and emergency contacts.",
-            "Payment data: when you pay by card, payment is processed by Stripe. We never see or store your full card number — we store only a payment reference and status. For bank transfers we store the proof-of-payment file you upload.",
-            "Technical data: IP address, browser type and pages visited, collected through cookies and similar technologies (see our Cookie Policy).",
-          ],
-        },
-      ],
-    },
-    {
-      id: "use",
-      heading: "3. How we use your data",
-      blocks: [
-        {
-          type: "list",
-          items: [
-            "To create and manage your account and let you sign in.",
-            "To take, confirm and administer your bookings and payments.",
-            "To keep you safe on Trips (medical, dietary and emergency-contact information is shared only with the guides who need it).",
-            "To respond to your enquiries and provide customer support.",
-            "To send you service messages about your bookings, and — only with your consent — our newsletter, which you can unsubscribe from at any time.",
-            "To meet our legal, accounting and safety obligations.",
-          ],
-        },
-      ],
-    },
-    {
-      id: "legal-basis",
-      heading: "4. Our legal basis",
-      blocks: [
-        {
-          type: "p",
-          text: "Where applicable law (such as the EU/UK GDPR) requires a legal basis, we rely on: performance of our contract with you (to deliver a booked Trip); your consent (for marketing and non-essential cookies); our legitimate interests (to run and secure our business); and compliance with legal obligations.",
-        },
-      ],
-    },
-    {
-      id: "sharing",
-      heading: "5. Who we share it with",
-      blocks: [
-        {
-          type: "p",
-          text: "We do not sell your personal data. We share it only with parties who help us deliver your Trip or run our service, under appropriate confidentiality and data-protection terms:",
-        },
-        {
-          type: "list",
-          items: [
-            "Stripe, for secure card payment processing.",
-            "Google, if you choose to sign in with Google.",
-            "Our in-country guides, porters and lodging, hotel and permit partners — limited to what is needed to run your Trip.",
-            "Hosting and infrastructure providers who store our data on our behalf.",
-            "Authorities, where we are legally required to disclose information.",
-          ],
-        },
-      ],
-    },
-    {
-      id: "retention",
-      heading: "6. How long we keep it",
-      blocks: [
-        {
-          type: "p",
-          text: "We keep your account data for as long as your account is active. We keep booking and payment records for as long as needed to run the Trip and then for the period required by tax and accounting law. When data is no longer needed we delete or anonymise it. You can ask us to delete your account at any time.",
-        },
-      ],
-    },
-    {
-      id: "rights",
-      heading: "7. Your rights",
-      blocks: [
-        {
-          type: "p",
-          text: "Depending on where you live, you may have the right to access the personal data we hold about you, to correct or delete it, to restrict or object to certain processing, to withdraw consent, and to data portability. To exercise any of these, email us — see below.",
-        },
-      ],
-    },
-    {
-      id: "security",
-      heading: "8. Security",
-      blocks: [
-        {
-          type: "p",
-          text: "We protect your data with measures appropriate to its sensitivity: passwords are stored only as salted hashes, connections are encrypted in transit, card details are handled entirely by Stripe, and access to booking data is limited to staff who need it. No system is perfectly secure, but we work to keep your information safe.",
-        },
-      ],
-    },
-    {
-      id: "contact",
-      heading: "9. Contact us",
-      blocks: [
-        {
-          type: "p",
-          text: `To exercise your rights or ask any privacy question, contact us at ${EMAIL} or ${COMPANY}, ${ADDRESS}. If you are in the EU/UK and we cannot resolve your concern, you may also complain to your local data-protection authority.`,
-        },
-      ],
-    },
-  ],
-};
-
-/* ------------------------------------------------------------------ */
 /*  Booking & Cancellation Policy                                     */
 /* ------------------------------------------------------------------ */
 const booking: LegalDoc = {
@@ -436,8 +314,8 @@ const cookies: LegalDoc = {
   title: "Cookie Policy",
   eyebrow: "Legal",
   summary:
-    "The small files we use to keep you signed in and to understand how the site is used.",
-  updated: "2026-07-01",
+    "The few essential cookies this website uses, and how to manage them.",
+  updated: "2026-12-30",
   sections: [
     {
       id: "what",
@@ -445,7 +323,7 @@ const cookies: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "Cookies are small text files stored on your device by your browser. We use them, and similar technologies, to make this website work and to understand how it is used.",
+          text: "Cookies are small text files stored on your device by your browser. We use only the essential ones needed to run this website securely. You do not need an account, or to accept optional cookies, to browse, enquire or book.",
         },
       ],
     },
@@ -454,12 +332,17 @@ const cookies: LegalDoc = {
       heading: "2. The cookies we use",
       blocks: [
         {
-          type: "list",
-          items: [
-            "Strictly necessary — session and authentication cookies that keep you securely signed in and protect against cross-site request forgery. The site cannot function without these, so they do not require consent.",
-            "Preference — remember choices such as your view settings, so the site behaves the way you expect.",
-            "Analytics — help us understand which pages are visited and how the site performs, so we can improve it. These are used only where you allow them.",
-          ],
+          type: "table",
+          head: ["Name", "Purpose", "Duration"],
+          rows: cookieRows,
+        },
+        {
+          type: "p",
+          text: "Names may start with a security prefix such as __Host- or __Secure-. These cookies are strictly necessary, so they do not require consent.",
+        },
+        {
+          type: "p",
+          text: "We do not use advertising, analytics or social media tracking cookies. If we introduce them, we will ask for your consent where the law requires it and update this policy first.",
         },
       ],
     },
@@ -469,7 +352,7 @@ const cookies: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "When you pay by card, Stripe may set cookies to process the payment securely and prevent fraud. If you sign in with Google, Google may set cookies as part of that sign-in. These are governed by Stripe's and Google's own privacy and cookie policies.",
+          text: "When you pay by card you are taken to Stripe's own checkout page, where Stripe may set cookies to process the payment securely and prevent fraud. Our contact page shows a map from OpenStreetMap, which receives your IP address when it loads. These services are governed by their own privacy and cookie policies.",
         },
       ],
     },
@@ -479,7 +362,7 @@ const cookies: LegalDoc = {
       blocks: [
         {
           type: "p",
-          text: "You can control and delete cookies through your browser settings, and set your browser to warn you or refuse cookies. Please note that blocking strictly necessary cookies will stop you from being able to sign in or complete a booking.",
+          text: "You can control and delete cookies through your browser settings, and set your browser to warn you or refuse cookies. You can still browse, enquire and book with our cookies blocked, but Stripe's card checkout may need its own cookies to work.",
         },
       ],
     },

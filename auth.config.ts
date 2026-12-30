@@ -8,10 +8,9 @@ import type { NextAuthConfig } from "next-auth";
  */
 export const authConfig = {
   pages: {
-    signIn: "/login",
+    signIn: "/admin/login",
   },
-  // Providers array is augmented in auth.ts. Google is edge-safe and lives here
-  // so the proxy knows about it; Credentials is appended in auth.ts.
+  // Credentials is appended in auth.ts (it needs the database and bcrypt).
   providers: [],
   callbacks: {
     // Persist id + role onto the token at sign-in, and keep name/image fresh

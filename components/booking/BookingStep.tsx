@@ -29,8 +29,8 @@ export default function BookingStep({
 
   return (
     <form action={formAction} className="rounded-2xl border border-line bg-cream p-6 sm:p-8">
-      <h2 className="display text-2xl text-ink">Trip details</h2>
-      <p className="mt-2 text-sm text-ink-soft">Choose your group size and a departure to reserve your spot.</p>
+      <h2 className="display text-2xl text-ink">Your details</h2>
+      <p className="mt-2 text-sm text-ink-soft">No account needed — we&apos;ll send your booking to this email.</p>
 
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="travellers" value={travellers} />
@@ -42,7 +42,27 @@ export default function BookingStep({
         </div>
       )}
 
-      <div className="mt-6 space-y-5">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <label className="block">
+          <span className={label}>Full name *</span>
+          <input name="name" required minLength={2} maxLength={120} autoComplete="name" defaultValue={state?.values?.name} className={field} placeholder="As on your passport" />
+        </label>
+        <label className="block">
+          <span className={label}>Email *</span>
+          <input name="email" type="email" required autoComplete="email" defaultValue={state?.values?.email} className={field} placeholder="you@email.com" />
+        </label>
+        <label className="block">
+          <span className={label}>Phone / WhatsApp *</span>
+          <input name="phone" type="tel" required minLength={6} maxLength={40} autoComplete="tel" defaultValue={state?.values?.phone} className={field} placeholder="+1 234 567 8900" />
+        </label>
+        <label className="block">
+          <span className={label}>Country *</span>
+          <input name="country" required minLength={2} maxLength={80} autoComplete="country-name" defaultValue={state?.values?.country} className={field} placeholder="Where you're travelling from" />
+        </label>
+      </div>
+
+      <h2 className="display mt-9 border-t border-line pt-7 text-2xl text-ink">Trip details</h2>
+      <div className="mt-5 space-y-5">
         {/* travellers stepper */}
         <div>
           <span className={label}>Travellers</span>
@@ -90,7 +110,7 @@ export default function BookingStep({
         {/* note */}
         <div>
           <span className={label}>Anything we should know? (optional)</span>
-          <textarea name="note" rows={3} className={`${field} resize-none`} placeholder="Dietary needs, experience, special requests…" />
+          <textarea name="note" rows={3} maxLength={500} defaultValue={state?.values?.note} className={`${field} resize-none`} placeholder="Dietary needs, experience, special requests…" />
         </div>
       </div>
 

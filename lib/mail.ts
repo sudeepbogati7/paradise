@@ -61,6 +61,11 @@ export async function sendMail({ to, subject, html, text, replyTo }: MailInput):
   }
 }
 
+/** Escape visitor-supplied text before placing it in an email's HTML. */
+export function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
 /** Minimal branded HTML wrapper for transactional emails. */
 export function emailLayout(title: string, bodyHtml: string): string {
   return `

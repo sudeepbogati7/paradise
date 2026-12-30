@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Star } from "lucide-react";
-import { requireUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { getUserReviewState } from "@/lib/reviews";
 
 export const metadata = { title: "My reviews — Paradise Adventure" };
@@ -21,7 +21,7 @@ const statusLabel: Record<string, string> = {
 const path = (_kind: string, slug: string) => `/treks/${slug}`;
 
 export default async function AccountReviews() {
-  const user = await requireUser("/account/reviews");
+  const user = await requireAdmin();
   const { mine, pending } = await getUserReviewState(user.id);
 
   return (
