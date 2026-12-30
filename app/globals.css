@@ -331,6 +331,10 @@ body {
     transform: translateX(-50%);
   }
 }
+@keyframes step-in {
+  from { opacity: 0; transform: translateX(16px); }
+}
+
 .marquee-track {
   animation: marquee 32s linear infinite;
 }

@@ -674,23 +674,9 @@ export default function ExpeditionDetail({
                   </p>
                 </div>
 
-                {/* review form — open to any signed-in user; prompt others to log in */}
-                {expeditionId && canReview ? (
+                {expeditionId && canReview && (
                   <div className="mt-6">
                     <ReviewForm expeditionId={expeditionId} alreadyReviewed={hasReviewed} />
-                  </div>
-                ) : (
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-cream-deep p-6">
-                    <div>
-                      <p className="display text-lg text-ink">Been on this {isPeak ? "climb" : "trek"}?</p>
-                      <p className="mt-1 text-sm text-ink-soft">Log in to share your experience — anyone with an account can review.</p>
-                    </div>
-                    <Link
-                      href={`/login?callbackUrl=${encodeURIComponent(`/treks/${data.slug}#reviews`)}`}
-                      className="shrink-0 rounded-full bg-ink px-7 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-cream transition-colors hover:bg-coral hover:text-ink"
-                    >
-                      Log in to review
-                    </Link>
                   </div>
                 )}
 

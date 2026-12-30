@@ -1,11 +1,11 @@
 /**
  * Seed the database from the static content in lib/data.ts.
  * Idempotent: upserts each expedition by slug and rebuilds its itinerary.
- * Also promotes ADMIN_EMAIL (if that user already exists) to ADMIN.
+ * Also ensures the ADMIN_EMAIL account exists with the ADMIN role.
  */
 import { PrismaClient, Kind } from "@prisma/client";
-import bcrypt from "bcryptjs";
 import { allExpeditions, notIncluded, departures, blogPosts, galleryPhotos, type Trek } from "../lib/data";
+import { ensureAdmin } from "./admin";
 
 // Target a specific database with SEED_DATABASE_URL (e.g. production), without
 // touching the app's DATABASE_URL. Falls back to DATABASE_URL for local dev.
@@ -108,30 +108,10 @@ async function main() {
     console.log(`Gallery already has ${galleryCount} images — skipping.`);
   }
 
-  // Seed a ready-to-use admin account. Credentials come from env, with
-  // demo defaults so the admin console works out of the box.
-  const adminEmail = (process.env.ADMIN_EMAIL ?? "admin@huxexped.com").toLowerCase();
-  const adminPassword = process.env.ADMIN_PASSWORD ?? "Admin@123";
-  const passwordHash = await bcrypt.hash(adminPassword, 10);
-
-  const existing = await prisma.user.findUnique({ where: { email: adminEmail } });
-  if (existing) {
-    // Promote to ADMIN; only (re)set the password if the account has none yet
-    // (don't clobber a real password the admin may have already set).
-    await prisma.user.update({
-      where: { email: adminEmail },
-      data: { role: "ADMIN", ...(existing.passwordHash ? {} : { passwordHash }) },
-    });
-    console.log(`Ensured ADMIN role for existing account ${adminEmail}.`);
-  } else {
-    await prisma.user.create({
-      data: { name: "Admin User", email: adminEmail, passwordHash, role: "ADMIN" },
-    });
-    console.log(`Created admin account.`);
-  }
-  console.log(`\n  Admin login → /admin/login`);
-  console.log(`  Email:    ${adminEmail}`);
-  console.log(`  Password: ${process.env.ADMIN_PASSWORD ? "(from ADMIN_PASSWORD env)" : adminPassword}\n`);
+  // Portal admin — credentials come from ADMIN_EMAIL / ADMIN_PASSWORD. Never
+  // overwrites an existing password (use `npm run db:seed:admin` for that).
+  if (process.env.ADMIN_PASSWORD) await ensureAdmin(prisma);
+  else console.log("ADMIN_PASSWORD not set — skipping the admin account.");
 
   console.log("Seed complete.");
 }

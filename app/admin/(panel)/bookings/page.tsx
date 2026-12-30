@@ -30,6 +30,7 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
       createdAt: true,
       paymentMethod: true,
       paymentProof: true,
+      note: true,
       user: { select: { name: true, email: true } },
       expedition: { select: { name: true, slug: true, kind: true } },
     },
@@ -92,6 +93,9 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
                   <td className="px-4 py-3 text-ink-soft">
                     <span className="block">{b.user.name ?? "—"}</span>
                     <span className="block text-[0.72rem] text-muted">{b.user.email}</span>
+                    {b.note && (
+                      <span className="mt-1 block max-w-[18rem] whitespace-pre-line text-[0.72rem] text-muted">{b.note}</span>
+                    )}
                   </td>
                   <td className="px-4 py-3 text-ink-soft">{b.departureDate}</td>
                   <td className="px-4 py-3 text-ink-soft">USD {b.totalUSD.toLocaleString("en-US")}</td>

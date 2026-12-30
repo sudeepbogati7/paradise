@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import Logo from "@/components/ui/Logo";
@@ -136,32 +136,41 @@ function Dropdown({
 }
 
 /* ------------------------------------------------------------------ */
-/*  Desktop nav item — panel opens on CLICK only (never on hover).     */
-/*  Items with a panel toggle it; a second click (or clicking away)    */
-/*  closes it. Items without a panel navigate normally.                */
+/*  Desktop nav item — the panel opens on hover (or keyboard focus);   */
+/*  clicking the label goes to the section's own page.                 */
 /* ------------------------------------------------------------------ */
 function NavItem({
   item,
   solid,
   open,
-  onToggle,
+  onOpen,
   onClose,
 }: {
   item: PNavItem;
   solid: boolean;
   open: boolean;
-  onToggle: () => void;
+  onOpen: () => void;
   onClose: () => void;
 }) {
   const hasPanel = Boolean(item.mega || item.children);
 
   return (
-    <div className="static flex h-full items-center">
+    <div
+      // Mega panels centre on the header; small dropdowns sit under their label.
+      className={`${item.children ? "relative" : "static"} flex h-full items-center`}
+      onMouseEnter={onOpen}
+      onMouseLeave={onClose}
+      onFocus={onOpen}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) onClose();
+      }}
+    >
       {hasPanel ? (
-        <button
-          type="button"
+        <Link
+          href={item.href}
+          aria-haspopup="true"
           aria-expanded={open}
-          onClick={onToggle}
+          onClick={onClose}
           className={`group/nav relative inline-flex items-center gap-1 px-3.5 py-2 text-[0.8rem] font-bold uppercase tracking-[0.13em] transition-colors ${
             solid
               ? open
@@ -181,7 +190,7 @@ function NavItem({
               open ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100"
             }`}
           />
-        </button>
+        </Link>
       ) : (
         <Link
           href={item.href}
@@ -203,7 +212,7 @@ function NavItem({
 /**
  * Paradise Adventure header (light theme):
  *  1. Top strip — social icons · centered PAN · Plan Your Trip
- *  2. Main bar — logo · mega-menu nav · Login (solid cream, soft shadow on scroll)
+ *  2. Main bar — logo · mega-menu nav · Plan your trip (solid cream, soft shadow on scroll)
  *  3. Mobile slide-down panel
  * `overDark` marks pages that render a dark hero directly behind the header
  * (e.g. the home page): there the bar starts transparent and turns solid on
@@ -216,7 +225,6 @@ export default function Navbar({ overDark = false }: { overDark?: boolean } = {}
   const [openSub, setOpenSub] = useState<string | null>(null);
   // Which desktop panel is open (by item label); null = none.
   const [openNav, setOpenNav] = useState<string | null>(null);
-  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -225,19 +233,12 @@ export default function Navbar({ overDark = false }: { overDark?: boolean } = {}
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the open desktop panel on outside click / Escape.
+  // Close the open desktop panel on Escape.
   useEffect(() => {
     if (!openNav) return;
-    const onDoc = (e: MouseEvent) => {
-      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
-        setOpenNav(null);
-      }
-    };
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenNav(null);
-    document.addEventListener("mousedown", onDoc);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("mousedown", onDoc);
       document.removeEventListener("keydown", onKey);
     };
   }, [openNav]);
@@ -255,7 +256,7 @@ export default function Navbar({ overDark = false }: { overDark?: boolean } = {}
   const solid = scrolled || open || Boolean(openNav) || !overDark;
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
+    <header className="fixed inset-x-0 top-0 z-50">
       {/* ---- Main bar ---- */}
       <div
         className={`transition-all duration-500 ${
@@ -277,9 +278,7 @@ export default function Navbar({ overDark = false }: { overDark?: boolean } = {}
                 item={item}
                 solid={solid}
                 open={openNav === item.label}
-                onToggle={() =>
-                  setOpenNav((v) => (v === item.label ? null : item.label))
-                }
+                onOpen={() => setOpenNav(item.label)}
                 onClose={() => setOpenNav(null)}
               />
             ))}

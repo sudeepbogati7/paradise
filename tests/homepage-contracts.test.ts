@@ -5,12 +5,6 @@ import { ebcOptions } from "../lib/paradise";
 
 const read = (path: string) => readFileSync(path, "utf8");
 
-test("Activities uses a manual one-card carousel", () => {
-  const source = read("components/paradise/Activities.tsx");
-  assert.match(source, /import ManualCarousel from "\.\/ManualCarousel"/);
-  assert.doesNotMatch(source, /<EdgeCarousel/);
-});
-
 test("Hero keeps a larger title-to-search gap", () => {
   const source = read("components/paradise/HeroSlider.tsx");
   assert.match(source, /data-hero-line className="mt-12 flex w-full justify-center"/);

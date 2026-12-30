@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/icons";
-import { requireUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import StatusPill from "@/components/ui/StatusPill";
 
 export const metadata = { title: "Your account — Paradise Adventure" };
 
 export default async function AccountOverview() {
-  const user = await requireUser("/account");
+  const user = await requireAdmin();
 
   const [total, confirmed, pending, recent] = await Promise.all([
     prisma.booking.count({ where: { userId: user.id } }),

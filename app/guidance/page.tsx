@@ -269,7 +269,7 @@ export default function GuidancePage() {
                   </p>
                 </div>
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="inline-flex shrink-0 items-center gap-3 rounded-full bg-coral px-8 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-coral-dark"
                 >
                   Get in touch

@@ -1,92 +1,20 @@
 "use server";
 
-import bcrypt from "bcryptjs";
 import { AuthError } from "next-auth";
 import { signIn, signOut } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { registerSchema, credentialsSchema } from "@/lib/validation";
+import { credentialsSchema } from "@/lib/validation";
 
 export type AuthState =
   | {
-      errors?: { name?: string[]; email?: string[]; password?: string[] };
+      errors?: { email?: string[]; password?: string[] };
       message?: string;
       // echoed back so the form re-populates after a failed submit
-      values?: { name?: string; email?: string };
+      values?: { email?: string };
     }
   | undefined;
 
-/** Register a new email/password user, then sign them in. */
-export async function register(_state: AuthState, formData: FormData): Promise<AuthState> {
-  const name = String(formData.get("name") ?? "");
-  const email = String(formData.get("email") ?? "");
-  const values = { name, email };
-
-  const parsed = registerSchema.safeParse({
-    name: formData.get("name"),
-    email: formData.get("email"),
-    password: formData.get("password"),
-  });
-
-  if (!parsed.success) {
-    return { errors: parsed.error.flatten().fieldErrors, values };
-  }
-
-  const existing = await prisma.user.findUnique({ where: { email: parsed.data.email } });
-  if (existing) {
-    return { errors: { email: ["An account with this email already exists."] }, values };
-  }
-
-  const passwordHash = await bcrypt.hash(parsed.data.password, 10);
-
-  // Promote the configured admin email on creation.
-  const isAdmin =
-    !!process.env.ADMIN_EMAIL && parsed.data.email.toLowerCase() === process.env.ADMIN_EMAIL.toLowerCase();
-
-  await prisma.user.create({
-    data: { name: parsed.data.name, email: parsed.data.email, passwordHash, role: isAdmin ? "ADMIN" : "USER" },
-  });
-
-  // signIn throws a NEXT_REDIRECT error on success — let it propagate. Only
-  // surface genuine auth failures.
-  try {
-    await signIn("credentials", { email: parsed.data.email, password: parsed.data.password, redirectTo: "/account" });
-  } catch (error) {
-    if (error instanceof AuthError) {
-      return { message: "Account created, but sign-in failed. Please log in.", values };
-    }
-    throw error;
-  }
-  return undefined;
-}
-
-/** Authenticate an existing email/password user. */
-export async function authenticate(_state: AuthState, formData: FormData): Promise<AuthState> {
-  const email = String(formData.get("email") ?? "");
-  const values = { email };
-
-  const parsed = credentialsSchema.safeParse({
-    email: formData.get("email"),
-    password: formData.get("password"),
-  });
-
-  if (!parsed.success) {
-    return { errors: parsed.error.flatten().fieldErrors, values };
-  }
-
-  const callbackUrl = (formData.get("callbackUrl") as string) || "/account";
-
-  try {
-    await signIn("credentials", { ...parsed.data, redirectTo: callbackUrl });
-  } catch (error) {
-    if (error instanceof AuthError) {
-      return { message: "Invalid email or password.", values };
-    }
-    throw error;
-  }
-  return undefined;
-}
-
-/** Authenticate, but only allow ADMINs through (dedicated /admin/login). */
+/** Sign in at /admin/login. Only ADMINs have access. */
 export async function authenticateAdmin(_state: AuthState, formData: FormData): Promise<AuthState> {
   const email = String(formData.get("email") ?? "");
   const values = { email };

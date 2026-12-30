@@ -5,7 +5,77 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Reveal from "@/components/ui/Reveal";
 import { ShieldIcon, ArrowIcon } from "@/components/ui/icons";
-import { legalDocs, getLegalDoc } from "@/lib/legal";
+import { legalDocs, getLegalDoc, type LegalBlock } from "@/lib/legal";
+
+/** Renders **bold** runs inside legal text. */
+function RichText({ text }: { text: string }) {
+  return text.split("**").map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className="font-semibold text-ink">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
+
+function Block({ block: b }: { block: LegalBlock }) {
+  if (b.type === "p") {
+    return (
+      <p className="leading-relaxed text-ink-soft">
+        <RichText text={b.text} />
+      </p>
+    );
+  }
+  if (b.type === "list") {
+    return (
+      <ul className="space-y-3">
+        {b.items.map((item) => (
+          <li key={item} className="flex items-start gap-3 text-ink-soft">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-coral" />
+            <span className="leading-relaxed">
+              <RichText text={item} />
+            </span>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  const wide = b.head.length > 2;
+  return (
+    <div tabIndex={wide ? 0 : undefined} className="overflow-x-auto rounded-2xl border border-line bg-white">
+      <table className={`w-full text-left text-sm leading-relaxed ${wide ? "min-w-[38rem]" : ""}`}>
+        <thead className="bg-cream-deep text-ink">
+          <tr>
+            {b.head.map((h) => (
+              <th key={h} scope="col" className="px-4 py-3 font-semibold">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {b.rows.map((row) => (
+            <tr key={row[0]} className="border-t border-line align-top">
+              {row.map((cell, i) =>
+                i === 0 ? (
+                  <th key={i} scope="row" className="px-4 py-3 font-semibold text-ink">
+                    {cell}
+                  </th>
+                ) : (
+                  <td key={i} className="px-4 py-3 text-ink-soft [overflow-wrap:anywhere]">
+                    {cell}
+                  </td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export function generateStaticParams() {
   return legalDocs.map((d) => ({ slug: d.slug }));
@@ -80,7 +150,7 @@ export default async function LegalPage({
             </aside>
 
             {/* document body */}
-            <article className="max-w-3xl">
+            <article className="min-w-0 max-w-3xl">
               {doc.sections.map((s) => (
                 <section
                   key={s.id}
@@ -90,22 +160,9 @@ export default async function LegalPage({
                   <Reveal variant="up">
                     <h2 className="display text-2xl text-ink sm:text-3xl">{s.heading}</h2>
                     <div className="mt-5 space-y-4">
-                      {s.blocks.map((b, i) =>
-                        b.type === "p" ? (
-                          <p key={i} className="leading-relaxed text-ink-soft">
-                            {b.text}
-                          </p>
-                        ) : (
-                          <ul key={i} className="space-y-3">
-                            {b.items.map((item) => (
-                              <li key={item} className="flex items-start gap-3 text-ink-soft">
-                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-coral" />
-                                <span className="leading-relaxed">{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        ),
-                      )}
+                      {s.blocks.map((b, i) => (
+                        <Block key={i} block={b} />
+                      ))}
                     </div>
                   </Reveal>
                 </section>

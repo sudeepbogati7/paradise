@@ -11,16 +11,7 @@ export async function getSession() {
   return auth();
 }
 
-/** Require a signed-in user; redirect to /login otherwise. Returns the user. */
-export async function requireUser(callbackUrl?: string) {
-  const session = await auth();
-  if (!session?.user) {
-    redirect(callbackUrl ? `/login?callbackUrl=${encodeURIComponent(callbackUrl)}` : "/login");
-  }
-  return session.user;
-}
-
-/** Require an ADMIN; send guests and non-admins to the dedicated admin login. */
+/** Require an ADMIN; send everyone else to the admin login. Returns the user. */
 export async function requireAdmin() {
   const session = await auth();
   if (!session?.user || session.user.role !== "ADMIN") redirect("/admin/login");

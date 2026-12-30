@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
-import { auth } from "@/auth";
+import { randomUUID } from "crypto";
+import { verifyBookingToken } from "@/lib/bookingAccess";
+import { prisma } from "@/lib/prisma";
 
 const MAX_BYTES = 8 * 1024 * 1024; // 8 MB
 const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif", "application/pdf"]);
@@ -15,14 +17,19 @@ const EXT: Record<string, string> = {
 };
 
 /**
- * Authenticated user upload — used for bank-transfer payment proofs. Any
- * signed-in user may upload; files land in public/uploads/proofs/.
+ * Payment-proof upload for bank transfers. Requires a booking's signed link
+ * (`?b=&t=`) with payment outstanding; files land in public/uploads/proofs/.
  * (Read-only serverless hosts won't persist this — swap for cloud storage.)
  */
 export async function POST(req: Request) {
-  const session = await auth();
-  if (!session?.user) {
-    return NextResponse.json({ error: "You must be signed in." }, { status: 401 });
+  const params = new URL(req.url).searchParams;
+  const bookingId = params.get("b");
+  if (!bookingId || !verifyBookingToken(bookingId, params.get("t"))) {
+    return NextResponse.json({ error: "Booking not found." }, { status: 401 });
+  }
+  const booking = await prisma.booking.findUnique({ where: { id: bookingId }, select: { status: true } });
+  if (!booking || booking.status === "CONFIRMED" || booking.status === "CANCELLED") {
+    return NextResponse.json({ error: "This booking isn't awaiting payment." }, { status: 400 });
   }
 
   const form = await req.formData();
@@ -38,16 +45,8 @@ export async function POST(req: Request) {
   }
 
   const bytes = Buffer.from(await file.arrayBuffer());
-  const ext = EXT[file.type];
-  const base =
-    (file.name || "proof")
-      .replace(/\.[^.]+$/, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 32) || "proof";
-  // scope the filename to the user so proofs don't collide
-  const filename = `${session.user.id.slice(0, 8)}-${base}-${file.size}.${ext}`;
+  // Proofs sit in a public folder, so the name must not be guessable.
+  const filename = `${randomUUID()}.${EXT[file.type]}`;
 
   const dir = path.join(process.cwd(), "public", "uploads", "proofs");
   await mkdir(dir, { recursive: true });

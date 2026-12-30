@@ -7,9 +7,8 @@ import { ChevronDown } from "@/components/ui/icons";
 
 /**
  * Session-aware account control for the desktop navbar.
- * - Logged out: a "Login" pill.
- * - Logged in: an avatar/name button opening a dropdown (account, bookings,
- *   admin if ADMIN, log out).
+ * - Visitors: a "Plan your trip" pill (booking needs no account).
+ * - Admin: an avatar/name button opening a dropdown (panel, account, log out).
  * `onDark` matches the navbar's transparent-over-hero styling.
  */
 export default function AccountMenu({ onDark }: { onDark: boolean }) {
@@ -25,19 +24,19 @@ export default function AccountMenu({ onDark }: { onDark: boolean }) {
     return () => document.removeEventListener("mousedown", onClick);
   }, []);
 
-  const loginPill = (
+  const planPill = (
     <Link
-      href="/login"
+      href="/contact"
       className={`rounded-full px-5 py-2.5 text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition-colors ${
         onDark ? "bg-cream text-ink hover:bg-coral hover:text-ink" : "bg-ink text-cream hover:bg-coral hover:text-ink"
       }`}
     >
-      Login
+      Plan your trip
     </Link>
   );
 
-  // While loading, keep layout stable by showing the login pill.
-  if (status !== "authenticated" || !session?.user) return loginPill;
+  // While loading, keep layout stable by showing the visitor pill.
+  if (status !== "authenticated" || session?.user?.role !== "ADMIN") return planPill;
 
   const user = session.user;
   const initials = (user.name || user.email || "?")
@@ -46,7 +45,6 @@ export default function AccountMenu({ onDark }: { onDark: boolean }) {
     .slice(0, 2)
     .join("")
     .toUpperCase();
-  const isAdmin = user.role === "ADMIN";
 
   return (
     <div ref={ref} className="relative">
@@ -77,17 +75,12 @@ export default function AccountMenu({ onDark }: { onDark: boolean }) {
             <p className="truncate text-[0.74rem] text-cream/50">{user.email}</p>
           </div>
           <nav className="mt-1.5 grid gap-0.5">
+            <Link href="/admin" onClick={() => setOpen(false)} className="rounded-xl px-3 py-2 text-sm font-semibold text-[#a8cc35] transition-colors hover:bg-white/[0.07]">
+              Admin panel
+            </Link>
             <Link href="/account" onClick={() => setOpen(false)} className="rounded-xl px-3 py-2 text-sm font-semibold text-cream transition-colors hover:bg-white/[0.07] hover:text-[#a8cc35]">
               My account
             </Link>
-            <Link href="/account/bookings" onClick={() => setOpen(false)} className="rounded-xl px-3 py-2 text-sm font-semibold text-cream transition-colors hover:bg-white/[0.07] hover:text-[#a8cc35]">
-              My bookings
-            </Link>
-            {isAdmin && (
-              <Link href="/admin" onClick={() => setOpen(false)} className="rounded-xl px-3 py-2 text-sm font-semibold text-[#a8cc35] transition-colors hover:bg-white/[0.07]">
-                Admin panel
-              </Link>
-            )}
           </nav>
           <div className="mt-1.5 border-t border-white/10 pt-1.5">
             <button

@@ -1,32 +1,13 @@
-"use client";
-
-import { useActionState, useState } from "react";
-import { ArrowRight, ChevronDown, Mail, MapPin, Phone, Send } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import { paradise } from "@/lib/paradise";
-import { useExpeditions } from "@/lib/useExpeditions";
-import { submitContact, type ContactState } from "@/app/actions/contact";
-
-const MONTHS = ["Flexible", "March", "April", "May", "September", "October", "November"];
-
-const field =
-  "w-full rounded-xl border border-line bg-cream-deep px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-ink";
-
-const label =
-  "mb-1.5 block text-[0.66rem] font-extrabold uppercase tracking-[0.18em] text-ink-soft";
+import ContactForm from "./ContactForm";
 
 /**
  * Contact — the concierge band: pitch + direct lines on the left,
- * enquiry form (server action) on the right, over a faded ridge photo.
+ * the multi-step enquiry form on the right.
  */
 export default function ContactSection() {
-  const treks = useExpeditions().filter((e) => e.kind !== "peak");
-  const [state, action, pending] = useActionState<ContactState, FormData>(submitContact, undefined);
-  // "sent" is derived from the action result; `dismissed` lets the user send
-  // another enquiry without an effect (avoids set-state-in-effect).
-  const [dismissed, setDismissed] = useState(false);
-  const sent = Boolean(state?.ok) && !dismissed;
-
   return (
     <section id="contact" className="bg-cream py-20 sm:py-28">
       <div className="mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-24">
@@ -93,95 +74,7 @@ export default function ContactSection() {
         {/* Enquiry form */}
         <Reveal variant="up" delay={0.1}>
           <div className="rounded-3xl bg-white p-6 shadow-xl ring-1 ring-line sm:p-9">
-            {sent ? (
-              <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
-                <span className="grid h-16 w-16 place-items-center rounded-full bg-coral text-white">
-                  <Send className="h-6 w-6" />
-                </span>
-                <h3 className="display mt-6 text-3xl text-ink">
-                  Consider it <span className="display-accent">received.</span>
-                </h3>
-                <p className="mt-3 max-w-xs text-ink-soft">
-                  Thank you — a travel designer will reply personally, usually
-                  within a day.
-                </p>
-                <button
-                  onClick={() => setDismissed(true)}
-                  className="mt-8 text-[0.7rem] font-extrabold uppercase tracking-[0.18em] text-coral-bright"
-                >
-                  Send another enquiry
-                </button>
-              </div>
-            ) : (
-              <form action={action} className="space-y-4">
-                {state?.error && (
-                  <div className="rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-200">
-                    {state.error}
-                  </div>
-                )}
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="block">
-                    <span className={label}>Name</span>
-                    <input name="name" required className={field} placeholder="Your name" autoComplete="name" />
-                  </label>
-                  <label className="block">
-                    <span className={label}>Email</span>
-                    <input name="email" required type="email" className={field} placeholder="you@email.com" autoComplete="email" />
-                  </label>
-                </div>
-
-                <label className="block">
-                  <span className={label}>Journey</span>
-                  <div className="relative">
-                    <select name="trek" defaultValue="" className={`${field} appearance-none pr-10 [&>option]:text-ink`}>
-                      <option value="">Not sure yet / tailor-made</option>
-                      {treks.map((t) => (
-                        <option key={t.slug} value={t.slug}>{t.name}</option>
-                      ))}
-                      <option value="tours">A tour or private journey</option>
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-                  </div>
-                </label>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="block">
-                    <span className={label}>Preferred month</span>
-                    <div className="relative">
-                      <select name="month" defaultValue="Flexible" className={`${field} appearance-none pr-10 [&>option]:text-ink`}>
-                        {MONTHS.map((m) => <option key={m}>{m}</option>)}
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-                    </div>
-                  </label>
-                  <label className="block">
-                    <span className={label}>Group size</span>
-                    <input name="group" type="number" min={1} max={16} defaultValue={2} className={field} />
-                  </label>
-                </div>
-
-                <label className="block">
-                  <span className={label}>Your dream, in a few lines</span>
-                  <textarea
-                    name="message"
-                    rows={4}
-                    className={`${field} resize-none`}
-                    placeholder="Dates, occasions, must-sees — anything that helps us design it right."
-                  />
-                </label>
-
-                <button
-                  type="submit"
-                  disabled={pending}
-                  className="group mt-2 inline-flex w-full items-center justify-center gap-3 rounded-full bg-coral px-8 py-4 text-[0.78rem] font-extrabold uppercase tracking-[0.18em] text-white shadow-[0_14px_36px_var(--orange-glow)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-coral-dark disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {pending ? "Sending…" : "Start the conversation"}
-                  {!pending && (
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  )}
-                </button>
-              </form>
-            )}
+            <ContactForm />
           </div>
         </Reveal>
       </div>

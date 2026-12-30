@@ -6,11 +6,10 @@ import AppFooter from "@/components/layout/AppFooter";
 import BookingStep from "@/components/booking/BookingStep";
 import BookingSummary from "@/components/booking/BookingSummary";
 import { ArrowIcon } from "@/components/ui/icons";
-import { requireUser } from "@/lib/auth";
 import { getExpeditionBySlug, getAllExpeditionSlugs } from "@/lib/expeditions";
 import { departures } from "@/lib/data";
 
-export const dynamic = "force-dynamic"; // auth-gated + DB-driven
+export const dynamic = "force-dynamic"; // DB-driven
 
 export async function generateStaticParams() {
   const slugs = await getAllExpeditionSlugs();
@@ -36,9 +35,6 @@ export default async function BookPage({
   const trip = await getExpeditionBySlug(slug);
   if (!trip) notFound();
 
-  // Real auth gate (proxy is optimistic only).
-  await requireUser(`/book/${slug}`);
-
   const price = trip.priceUSD;
   const detailHref = `/treks/${trip.slug}`;
   const dates = departures(trip.slug);
@@ -54,7 +50,7 @@ export default async function BookPage({
             </Link>
             <h1 className="display mt-5 text-4xl text-ink sm:text-5xl">Secure your spot</h1>
             <p className="mt-3 max-w-xl text-ink-soft">
-              Reserve {trip.name} — pick your group size and departure, then confirm with payment.
+              Reserve {trip.name} — add your details, pick a departure, then confirm with payment. No account needed.
             </p>
 
             <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_420px] lg:gap-12">

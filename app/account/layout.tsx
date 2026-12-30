@@ -1,10 +1,10 @@
 import Navbar from "@/components/layout/Navbar";
 import AppFooter from "@/components/layout/AppFooter";
 import AccountNav from "@/components/account/AccountNav";
-import { requireUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 
 export default async function AccountLayout({ children }: { children: React.ReactNode }) {
-  const user = await requireUser("/account");
+  const user = await requireAdmin();
 
   return (
     <div className="flex min-h-screen flex-col">

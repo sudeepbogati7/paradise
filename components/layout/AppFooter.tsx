@@ -8,7 +8,7 @@ export default function AppFooter() {
         <span>© {new Date().getFullYear()} Paradise Adventure</span>
         <div className="flex items-center gap-5">
           <Link href="/" className="transition-colors hover:text-ink">Back to site</Link>
-          <Link href="/#contact" className="transition-colors hover:text-ink">Support</Link>
+          <Link href="/contact" className="transition-colors hover:text-ink">Support</Link>
         </div>
       </div>
     </footer>

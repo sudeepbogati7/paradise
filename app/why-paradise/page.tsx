@@ -169,7 +169,7 @@ export default function WhyParadisePage() {
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <Link
-                href="/#contact"
+                href="/contact"
                 className="group inline-flex items-center gap-2.5 rounded-full bg-coral px-8 py-4 text-[0.72rem] font-extrabold uppercase tracking-[0.18em] text-white shadow-[0_14px_36px_var(--orange-glow)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-coral-dark"
               >
                 Start the conversation

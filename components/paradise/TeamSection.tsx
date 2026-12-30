@@ -9,7 +9,7 @@ import { team } from "@/lib/data";
  */
 export default function TeamSection() {
   return (
-    <section id="team" className="bg-cream py-24 sm:py-28">
+    <section id="our-team" className="scroll-mt-24 bg-cream py-24 sm:py-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <Reveal variant="up" className="mx-auto mb-16 max-w-2xl text-center">
           <p className="eyebrow text-coral-dark">The people behind it</p>

@@ -17,6 +17,7 @@ type Bank = {
 
 export default function PaymentPanel({
   bookingId,
+  token,
   slug,
   total,
   stripeEnabled,
@@ -24,6 +25,7 @@ export default function PaymentPanel({
   canceled,
 }: {
   bookingId: string;
+  token: string;
   slug: string;
   total: number;
   stripeEnabled: boolean;
@@ -63,9 +65,9 @@ export default function PaymentPanel({
 
       <div className="mt-6">
         {method === "stripe" ? (
-          <StripePay bookingId={bookingId} total={total} enabled={stripeEnabled} onSwitch={() => setMethod("bank")} />
+          <StripePay bookingId={bookingId} token={token} total={total} enabled={stripeEnabled} onSwitch={() => setMethod("bank")} />
         ) : (
-          <BankPay bookingId={bookingId} slug={slug} bank={bank} />
+          <BankPay bookingId={bookingId} token={token} slug={slug} bank={bank} />
         )}
       </div>
     </div>
@@ -102,7 +104,7 @@ function MethodTab({
   );
 }
 
-function StripePay({ bookingId, total, enabled, onSwitch }: { bookingId: string; total: number; enabled: boolean; onSwitch: () => void }) {
+function StripePay({ bookingId, token, total, enabled, onSwitch }: { bookingId: string; token: string; total: number; enabled: boolean; onSwitch: () => void }) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState("");
 
@@ -129,7 +131,7 @@ function StripePay({ bookingId, total, enabled, onSwitch }: { bookingId: string;
         onClick={() =>
           startTransition(async () => {
             setError("");
-            const res = await startStripeCheckout(bookingId);
+            const res = await startStripeCheckout(bookingId, token);
             if (res?.error) setError(res.error);
           })
         }
@@ -142,7 +144,7 @@ function StripePay({ bookingId, total, enabled, onSwitch }: { bookingId: string;
   );
 }
 
-function BankPay({ bookingId, slug, bank }: { bookingId: string; slug: string; bank: Bank }) {
+function BankPay({ bookingId, token, slug, bank }: { bookingId: string; token: string; slug: string; bank: Bank }) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
@@ -172,7 +174,7 @@ function BankPay({ bookingId, slug, bank }: { bookingId: string; slug: string; b
         </span>
         <h3 className="display mt-4 text-2xl text-ink">Proof submitted</h3>
         <p className="mt-2 text-sm text-ink-soft">
-          We&apos;ve received your transfer proof. Our team will verify it and confirm your booking — you&apos;ll see the status update in your account.
+          We&apos;ve received your transfer proof. Our team will verify it and email you once your booking is confirmed.
         </p>
         <div className="mt-5 flex items-center justify-center gap-5">
           <Link href="/account/bookings" className="text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-coral hover:underline">View my bookings</Link>
@@ -210,7 +212,7 @@ function BankPay({ bookingId, slug, bank }: { bookingId: string; slug: string; b
         <ImageUpload
           name="proof"
           label="Upload payment proof (screenshot / receipt)"
-          endpoint="/api/upload"
+          endpoint={`/api/upload?b=${encodeURIComponent(bookingId)}&t=${encodeURIComponent(token)}`}
           initialUrl={proof}
           onChange={setProof}
         />
@@ -224,7 +226,7 @@ function BankPay({ bookingId, slug, bank }: { bookingId: string; slug: string; b
         onClick={() =>
           startTransition(async () => {
             setError("");
-            const res = await submitBankTransfer(bookingId, proof);
+            const res = await submitBankTransfer(bookingId, token, proof);
             if (res?.error) setError(res.error);
             else setDone(true);
           })
